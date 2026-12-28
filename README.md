@@ -1,20 +1,27 @@
 # AI infrastructure lab
 
-How many GPU servers can you promise a customer? Can four engineers share a model? When should a system withhold advice? Change the acceptance criteria and inspect the evidence behind each answer.
+Would you sign a GPU capacity commitment? Would you show a trainee an answer because it arrived on time? Two independent studies let you challenge my recommendations and reproduce the decisions.
 
-[**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Six-slide buyer case](docs/decision/the-sixth-replica.pdf) · [Run MiniLM in the browser](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live) · [Change the workload](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/)
+[**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Capacity workshop](WORKSHOP.md) · [Model evaluation](TELECOM.md) · [Buyer slides](docs/decision/the-sixth-replica.pdf) · [Run MiniLM](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live)
+
+| [![GPU capacity replay](docs/assets/fleet.png)](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/) | [![Local model quality and latency test](docs/assets/telecom.png)](https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/) |
+|:--|:--|
+| **Would you commit 378 of 400 GPU servers?** In 49 weeks of public fault records, an offer of 367 passed both test periods but missed one weekly target. | **Would a faster answer help the trainee?** The 7B GPU returned 406 correct answers on time versus 37 on CPU. It still returned 170 wrong answers. |
+| [Change the terms](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/) · [Run the offline workshop](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/#workshop) | [Test the model](https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/) · [See the SQL check](https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/telecom_audit.sql) |
+
+
+## What I would approve
+
+- [**Pilot 367 of 400 servers**](FLEET.md) only if availability is measured across each period as a whole. Weekly reporting changes the answer. The [offline tool](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/#workshop) lets a buyer lock a commitment, supply anonymous counts and print the outcome. A second SQL implementation verifies the replay of [StepFun’s real trace](https://github.com/stepfun-ai/InfiniteHBD-Trace).
+- [**Keep broad telecom review manual.**](TELECOM.md) Across 6,144 local requests, no one-pass configuration met the accuracy target. Only a reviewer-supervised terminology pilot qualified on [136 different questions](https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/#terminology). It scored 99 correct in 110 shown and referred 26. One more error would fail.
+
+The GPU fleet is a public historical sample. CPU and GPU inference measurements came from a single workstation. Buyer terms are fictional. Neither study represents a production deployment.
+
+## Three more ways to inspect the work
 
 | [![The sixth replica](docs/assets/case-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) | [![LinkOps](docs/assets/link-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) | [![Inference economics](docs/assets/cost-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) |
 |:---|:---|:---|
 | [**Buyer case**](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) · Set acceptance criteria before pricing the solution. | [**Retrieval demo**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) · Try a new report or check the saved results on your device. | [**Capacity simulator**](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) · Replay three designs against identical demand. |
-
-## Would you commit 378 of 400 GPU servers?
-
-[![Observed unavailable servers across 49 weeks. The later window exceeds a reserve of 22 once.](docs/assets/fleet.png)](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/)
-
-An independent model called for 22 servers in reserve. The recorded overlap required 33 during sizing. On the final 21 weeks, the 378-server offer missed for **9 h 23 min** against a **3 h 32 min** budget. The 367-server proposal passed both periods, yet missed one early week. I would confirm the buyer’s reporting window and test real placement before agreeing to terms.
-
-[**Test a different offer**](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/) · [Decision and reproduction](FLEET.md) · [Run the offline workshop](WORKSHOP.md) · [Separate SQL reconstruction](experiments/fleet_audit.sql) · [Source trace from StepFun](https://github.com/stepfun-ai/InfiniteHBD-Trace)
 
 ## Measured first-output latency with four simultaneous users
 

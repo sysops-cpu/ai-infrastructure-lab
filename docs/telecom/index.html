@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telecom model evaluation | Haris Papadopoulos</title>
+    <meta
+      name="description"
+      content="Compare two local models on CPU and GPU. See how many answers are correct, how many are late and how many need review."
+    />
+    <meta name="author" content="Haris Papadopoulos" />
+    <meta name="theme-color" content="#031c28" />
+    <link rel="canonical" href="https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/" />
+    <meta property="og:title" content="Telecom model evaluation | Haris Papadopoulos" />
+    <meta
+      property="og:description"
+      content="Compare two local models on CPU and GPU. See how many answers are correct, how many are late and how many need review."
+    />
+    <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/" />
+    <meta
+      property="og:image"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/assets/telecom.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta
+      property="og:image:alt"
+      content="How many model answers were correct within two seconds?"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg" />
+    <link rel="preload" href="../assets/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="../study.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body class="study">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><svg
+            aria-hidden="true"
+            width="52"
+            viewBox="0 0 70 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+            <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+            <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+            <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+          >Haris Papadopoulos</a
+        >
+        <nav aria-label="Main">
+          <a href="../">Lab</a> <a href="../fleet/">GPU capacity</a>
+          <a href="../telecom/" aria-current="page">Model quality</a>
+          <a class="git" href="https://github.com/sysops-cpu/ai-infrastructure-lab"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="study-intro night">
+        <div class="wrap">
+          <div class="kicker">Model evaluation &nbsp; / &nbsp; Independent study 02</div>
+          <h1>Which answers would you show a trainee?</h1>
+          <p class="lede">
+            The GPU returned 406 correct answers within two seconds. The CPU returned 37 with the
+            same 7B model. Neither met the accuracy target. A narrower test changed what I would
+            pilot.
+          </p>
+          <p class="source">
+            6,144 local calls · 768 distinct questions from
+            <a href="https://github.com/netop-team/TeleQnA">TeleQnA</a> · Two answer orders ·
+            Fictional buyer · <a href="#terminology">See the follow-up →</a>
+          </p>
+        </div>
+      </section>
+      <section class="wrap lab-setup" aria-labelledby="scenario">
+        <div class="section-head">
+          <h2 id="scenario">Inspect 576 held-out questions</h2>
+          <div class="actions">
+            <button class="plain" id="reset" type="button" disabled>Reset</button
+            ><button id="print" class="btn ghost" type="button" disabled>
+              Print decision brief
+            </button>
+          </div>
+        </div>
+        <p id="status" role="status">Checking the anonymous request records…</p>
+        <noscript
+          ><p>
+            JavaScript is needed to replay the observations.
+            <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/TELECOM.md"
+              >Read the decision and method</a
+            >.
+          </p></noscript
+        >
+        <div id="activity" hidden>
+          <div class="config">
+            <div class="select-group">
+              <label for="device">Model and processor</label
+              ><select id="device">
+                <option value="A">0.5B · CPU</option>
+                <option value="B">0.5B · GPU</option>
+                <option value="C">7B · CPU</option>
+                <option value="D" selected>7B · GPU</option>
+              </select>
+            </div>
+            <div class="select-group">
+              <label for="policy">When to show an answer</label
+              ><select id="policy">
+                <option value="once">After one pass</option>
+                <option value="agreement">Same answer twice</option>
+                <option value="score">Same answer + score floor</option>
+              </select>
+            </div>
+            <div class="select-group">
+              <label for="threshold">Minimum token score</label
+              ><select id="threshold" disabled></select>
+            </div>
+          </div>
+          <div class="decision" id="decision" role="status" aria-atomic="true">
+            <div>
+              <div class="note" id="mode"></div>
+              <h3 id="outcome"></h3>
+            </div>
+            <p id="reason"></p>
+          </div>
+          <div id="measures"></div>
+          <div class="plot" aria-labelledby="dist">
+            <div class="section-head">
+              <h3 id="dist">One mark per question</h3>
+              <span class="fine">All 576 evaluation items · Grouped by topic</span>
+            </div>
+            <div class="legend-line" id="legend"></div>
+            <div id="topics"></div>
+            <p class="fine" id="estimate"></p>
+          </div>
+          <details>
+            <summary>How often did moving the options change an answer?</summary>
+            <p id="changed"></p>
+            <p id="devices"></p>
+            <p class="fine">
+              We always ran the original order first. Reordering, timing and numerical variation can
+              all contribute. The source questions, generated letters and answer key stay outside
+              this page.
+            </p>
+          </details>
+          <details>
+            <summary>Check the timing of each block</summary>
+            <div
+              class="scroll"
+              role="region"
+              tabindex="0"
+              aria-label="Evaluation blocks"
+              id="blocks"
+            ></div>
+            <p class="fine">
+              Six blocks, each with 96 new questions. Time includes local queuing. The repeat also
+              waits for the other three first responses. It uses the same clock throughout.
+            </p>
+          </details>
+          <div class="cluster toolbox">
+            <a id="scenario-url" href="./">Link to this selection</a
+            ><button id="download" type="button" class="plain">Download these results</button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap rule section locked">
+        <div class="kicker">Original test &nbsp; / &nbsp; Four simultaneous requests</div>
+        <h2>What would the buyer approve?</h2>
+        <div class="column-copy">
+          <div>
+            <p>
+              For this supervised training exercise, at least
+              <strong>90% of suggestions must be correct</strong>. At least 40% of all questions
+              must receive a suggestion, so passing everything to a person cannot win.
+            </p>
+            <p>
+              At least 95% of decisions must arrive in two seconds, including referrals. Every
+              required request must succeed. The original terms stay fixed when you change the
+              display.
+            </p>
+          </div>
+          <div class="reading">
+            <h3>Why agreement alone isn’t enough</h3>
+            <p>
+              On the 192 calibration questions, the 7B GPU model gave the same answer twice with a
+              score of at least 0.99 on 124 questions.
+              <strong>22 of those answers were wrong.</strong>
+            </p>
+            <p>
+              None of the four configurations found a score cutoff that cleared both calibration
+              requirements. Only the one-pass policy remained eligible. The two-pass views show what
+              would have happened.
+            </p>
+          </div>
+        </div>
+        <div
+          class="scroll"
+          role="region"
+          tabindex="0"
+          aria-label="Four one-pass options"
+          id="all-arms"
+        ></div>
+        <p class="fine">
+          The models share the same questions. Each row measures the first call in a pair. Correct
+          by deadline counts correct answers returned within two seconds. Timings are nearest-rank
+          p95 for this workstation.
+        </p>
+      </section>
+      <section class="aside-study">
+        <div class="wrap section column-copy">
+          <div>
+            <div class="kicker">Broad telecom workflow</div>
+            <h2 id="buyer-call">Review the four options</h2>
+            <p id="buyer-evidence"></p>
+          </div>
+          <div>
+            <h3>Before any live trial</h3>
+            <p>
+              Ask the trainer to provide permissioned questions with approved reference passages and
+              a manual baseline. Keep the question writers separate from the reviewers. Measure how
+              often a suggestion is accepted, how often it misleads and how long a correction takes.
+            </p>
+            <p>
+              Stop if showing a suggestion increases consequential errors or slows review. Leave the
+              original workflow available throughout the pilot.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section rule" id="terminology" aria-labelledby="narrow">
+        <div class="kicker">Follow-up · 136 different questions · 272 additional calls</div>
+        <h2 id="narrow">Terminology meets the target exactly</h2>
+        <div class="column-copy lexical">
+          <div>
+            <p>
+              The larger GPU model got 163 of 192 terminology questions right in the first test,
+              versus 108 of 192 detailed standards questions. Would a trainer-curated glossary be a
+              better use?
+            </p>
+            <p>
+              I
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/3c31894bc7e5bd09ae40b567551582000d1a76ec/experiments/LEXICON-PROTOCOL.md"
+                >fixed the rule before the new run</a
+              >. Use all 136 remaining eligible terminology questions. Show a suggestion only when
+              both orders agree and both token scores reach 0.99. Keep every original buyer
+              requirement.
+            </p>
+            <p>
+              <strong>Approve a reviewer-only terminology pilot.</strong> The model cleared the
+              point threshold exactly. Retain human review for every suggestion. The broad workflow
+              stays manual. Compared with one pass, the rule withheld 14 wrong answers and 12
+              correct ones.
+            </p>
+          </div>
+          <div class="follow-card" id="confirm" hidden>
+            <div class="line">
+              <h3>Terminology only</h3>
+              <span class="verdict good">Recorded result</span>
+            </div>
+            <div id="follow-stats"></div>
+            <div class="matrix" id="terms-grid" aria-hidden="true"></div>
+            <p id="term-counts" class="fine"></p>
+            <button type="button" class="plain" id="extra-error" aria-pressed="false">
+              What if one more answer were wrong?
+            </button>
+            <p id="swing" role="status"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Inspect all 11 incorrect suggestions</summary>
+          <p id="lex-errors"></p>
+          <p>
+            The descriptive 95% accuracy interval runs from 83.0% to 94.3%. A point result of 90.0%
+            does not guarantee 90% performance on a new set. A trainer picked the topic in this
+            scenario. No automatic question classifier was tested.
+          </p>
+          <div class="cluster sources">
+            <a href="../benchmarks/lexicon.json">Anonymous follow-up rows</a>
+            <a
+              href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/lexicon.py"
+              >Question selection and scoring</a
+            >
+            <a
+              href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/lexicon_audit.sql"
+              >Independent check</a
+            >
+          </div>
+        </details>
+      </section>
+      <section class="wrap section provenance">
+        <h2>What ran on the machine</h2>
+        <p>
+          Two Qwen2.5 Instruct models, 0.5B and 7B, with Q4_K_M weights. Both ran with llama.cpp on
+          a Ryzen 9 5950X and again with full layer offload to a Radeon RX 6950 XT through Vulkan.
+          Four clients submitted separate questions together.
+        </p>
+        <p id="ordered">
+          The first 192 questions were used to test possible cutoffs. The final 576 were kept out of
+          calibration. The model returns one permitted letter. The task measures answer selection.
+          It cannot establish explanation quality, on-site adoption or performance on an open-ended
+          engineering workflow.
+        </p>
+        <p>
+          The sample balances terminology and two standards categories from
+          <a href="https://arxiv.org/abs/2310.15051">Maatouk and colleagues’ benchmark</a>. Model
+          pretraining overlap is unknown. Each new round used reordered options to probe
+          <a href="https://aclanthology.org/2024.findings-naacl.130/">position sensitivity</a>.
+        </p>
+        <div class="cluster sources">
+          <a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/adcd2303baa74854e5b4bdf60e0d56788a0f8dad/experiments/TELECOM-PROTOCOL.md"
+            >Frozen plan</a
+          >
+          <a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/b8fe9bda86bc1de04b576188bfca01460cc8cc70/experiments/TELECOM-CALIBRATION.md"
+            >Calibration log</a
+          >
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/TELECOM.md"
+            >Reproduce the decision</a
+          >
+          <a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/telecom_audit.sql"
+            >Independent SQL</a
+          >
+          <a href="../benchmarks/telecom.json">Anonymous records</a>
+        </div>
+      </section>
+      <section id="paper" class="paper" aria-label="Printable decision brief"></section>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <div>
+          <a class="brand" href="../"
+            ><svg
+              aria-hidden="true"
+              width="52"
+              viewBox="0 0 70 38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+              <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+              <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+              <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+            >Haris Papadopoulos</a
+          >
+          <p>
+            Independent work with AI assistance. The buyer and terms are fictional. All source data
+            and assumptions are identified above.
+          </p>
+        </div>
+        <div class="cluster">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab">Source code</a
+          ><a href="https://github.com/sysops-cpu">GitHub</a
+          ><a href="https://www.linkedin.com/in/haris-papadopoulos/">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
