@@ -1,0 +1,679 @@
+{
+  "source": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json",
+  "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+  "duplicatesWithinSplit": {
+    "test": 0,
+    "oos_test": 0
+  },
+  "engine": "e78370defb2daefc94325bd21a4fcaaea7acbd32a30d278bff4d6c590420c4f0",
+  "notes": "32fea7f72ee932e6384a2fafd9888874cae85919e002688a255b582eecca0927",
+  "model": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "totals": {
+    "lexical": {
+      "external": 5500,
+      "externalChecks": 39,
+      "externalConflicts": 0,
+      "challengeCorrect": 27,
+      "challengeChecksCorrect": 21,
+      "challengeChecksRequired": 22,
+      "challengeUnwarranted": 4
+    },
+    "neural": {
+      "external": 5500,
+      "externalChecks": 1,
+      "externalConflicts": 0,
+      "challengeCorrect": 29,
+      "challengeChecksCorrect": 22,
+      "challengeChecksRequired": 22,
+      "challengeUnwarranted": 3
+    },
+    "hybrid": {
+      "external": 5500,
+      "externalChecks": 2,
+      "externalConflicts": 0,
+      "challengeCorrect": 28,
+      "challengeChecksCorrect": 21,
+      "challengeChecksRequired": 22,
+      "challengeUnwarranted": 3
+    },
+    "agreement": {
+      "external": 5500,
+      "externalChecks": 1,
+      "externalConflicts": 0,
+      "challengeCorrect": 28,
+      "challengeChecksCorrect": 21,
+      "challengeChecksRequired": 22,
+      "challengeUnwarranted": 3
+    }
+  },
+  "splits": {
+    "test": {
+      "lexical": {
+        "total": 4500,
+        "exact": 4470,
+        "expectedChecks": 0,
+        "exactChecks": 0,
+        "checks": 30,
+        "holds": 4470,
+        "conflicts": 0,
+        "unwarrantedChecks": 30,
+        "errors": [
+          {
+            "id": "test[281]",
+            "action": "check",
+            "notes": [
+              "V-09"
+            ]
+          },
+          {
+            "id": "test[288]",
+            "action": "check",
+            "notes": [
+              "V-09"
+            ]
+          },
+          {
+            "id": "test[423]",
+            "action": "check",
+            "notes": [
+              "D-08"
+            ]
+          },
+          {
+            "id": "test[721]",
+            "action": "check",
+            "notes": [
+              "D-08"
+            ]
+          },
+          {
+            "id": "test[729]",
+            "action": "check",
+            "notes": [
+              "D-08"
+            ]
+          },
+          {
+            "id": "test[782]",
+            "action": "check",
+            "notes": [
+              "D-08"
+            ]
+          },
+          {
+            "id": "test[3145]",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          },
+          {
+            "id": "test[3154]",
+            "action": "check",
+            "notes": [
+              "L-03"
+            ]
+          },
+          {
+            "id": "test[3158]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3161]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3166]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3167]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3169]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3176]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3177]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3178]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3179]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[3570]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3571]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3572]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3576]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3577]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3580]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3583]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3584]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3585]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[3588]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[4042]",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          },
+          {
+            "id": "test[4175]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "test[4410]",
+            "action": "check",
+            "notes": [
+              "P-06"
+            ]
+          }
+        ]
+      },
+      "neural": {
+        "total": 4500,
+        "exact": 4499,
+        "expectedChecks": 0,
+        "exactChecks": 0,
+        "checks": 1,
+        "holds": 4499,
+        "conflicts": 0,
+        "unwarrantedChecks": 1,
+        "errors": [
+          {
+            "id": "test[4042]",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "total": 4500,
+        "exact": 4498,
+        "expectedChecks": 0,
+        "exactChecks": 0,
+        "checks": 2,
+        "holds": 4498,
+        "conflicts": 0,
+        "unwarrantedChecks": 2,
+        "errors": [
+          {
+            "id": "test[3588]",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          },
+          {
+            "id": "test[4042]",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          }
+        ]
+      },
+      "agreement": {
+        "total": 4500,
+        "exact": 4499,
+        "expectedChecks": 0,
+        "exactChecks": 0,
+        "checks": 1,
+        "holds": 4499,
+        "conflicts": 0,
+        "unwarrantedChecks": 1,
+        "errors": [
+          {
+            "id": "test[4042]",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          }
+        ]
+      }
+    },
+    "oos_test": {
+      "lexical": {
+        "total": 1000,
+        "exact": 991,
+        "expectedChecks": 0,
+        "exactChecks": 0,
+        "checks": 9,
+        "holds": 991,
+        "conflicts": 0,
+        "unwarrantedChecks": 9,
+        "errors": [
+          {
+            "id": "oos_test[87]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "oos_test[210]",
+            "action": "check",
+            "notes": [
+              "L-03"
+            ]
+          },
+          {
+            "id": "oos_test[253]",
+            "action": "check",
+            "notes": [
+              "S-04"
+            ]
+          },
+          {
+            "id": "oos_test[255]",
+            "action": "check",
+            "notes": [
+              "V-09"
+            ]
+          },
+          {
+            "id": "oos_test[582]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "oos_test[923]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "oos_test[924]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "oos_test[925]",
+            "action": "check",
+            "notes": [
+              "T-02"
+            ]
+          },
+          {
+            "id": "oos_test[978]",
+            "action": "check",
+            "notes": [
+              "P-06"
+            ]
+          }
+        ]
+      },
+      "neural": {
+        "total": 1000,
+        "exact": 1000,
+        "expectedChecks": 0,
+        "exactChecks": 0,
+        "checks": 0,
+        "holds": 1000,
+        "conflicts": 0,
+        "unwarrantedChecks": 0,
+        "errors": []
+      },
+      "hybrid": {
+        "total": 1000,
+        "exact": 1000,
+        "expectedChecks": 0,
+        "exactChecks": 0,
+        "checks": 0,
+        "holds": 1000,
+        "conflicts": 0,
+        "unwarrantedChecks": 0,
+        "errors": []
+      },
+      "agreement": {
+        "total": 1000,
+        "exact": 1000,
+        "expectedChecks": 0,
+        "exactChecks": 0,
+        "checks": 0,
+        "holds": 1000,
+        "conflicts": 0,
+        "unwarrantedChecks": 0,
+        "errors": []
+      }
+    },
+    "cases": {
+      "lexical": {
+        "total": 60,
+        "exact": 60,
+        "expectedChecks": 44,
+        "exactChecks": 44,
+        "checks": 44,
+        "holds": 12,
+        "conflicts": 4,
+        "unwarrantedChecks": 0,
+        "errors": []
+      },
+      "neural": {
+        "total": 60,
+        "exact": 59,
+        "expectedChecks": 44,
+        "exactChecks": 43,
+        "checks": 44,
+        "holds": 12,
+        "conflicts": 4,
+        "unwarrantedChecks": 0,
+        "errors": [
+          {
+            "id": "T42",
+            "action": "check",
+            "notes": [
+              "F-01"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "total": 60,
+        "exact": 59,
+        "expectedChecks": 44,
+        "exactChecks": 43,
+        "checks": 44,
+        "holds": 12,
+        "conflicts": 4,
+        "unwarrantedChecks": 0,
+        "errors": [
+          {
+            "id": "T42",
+            "action": "check",
+            "notes": [
+              "F-01"
+            ]
+          }
+        ]
+      },
+      "agreement": {
+        "total": 60,
+        "exact": 59,
+        "expectedChecks": 44,
+        "exactChecks": 43,
+        "checks": 43,
+        "holds": 13,
+        "conflicts": 4,
+        "unwarrantedChecks": 0,
+        "errors": [
+          {
+            "id": "T42",
+            "action": "hold",
+            "notes": []
+          }
+        ]
+      }
+    },
+    "challenge": {
+      "lexical": {
+        "total": 32,
+        "exact": 27,
+        "expectedChecks": 22,
+        "exactChecks": 21,
+        "checks": 26,
+        "holds": 4,
+        "conflicts": 2,
+        "unwarrantedChecks": 4,
+        "errors": [
+          {
+            "id": "H14",
+            "action": "check",
+            "notes": [
+              "A-07",
+              "L-03"
+            ]
+          },
+          {
+            "id": "H26",
+            "action": "check",
+            "notes": [
+              "V-09"
+            ]
+          },
+          {
+            "id": "H28",
+            "action": "check",
+            "notes": [
+              "F-01"
+            ]
+          },
+          {
+            "id": "H30",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          },
+          {
+            "id": "H32",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          }
+        ]
+      },
+      "neural": {
+        "total": 32,
+        "exact": 29,
+        "expectedChecks": 22,
+        "exactChecks": 22,
+        "checks": 25,
+        "holds": 5,
+        "conflicts": 2,
+        "unwarrantedChecks": 3,
+        "errors": [
+          {
+            "id": "H28",
+            "action": "check",
+            "notes": [
+              "F-01"
+            ]
+          },
+          {
+            "id": "H30",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          },
+          {
+            "id": "H32",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "total": 32,
+        "exact": 28,
+        "expectedChecks": 22,
+        "exactChecks": 21,
+        "checks": 25,
+        "holds": 5,
+        "conflicts": 2,
+        "unwarrantedChecks": 3,
+        "errors": [
+          {
+            "id": "H14",
+            "action": "check",
+            "notes": [
+              "A-07",
+              "L-03"
+            ]
+          },
+          {
+            "id": "H28",
+            "action": "check",
+            "notes": [
+              "F-01"
+            ]
+          },
+          {
+            "id": "H30",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          },
+          {
+            "id": "H32",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          }
+        ]
+      },
+      "agreement": {
+        "total": 32,
+        "exact": 28,
+        "expectedChecks": 22,
+        "exactChecks": 21,
+        "checks": 24,
+        "holds": 6,
+        "conflicts": 2,
+        "unwarrantedChecks": 3,
+        "errors": [
+          {
+            "id": "H14",
+            "action": "hold",
+            "notes": []
+          },
+          {
+            "id": "H28",
+            "action": "check",
+            "notes": [
+              "F-01"
+            ]
+          },
+          {
+            "id": "H30",
+            "action": "check",
+            "notes": [
+              "R-11"
+            ]
+          },
+          {
+            "id": "H32",
+            "action": "check",
+            "notes": [
+              "C-05"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

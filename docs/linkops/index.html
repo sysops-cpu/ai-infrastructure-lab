@@ -402,6 +402,21 @@ Corrected codewords climb as the 800G receiver warms up. Where should I look?</t
             </article>
           </div>
           <details>
+            <summary>Would two methods agreeing prevent these errors?</summary>
+            <p>
+              Requiring MiniLM and keyword search to agree kept all three unwarranted checks. It
+              also lost a correct lane-mapping check on H14. In a separate test on 5,500 unrelated
+              public prompts, MiniLM alone and the stricter rule each suggested one check. The two
+              tests measure different risks.
+            </p>
+            <p>
+              <a href="#replay" data-failure="H14">Inspect H14 ↑</a> ·
+              <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/SCOPE.md"
+                >Read the protocol and results ↗</a
+              >
+            </p>
+          </details>
+          <details>
             <summary>What runs in this demo?</summary>
             <p>
               The 92 reports use saved MiniLM cosine scores computed with ONNX Runtime on a CPU.

@@ -8,7 +8,7 @@ When is it worth paying for extra inference capacity? When should an 800G lab as
 |:---|:---|:---|
 | [**Buyer case**](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) · Set acceptance criteria before pricing the solution. | [**Retrieval demo**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) · Try a new report or check the saved results on your device. | [**Capacity simulator**](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) · Replay three designs against identical demand. |
 
-All incidents, procedures, workloads and prices are fictional. The MiniLM experiments run real inference on local CPUs and in the browser. The capacity simulator uses a queue model with assumed service times. Neither experiment represents a customer deployment.
+The 800G incidents, lab procedures, purchasing scenarios and prices are fictional. A separate screening test uses public dialogue prompts. The MiniLM experiments run real inference on local CPUs and in the browser. The capacity simulator uses a queue model with assumed service times. Neither experiment represents a customer deployment.
 
 ## 1. Should the buyer schedule a sixth replica?
 
@@ -47,6 +47,8 @@ LinkOps ranks synthetic lab notes, then checks whether the suggested measurement
 Matches require the right decision **and** the complete set of note IDs. Development cases informed the rules. I froze them before adding the 32 challenge cases. Both sets came from the same author, so the counts measure behavior on these fixtures only.
 
 **Keep an engineer in the loop.** The relevant notes appeared in the neural top three for all 28 expected references. The system still gave unwarranted checks for [a customer permission question](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/?report=H28&method=neural#replay), [a bicycle power meter](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/?report=H30&method=neural#replay) and [a billing counter](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/?report=H32&method=neural#replay). Improving retrieval alone would leave that problem unsolved.
+
+**A proposed safeguard failed.** Requiring agreement with keyword search left the same one unwarranted suggestion across 5,500 public dialogue prompts and lost a correct lane-mapping check on the 32-case challenge. [Read the test protocol and decision](SCOPE.md).
 
 [Decision rules](docs/engine/linkops.mjs) · [Synthetic notes](docs/engine/notes.json) · [Development errors](results/retrieval.json) · [Challenge errors](results/challenge.json) · [CPU timing samples](results/cpu.json)
 
