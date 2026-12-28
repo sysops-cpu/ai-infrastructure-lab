@@ -1,0 +1,43 @@
+.series {
+  margin: 24px 1px 12px 26px;
+  position: relative;
+}
+.series svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+  overflow: visible;
+}
+.series .ytick {
+  position: absolute;
+  left: -25px;
+  min-width: 16px;
+  font: 500 11px/1 var(--mono);
+  text-align: right;
+  color: var(--body);
+  transform: translateY(-50%);
+}
+.series .ticks {
+  margin-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  font: 500 11px/1.4 var(--mono);
+  color: var(--body);
+}
+#sensitivity .impact {
+  display: block;
+  color: var(--text);
+  font: 600 23px/1.2 var(--display);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+#week-figure {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 20px 8px;
+}
+@media (max-width: 500px) {
+  .series svg {
+    height: 130px;
+  }
+}

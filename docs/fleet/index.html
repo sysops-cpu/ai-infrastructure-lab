@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The GPU capacity decision | Haris Papadopoulos</title>
+    <meta
+      name="description"
+      content="Test a GPU fleet commitment against 49 weeks of observed faults and repairs. Compare three offers or change the promised capacity."
+    />
+    <meta name="author" content="Haris Papadopoulos" />
+    <meta name="theme-color" content="#031c28" />
+    <link rel="canonical" href="https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/" />
+    <meta property="og:title" content="The GPU capacity decision | Haris Papadopoulos" />
+    <meta
+      property="og:description"
+      content="Test a GPU fleet commitment against 49 weeks of observed faults and repairs. Compare three offers or change the promised capacity."
+    />
+    <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/" />
+    <meta
+      property="og:image"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/assets/fleet.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta
+      property="og:image:alt"
+      content="GPU servers unavailable over 49 weeks, with a 22-server reserve marked."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg" />
+    <link rel="preload" href="../assets/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="../study.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body class="study">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><svg
+            aria-hidden="true"
+            width="52"
+            viewBox="0 0 70 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+            <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+            <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+            <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+          >Haris Papadopoulos</a
+        >
+        <nav aria-label="Main">
+          <a href="../">Lab</a> <a href="../fleet/" aria-current="page">GPU capacity</a>
+          <a href="../decision/">Buyer case</a>
+          <a class="git" href="https://github.com/sysops-cpu/ai-infrastructure-lab"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="study-intro night">
+        <div class="wrap">
+          <div class="kicker">GPU capacity &nbsp; / &nbsp; Independent study 01</div>
+          <h1>Would you promise 378 of 400 GPU servers?</h1>
+          <p class="lede">
+            A buyer wants capacity available 99.9% of the time. A model that treats failures as
+            independent leaves 22 servers in reserve. One shortfall broke that offer in the final 21
+            weeks.
+          </p>
+          <p class="source">
+            Based on
+            <a href="https://github.com/stepfun-ai/InfiniteHBD-Trace"
+              >StepFun’s public fault trace</a
+            >
+            · 584 starts and 584 repairs · Hypothetical contract
+          </p>
+        </div>
+      </section>
+      <section class="wrap lab-setup" aria-labelledby="scenario">
+        <div class="section-head">
+          <h2 id="scenario">Test the offer</h2>
+          <div class="actions">
+            <button id="reset" disabled class="plain" type="button">Reset</button>
+            <button id="print" disabled type="button" class="btn ghost">
+              Print decision brief
+            </button>
+          </div>
+        </div>
+        <p id="status" role="status">Loading the local replay…</p>
+        <noscript
+          ><p>
+            The 367-server proposal was the only one of three to meet the 99.9% target in both
+            windows.
+            <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/FLEET.md"
+              >Read the analysis.</a
+            >
+          </p></noscript
+        >
+        <div id="activity" hidden>
+          <div class="config">
+            <div class="range-area">
+              <div class="line">
+                <label for="offer">Servers promised</label
+                ><span class="current"><span id="count">378</span> / 400</span>
+              </div>
+              <input type="range" id="offer" min="360" max="400" value="378" step="1" />
+              <div class="choices" id="proposals" role="group" aria-label="Original offers">
+                <button type="button" data-offer="396">396 <span>Buyer</span></button
+                ><button type="button" data-offer="378">378 <span>Model</span></button
+                ><button type="button" data-offer="367">367 <span>Replay</span></button>
+              </div>
+            </div>
+            <div class="select-group">
+              <label for="target">Time covered</label
+              ><select id="target">
+                <option value="9900">99%</option>
+                <option value="9950">99.5%</option>
+                <option value="9990" selected>99.9%</option>
+                <option value="9995">99.95%</option>
+                <option value="9999">99.99%</option>
+                <option value="10000">100%</option>
+              </select>
+            </div>
+            <div class="select-group">
+              <label for="period">Check the target</label>
+              <select id="period">
+                <option value="pooled">Over each period</option>
+                <option value="weekly">Every week</option>
+              </select>
+            </div>
+          </div>
+          <div class="decision" id="decision" role="status" aria-atomic="true">
+            <div>
+              <div class="note" id="mode"></div>
+              <h3 id="outcome"></h3>
+            </div>
+            <p id="reason"></p>
+          </div>
+          <div class="charts" id="charts"></div>
+          <div class="legend-line">
+            <span class="chip">Servers unavailable</span><span class="chip high">Above reserve</span
+            ><span class="chip limit" id="limit">Reserve</span>
+          </div>
+          <p class="fine" id="explain"></p>
+          <details class="weeks">
+            <summary>Inspect an individual week</summary>
+            <div class="weeks-layout">
+              <div>
+                <label for="selected-week">Week in the trace</label
+                ><select id="selected-week"></select>
+                <p id="week-summary"></p>
+              </div>
+              <div id="week-figure"></div>
+            </div>
+            <p class="fine" id="without"></p>
+          </details>
+          <div class="cluster toolbox">
+            <a id="scenario-url" href="./">Link to this offer</a
+            ><button id="download" type="button" class="plain">Download weekly CSV</button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap rule section locked">
+        <div class="kicker">Original decision &nbsp; / &nbsp; 99.9% over each period</div>
+        <h2>Only one offer survived both periods</h2>
+        <div class="column-copy">
+          <div>
+            <p>
+              In the first 28 weeks, an average of 11.01 servers were unavailable. An independent
+              model called for 22 in reserve. The observed outages needed 33. Treating each server
+              as equally likely to be down at the same instant missed the periods when many were
+              unavailable together.
+            </p>
+            <p>
+              <strong>Take 367 into a placement pilot.</strong> Confirm that the workload can
+              actually run on the available servers. Check network paths, restart times and
+              competing reservations before agreeing to a guarantee.
+            </p>
+          </div>
+          <div class="reading">
+            <h3>The cost of keeping room</h3>
+            <p>
+              The replay holds back 11 more servers than the independent model. Ask the buyer what a
+              missed training window costs and the provider what those 11 commitments are worth.
+              Both inputs are missing here.
+            </p>
+            <p>
+              A weekly guarantee changes the decision. Even 367 missed one early week. None of the
+              three offers clears every week.
+            </p>
+          </div>
+        </div>
+        <div class="scroll" role="region" aria-label="Original offers" tabindex="0">
+          <table>
+            <caption>
+              Hours below the promised server count. Budgets apply to elapsed time across each
+              period.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Sizing method</th>
+                <th scope="col">Offer</th>
+                <th scope="col">Reserve</th>
+                <th scope="col">First 28 weeks</th>
+                <th scope="col">Final 21 weeks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Buyer request</th>
+                <td>396</td>
+                <td>4</td>
+                <td>3,158.72 h</td>
+                <td>2,578.14 h</td>
+              </tr>
+              <tr>
+                <th scope="row">Independent model</th>
+                <td>378</td>
+                <td>22</td>
+                <td>790.93 h</td>
+                <td>9.39 h</td>
+              </tr>
+              <tr>
+                <th scope="row">Observed overlap</th>
+                <td>367</td>
+                <td>33</td>
+                <td>2.83 h</td>
+                <td>0 h</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">Time budget</th>
+                <td>4.70 h</td>
+                <td>3.53 h</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="aside-study" id="objection">
+        <div class="wrap section column-copy">
+          <div>
+            <div class="kicker">Follow-up analysis &nbsp; / &nbsp; Fixed 378-server offer</div>
+            <h2>Would replacing cables save the deal?</h2>
+            <p>
+              Remove every recorded fault in one class while holding all other events fixed. This
+              deliberately generous test shows the most that erasing those events could do in the
+              replay. It cannot establish what a repair would prevent.
+            </p>
+            <p class="fine">
+              The source’s cable category does not identify the physical medium. Several classes
+              could remove the same breach. Their effects cannot be added.
+            </p>
+          </div>
+          <div class="what-if">
+            <label for="faults">Remove one fault class</label
+            ><select id="faults" disabled>
+              <option>Parameter Plane Cable</option>
+            </select>
+            <div id="sensitivity" aria-live="polite">
+              <p>
+                Even without every recorded cable fault, the earlier window still exceeds its
+                budget.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section provenance">
+        <h2>What the trace can tell us</h2>
+        <p>
+          <a href="https://arxiv.org/abs/2502.03885">Shou and colleagues</a> published fault and
+          repair records from a sample of 400 GPU servers used for training. The replay covers 49
+          full weeks inside the observed range. It counts a server once even if several faults
+          overlap. Records carry across the split.
+        </p>
+        <p>
+          We assume each healthy server is interchangeable and can take over immediately. The trace
+          contains no contract, workload placement or customer outage data. This is a capacity
+          screen. The smallest reserve that would have worked in the final period alone was 23
+          servers. That number uses hindsight.
+        </p>
+        <div class="cluster sources">
+          <a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/01cb93a322ad92ec086a8895e97309a7c85679e1/experiments/FLEET-PROTOCOL.md"
+            >Frozen plan</a
+          ><a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/FLEET.md"
+            >Analysis and reproduction</a
+          ><a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/fleet.py"
+            >Python replay</a
+          ><a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/fleet_audit.sql"
+            >SQL check</a
+          ><a href="../benchmarks/fleet.json">Anonymous intervals</a>
+        </div>
+      </section>
+      <section class="paper" id="paper" aria-label="Printable decision brief"></section>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <div>
+          <a class="brand" href="../"
+            ><svg
+              aria-hidden="true"
+              width="52"
+              viewBox="0 0 70 38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+              <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+              <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+              <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+            >Haris Papadopoulos</a
+          >
+          <p>
+            Independent work with AI assistance. The buyer and terms are fictional. All source data
+            and assumptions are identified above.
+          </p>
+        </div>
+        <div class="cluster">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab">Source code</a
+          ><a href="https://github.com/sysops-cpu">GitHub</a
+          ><a href="https://www.linkedin.com/in/haris-papadopoulos/">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

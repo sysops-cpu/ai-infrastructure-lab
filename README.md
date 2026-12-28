@@ -1,12 +1,20 @@
 # AI infrastructure lab
 
-How much compute does a four-user demo need? What happens when demand shifts? When should a retrieval system withhold advice? These experiments let a buyer change the acceptance criteria and inspect the evidence.
+How many GPU servers can you promise a customer? Can four engineers share a model? When should a system withhold advice? Change the acceptance criteria and inspect the evidence behind each answer.
 
 [**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Six-slide buyer case](docs/decision/the-sixth-replica.pdf) · [Run MiniLM in the browser](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live) · [Change the workload](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/)
 
 | [![The sixth replica](docs/assets/case-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) | [![LinkOps](docs/assets/link-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) | [![Inference economics](docs/assets/cost-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) |
 |:---|:---|:---|
 | [**Buyer case**](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) · Set acceptance criteria before pricing the solution. | [**Retrieval demo**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) · Try a new report or check the saved results on your device. | [**Capacity simulator**](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) · Replay three designs against identical demand. |
+
+## Would you commit 378 of 400 GPU servers?
+
+[![Observed unavailable servers across 49 weeks. The later window exceeds a reserve of 22 once.](docs/assets/fleet.png)](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/)
+
+An independent model called for 22 servers in reserve. The recorded overlap required 33 during sizing. On the final 21 weeks, the 378-server offer missed for **9 h 23 min** against a **3 h 32 min** budget. The 367-server proposal passed both periods, yet missed one early week. I would confirm the buyer’s reporting window and test real placement before agreeing to terms.
+
+[**Test a different offer**](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/) · [Decision and reproduction](FLEET.md) · [Separate SQL reconstruction](experiments/fleet_audit.sql) · [Source trace from StepFun](https://github.com/stepfun-ai/InfiniteHBD-Trace)
 
 ## Measured first-output latency with four simultaneous users
 

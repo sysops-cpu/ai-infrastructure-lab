@@ -69,17 +69,39 @@
           <div class="kicker">Solutions engineering</div>
           <h1>AI infrastructure lab</h1>
           <p class="lede">
-            When does extra capacity pay for itself? When should a retrieval system ask for better
-            evidence? Explore the decisions, then change the assumptions.
+            How much capacity can you promise? When should a model hold back? Test the buying
+            criteria against real fault records, local measurements and simulated demand.
           </p>
           <div class="cluster">
-            <a class="btn" href="decision/">Read the buyer case <span aria-hidden="true">→</span></a
+            <a class="btn" href="fleet/">Test a GPU offer <span aria-hidden="true">→</span></a
             ><a href="linkops/#live" class="btn ghost">Run MiniLM</a>
             <a href="#stream">Explore the serving test ↓</a>
           </div>
         </div>
       </section>
-      <section class="wrap section">
+      <section class="wrap section rule duo" id="fleet">
+        <div>
+          <a href="fleet/"
+            ><img
+              src="assets/fleet.png"
+              alt="Open the GPU capacity study. The final 21 weeks include one shortfall above the 22-server reserve."
+              width="1200"
+              height="627"
+              style="border-radius: 10px"
+          /></a>
+        </div>
+        <div>
+          <div class="kicker">GPU capacity · Public fault records</div>
+          <h2>How much can you commit?</h2>
+          <p>
+            A buyer wants 99.9% availability. In a replay of 400 GPU servers, one nine-hour
+            shortfall broke the 378-server offer. A smaller proposal passed both periods and still
+            missed one week.
+          </p>
+          <a href="fleet/">Change the contract and print the decision →</a>
+        </div>
+      </section>
+      <section class="wrap section rule">
         <h2>Three ways to test a decision</h2>
         <div class="features">
           <article class="feature">
@@ -253,8 +275,8 @@
             >Haris Papadopoulos</a
           >
           <p>
-            Independent work with AI assistance. All buyer scenarios and lab incidents are
-            fictional.
+            Independent work with AI assistance. Buyer scenarios and LinkOps incidents are
+            fictional. The fleet replay uses public fault records.
           </p>
         </div>
         <div class="cluster">
