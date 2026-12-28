@@ -136,7 +136,7 @@ function offerText() {
   const failures = records.reduce((s, r) => s + r.missed, 0);
   if (period === 'weekly')
     reason = failures
-      ? failures + ' of 49 weeks miss the target. A pooled result cannot rescue a weekly promise.'
+      ? failures + ' of 49 weeks missed the target. A pooled result cannot rescue a weekly promise.'
       : 'All 49 weeks meet this limit. Confirm placement, failover and workload performance in a live pilot.';
   else if (count === 2)
     reason = failures
@@ -233,8 +233,9 @@ function render() {
   $('limit').textContent = 'Reserve of ' + (400 - state.offer);
   $('explain').textContent =
     'Both charts count servers unavailable over time. A miss begins when outages exceed the reserve. The pass decision uses exact durations. Short intervals may be narrower than a pixel.';
-  const r = report.records[1];
-  $('selected-week').value = '1/' + (r.worst - 1);
+  // Prefer the holdout incident, unless only sizing had a shortfall.
+  const focus = report.records[1].worstLoss || !report.records[0].worstLoss ? 1 : 0;
+  $('selected-week').value = focus + '/' + (report.records[focus].worst - 1);
   week();
   memo(b, setLink(state));
 }
