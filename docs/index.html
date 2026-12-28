@@ -6,7 +6,7 @@
     <title>AI infrastructure lab | Haris Papadopoulos</title>
     <meta
       name="description"
-      content="Haris Papadopoulos explores AI infrastructure decisions through a buyer case, an 800G retrieval prototype and an inference cost simulator."
+      content="Explore live retrieval, measured language-model latency and an inference capacity decision with Haris Papadopoulos."
     />
     <meta name="author" content="Haris Papadopoulos" />
     <meta name="theme-color" content="#031c28" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="AI infrastructure lab | Haris Papadopoulos" />
     <meta
       property="og:description"
-      content="Haris Papadopoulos explores AI infrastructure decisions through a buyer case, an 800G retrieval prototype and an inference cost simulator."
+      content="Explore live retrieval, measured language-model latency and an inference capacity decision with Haris Papadopoulos."
     />
     <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
     <meta property="og:type" content="website" />
@@ -30,6 +30,8 @@
     <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
     <link rel="preload" href="./assets/grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./lab.css" />
+    <link rel="stylesheet" href="stream.css" />
+    <script type="module" src="stream.mjs"></script>
   </head>
   <body class="landing">
     <a class="skip" href="#main">Skip to content</a>
@@ -72,7 +74,8 @@
           </p>
           <div class="cluster">
             <a class="btn" href="decision/">Read the buyer case <span aria-hidden="true">→</span></a
-            ><a href="linkops/#demo" class="btn ghost">Watch LinkOps · 90s</a>
+            ><a href="linkops/#live" class="btn ghost">Run MiniLM</a>
+            <a href="#stream">Explore the serving test ↓</a>
           </div>
         </div>
       </section>
@@ -106,6 +109,88 @@
             </p>
             <span>Run the simulator →</span>
           </article>
+        </div>
+      </section>
+      <section class="wrap section rule" id="stream">
+        <div class="kicker">Measured on CPU · 864 local requests</div>
+        <h2>What happens when four requests arrive at once?</h2>
+        <p class="lede">
+          Every setting passed with one request at a time. Under bursts, adding slots alone missed
+          the 500 ms target. Four slots with 16 batch threads brought the first-output p95 to 470
+          ms.
+        </p>
+        <p id="stream-ready">
+          The test results are linked below. Enable JavaScript to compare the measurements.
+        </p>
+        <div id="stream-controls" hidden>
+          <div class="cluster stream-tabs">
+            <button type="button" data-study="slots" aria-pressed="true">
+              01 &nbsp; Server slots
+            </button>
+            <button type="button" data-study="threads" aria-pressed="false">
+              02 &nbsp; CPU batch threads
+            </button>
+          </div>
+          <div class="stream-panel">
+            <div class="stream-tune">
+              <div class="kicker" id="slot-label"></div>
+              <h3 id="stream-outcome" aria-live="polite"></h3>
+              <p id="stream-reason"></p>
+              <label for="first-budget">First output &middot; p95 limit</label>
+              <output id="budget-value" for="first-budget"></output>
+              <input id="first-budget" type="range" min="100" max="2200" step="10" value="500" />
+              <div class="between"><span>100 ms</span><span>2,200 ms</span></div>
+              <p class="fine" id="stream-note"></p>
+              <button type="button" id="budget-reset">Reset to 500 ms</button>
+            </div>
+            <div class="stream-data">
+              <h3>Time to first output</h3>
+              <p class="fine">
+                p95 of 72 requests per condition. The vertical line marks the selected limit.
+              </p>
+              <ul id="stream-chart"></ul>
+            </div>
+          </div>
+          <details id="stream-detail">
+            <summary>Check completion time and consistency</summary>
+            <p>
+              Every setting completed all 144 measured requests. To qualify, both conditions must
+              meet the first-output limit and finish within 3,000 ms at p95. The decision uses all
+              six blocks together. A block counts only if both conditions also pass within that
+              block.
+            </p>
+            <table aria-label="Completion latency at p95 and blocks meeting both criteria">
+              <thead>
+                <tr>
+                  <th scope="col">Setting</th>
+                  <th scope="col">Solo p95</th>
+                  <th scope="col">Burst p95</th>
+                  <th scope="col">Blocks passed</th>
+                </tr>
+              </thead>
+              <tbody id="stream-body"></tbody>
+            </table>
+            <p>
+              A slot allows another sequence to run on the same server. The second experiment keeps
+              four slots and changes the CPU budget for prompt and batch processing. A higher thread
+              count can affect other workloads.
+            </p>
+          </details>
+        </div>
+        <p class="fine stream-context">
+          Qwen2.5-0.5B-Instruct · llama.cpp · 12 fictional notes · 32 generated tokens per request.
+          At the passing setting, 27 of 72 burst texts differed from the single-request control.
+          Exact text comparison cannot establish answer quality.
+        </p>
+        <div class="cluster stream-refs">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/STREAMING.md"
+            >Decision and limitations ↗</a
+          ><a href="benchmarks/stream-slots.json">Slot data</a
+          ><a href="benchmarks/stream-threads.json">Thread data</a
+          ><a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/stream_audit.sql"
+            >SQL audit ↗</a
+          >
         </div>
       </section>
       <section class="wrap section rule duo">

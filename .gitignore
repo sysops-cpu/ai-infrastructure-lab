@@ -8,3 +8,5 @@ node_modules/
 *.log
 .env*
 local-stream.json
+trial-a.json
+trial-b.json

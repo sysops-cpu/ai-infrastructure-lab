@@ -1,6 +1,6 @@
 # AI infrastructure lab
 
-When is it worth paying for extra inference capacity? When should an 800G lab assistant withhold a recommendation? These are two engineering decisions I wanted a buyer to be able to challenge.
+How much compute does a four-user demo need? What happens when demand shifts? When should a retrieval system withhold advice? These experiments let a buyer change the acceptance criteria and inspect the evidence.
 
 [**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Six-slide buyer case](docs/decision/the-sixth-replica.pdf) · [Run MiniLM in the browser](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live) · [Change the workload](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/)
 
@@ -8,9 +8,17 @@ When is it worth paying for extra inference capacity? When should an 800G lab as
 |:---|:---|:---|
 | [**Buyer case**](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) · Set acceptance criteria before pricing the solution. | [**Retrieval demo**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) · Try a new report or check the saved results on your device. | [**Capacity simulator**](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) · Replay three designs against identical demand. |
 
-The 800G incidents, lab procedures, purchasing scenarios and prices are fictional. A separate screening test uses public dialogue prompts. The MiniLM experiments run real inference on local CPUs and in the browser. The capacity simulator uses a queue model with assumed service times. Neither experiment represents a customer deployment.
+## Measured first-output latency with four simultaneous users
 
-## 1. Should the buyer schedule a sixth replica?
+**One user would have approved every setting. Four users exposed the limit.** I tested a 500 ms first-output p95 and a 3 s completion p95 on a local Qwen server. Every request completed. Increasing concurrent slots alone missed the first target.
+
+With four slots fixed in a follow-up test, the burst first-output p95 was **869 ms at four batch threads, 531 ms at eight and 470 ms at sixteen**. Only sixteen passed all six blocks. It uses a larger CPU budget. In 27 of 72 burst trials, the generated text differed from the single-request control. The next decision needs a quality review.
+
+[**Change the 500 ms target**](https://sysops-cpu.github.io/ai-infrastructure-lab/#stream) · [Two experiments and 864 requests](STREAMING.md) · [Python streaming client](experiments/stream_serving.py) · [Separate SQL audit](experiments/stream_audit.sql)
+
+The 800G incidents, lab procedures, purchasing scenarios and prices are fictional. A separate screening test uses public dialogue prompts. The Qwen and MiniLM timings are measurements. The capacity simulator uses assumed service times. None of these studies represents a customer deployment.
+
+## Should the buyer schedule a sixth replica?
 
 A support service sees a 15-minute peak each hour. Pick the least expensive design that meets **both** requirements in at least 18 of 20 simulated hours.
 
@@ -31,7 +39,7 @@ I repeated the scenarios on 100 fresh seeds. The schedule passed all 100 on time
 
 [Queue implementation](docs/engine/capacity.mjs) · [20 trial hours](results/capacity.json) · [100 additional hours](results/stress.json) · [Model assumptions](METHODS.md#capacity)
 
-## 2. Which incident reports should an engineer trust?
+## Which incident reports should an engineer trust?
 
 [**Enter a new report**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live) · [Watch the 90-second demo](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#demo) · [Compare your device with the CPU](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#compare)
 
@@ -52,7 +60,7 @@ Matches require the right decision **and** the complete set of note IDs. Develop
 
 [Decision rules](docs/engine/linkops.mjs) · [Synthetic notes](docs/engine/notes.json) · [Development errors](results/retrieval.json) · [Challenge errors](results/challenge.json) · [CPU timing samples](results/cpu.json)
 
-## 3. Can a serving optimization change the answer?
+## Can a serving optimization change the answer?
 
 In a controlled CPU test, a query scored 0.327 alone and 0.317 with three neighbors. The same note stayed first, but the action crossed the 0.32 decision threshold. All three mixed batch sizes were slower on this workload.
 
@@ -60,7 +68,7 @@ Two workers processing separate requests reached **766 queries/s versus 386** wi
 
 [Replay the five controls](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#batching) · [Read the serving study](SERVING.md) · [Inspect every changed output](results/drift.json)
 
-## 4. Can a browser replace the inference server for this demo?
+## Can a browser replace the inference server for this demo?
 
 For interactive review, yes. With an optional 38 MB download, new reports run on the visitor's device. In one WebAssembly run, the action and evidence IDs matched the CPU on **92 of 92** reports. Both runtimes matched the expected answer on **88 of 92**. The distinction matters when deciding what a pilot should automate.
 
@@ -100,6 +108,6 @@ python experiments/embed.py
 python experiments/bench_encoder.py
 ```
 
-[Method, assumptions and audit trail](METHODS.md) · [Fonts, model and artwork](CREDITS.md) · [Another evaluation on real semiconductor data](https://github.com/sysops-cpu/ai-pivot)
+[Reproduce the 864-request serving study](STREAMING.md#reproduce-and-audit) · [Method, assumptions and audit trail](METHODS.md) · [Fonts, model and artwork](CREDITS.md) · [Another evaluation on real semiconductor data](https://github.com/sysops-cpu/ai-pivot)
 
 Haris Papadopoulos · Independent, AI-assisted portfolio work. The bundled encoder and runtime are [credited and licensed](CREDITS.md). No employer materials or customer records are included.
