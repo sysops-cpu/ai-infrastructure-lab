@@ -1,0 +1,92 @@
+{
+  "setup": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "provider": "CPUExecutionProvider",
+    "threads": 1,
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "onnxruntime": "1.32.0",
+    "seed": 43791,
+    "reports": 92,
+    "copies": 4,
+    "blocks": 12,
+    "sizes": [
+      1,
+      4,
+      8,
+      16
+    ]
+  },
+  "results": {
+    "1": {
+      "changes": 0,
+      "rank_changes": 0,
+      "correct": 4224,
+      "unwanted": 144,
+      "queries": 4416,
+      "changed_examples": {},
+      "median_queries_per_second": 387.68,
+      "median_paired_speedup": 1.0,
+      "min_paired_speedup": 1.0,
+      "max_paired_speedup": 1.0,
+      "p95_batch_ms": 3.433,
+      "max_cosine_delta": 1e-06,
+      "eligible": false
+    },
+    "4": {
+      "changes": 26,
+      "rank_changes": 41,
+      "correct": 4198,
+      "unwanted": 144,
+      "queries": 4416,
+      "changed_examples": {
+        "H15": 1,
+        "T06": 25
+      },
+      "median_queries_per_second": 362.24,
+      "median_paired_speedup": 0.942,
+      "min_paired_speedup": 0.911,
+      "max_paired_speedup": 0.96,
+      "p95_batch_ms": 13.183,
+      "max_cosine_delta": 0.069035,
+      "eligible": false
+    },
+    "8": {
+      "changes": 33,
+      "rank_changes": 39,
+      "correct": 4191,
+      "unwanted": 144,
+      "queries": 4416,
+      "changed_examples": {
+        "H11": 2,
+        "T06": 31
+      },
+      "median_queries_per_second": 350.13,
+      "median_paired_speedup": 0.899,
+      "min_paired_speedup": 0.888,
+      "max_paired_speedup": 0.934,
+      "p95_batch_ms": 25.811,
+      "max_cosine_delta": 0.067226,
+      "eligible": false
+    },
+    "16": {
+      "changes": 25,
+      "rank_changes": 52,
+      "correct": 4199,
+      "unwanted": 144,
+      "queries": 4416,
+      "changed_examples": {
+        "H11": 1,
+        "T06": 24
+      },
+      "median_queries_per_second": 334.67,
+      "median_paired_speedup": 0.866,
+      "min_paired_speedup": 0.837,
+      "max_paired_speedup": 0.892,
+      "p95_batch_ms": 52.357,
+      "max_cosine_delta": 0.0615,
+      "eligible": false
+    }
+  }
+}

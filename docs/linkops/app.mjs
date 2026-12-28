@@ -1,4 +1,5 @@
 import { triage, exact } from '../engine/linkops.mjs';
+import { inspectBatch } from './drift.mjs';
 const $ = (id) => document.getElementById(id);
 const text = (id, txt) => ($(id).textContent = txt);
 function el(tag, txt, cls = '') {
@@ -124,6 +125,10 @@ async function start() {
   docs = notes;
   samples = new Map([...core, ...challenge].map((d) => [d.id, d]));
   weights = new Map(record.samples.map((s) => [s.prompt, s.cosines]));
+  inspectBatch(docs, samples.get('T06')).catch(() => {
+    text('probe-heading', 'The score replay is unavailable.');
+    text('probe-why', 'The full benchmark and controlled inputs are linked below.');
+  });
   $('cases').replaceChildren();
   for (const [title, group] of [
     ['Development', core],

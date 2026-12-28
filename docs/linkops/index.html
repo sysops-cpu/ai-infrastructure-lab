@@ -73,8 +73,8 @@
               and when should the system stop giving advice?
             </p>
             <div class="cluster">
-              <a class="btn" href="#replay">Try the demo ↓</a
-              ><a href="#evaluation">See the three misses</a>
+              <a class="btn" href="#replay">Try the demo ↓</a><a href="#batching">CPU benchmark</a
+              ><a href="#evaluation">Three misses</a>
             </div>
           </div>
           <div>
@@ -179,6 +179,78 @@
                 </p>
               </details>
             </div>
+          </div>
+        </section>
+        <section class="rule section" id="batching">
+          <div class="kicker">Measured on CPU · MiniLM · One fixed report</div>
+          <h2>Can the next query change this answer?</h2>
+          <p class="lede">
+            The report stays the same. Only its neighbors and padding change. Select a run to see
+            when the top-ranked note falls below the decision cutoff.
+          </p>
+          <div class="probe">
+            <div>
+              <p class="mono">T06 · Synthetic 800G incident</p>
+              <blockquote>“The first run is clean and we see faults after warm-up.”</blockquote>
+              <label for="probe-config">Recorded query group</label>
+              <select id="probe-config" disabled>
+                <option>Loading five controls…</option>
+              </select>
+              <p class="fine" id="probe-group"></p>
+            </div>
+            <div class="probeResult" aria-live="polite" aria-atomic="true">
+              <div class="kicker" id="probe-topic">Top note · T-02</div>
+              <h3 id="probe-heading">Comparing scores</h3>
+              <dl id="probe-facts">
+                <div>
+                  <dt>Alone</dt>
+                  <dd id="probe-base">0.327052</dd>
+                </div>
+                <div>
+                  <dt>This run</dt>
+                  <dd id="probe-score">—</dd>
+                </div>
+                <div>
+                  <dt>Cutoff</dt>
+                  <dd>0.320000</dd>
+                </div>
+              </dl>
+              <p id="probe-why"></p>
+            </div>
+          </div>
+          <div class="duo resultsStudy">
+            <div>
+              <h3>Keep queries separate</h3>
+              <p>
+                In the mixed batch of four, the system still ranks the warm-up note first. Its score
+                drops enough to withhold a useful check. Padding four identical copies to the same
+                length leaves the decision intact.
+              </p>
+              <p>
+                Across three batch sizes, 84 of 13,248 batched requests changed action. Those
+                changes came from just three distinct reports. The test deliberately repeats inputs.
+              </p>
+            </div>
+            <div>
+              <h3>What improved throughput?</h3>
+              <p>
+                In a separate CPU test with a fixed backlog, two workers processed individual
+                reports at a median <strong>766 queries per second</strong>, versus 386 with one.
+                Decisions and citations matched the reference on all 4,416 two-worker requests.
+              </p>
+              <p>
+                The second worker uses more CPU capacity. This measures local throughput on repeated
+                prompts, with no network, queue delay target or user traffic.
+              </p>
+            </div>
+          </div>
+          <div class="cluster">
+            <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/SERVING.md"
+              >Read the benchmark and controls ↗</a
+            ><a
+              href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/results/drift.json"
+              >Inspect all 84 changes ↗</a
+            >
           </div>
         </section>
         <section class="rule section" id="evaluation">

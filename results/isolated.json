@@ -1,0 +1,221 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "seed": 130971,
+  "blocks": 12,
+  "copies": 4,
+  "summary": {
+    "workers": {
+      "1": {
+        "median_qps": 385.62,
+        "queries": 4416,
+        "changes": 0,
+        "max_cosine_delta": 0
+      },
+      "2": {
+        "median_qps": 766.06,
+        "queries": 4416,
+        "changes": 0,
+        "max_cosine_delta": 0
+      }
+    },
+    "median_paired_speedup": 1.987,
+    "min_paired_speedup": 1.917,
+    "max_paired_speedup": 2.039,
+    "eligible": true
+  },
+  "trace": [
+    {
+      "epoch": 0,
+      "workers": 1,
+      "ns": 949996000,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 0,
+      "workers": 2,
+      "ns": 482163800,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 1,
+      "workers": 2,
+      "ns": 484645100,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 1,
+      "workers": 1,
+      "ns": 952736400,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 2,
+      "workers": 1,
+      "ns": 943387700,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 2,
+      "workers": 2,
+      "ns": 479456700,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 3,
+      "workers": 2,
+      "ns": 477653100,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 3,
+      "workers": 1,
+      "ns": 973712600,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 4,
+      "workers": 1,
+      "ns": 946103600,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 4,
+      "workers": 2,
+      "ns": 480502900,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 5,
+      "workers": 2,
+      "ns": 478724600,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 5,
+      "workers": 1,
+      "ns": 968320300,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 6,
+      "workers": 1,
+      "ns": 953955100,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 6,
+      "workers": 2,
+      "ns": 475834600,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 7,
+      "workers": 2,
+      "ns": 476740400,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 7,
+      "workers": 1,
+      "ns": 956845500,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 8,
+      "workers": 1,
+      "ns": 960942400,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 8,
+      "workers": 2,
+      "ns": 481324900,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 9,
+      "workers": 2,
+      "ns": 481402700,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 9,
+      "workers": 1,
+      "ns": 956504500,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 10,
+      "workers": 1,
+      "ns": 954665200,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 10,
+      "workers": 2,
+      "ns": 480257900,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 11,
+      "workers": 2,
+      "ns": 493267500,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    },
+    {
+      "epoch": 11,
+      "workers": 1,
+      "ns": 945646300,
+      "queries": 368,
+      "changes": 0,
+      "max_cosine_delta": 0
+    }
+  ]
+}

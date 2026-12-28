@@ -48,6 +48,14 @@ Matches require the right decision **and** the complete set of note IDs. Develop
 
 [Decision rules](docs/engine/linkops.mjs) · [Synthetic notes](docs/engine/notes.json) · [Development errors](results/retrieval.json) · [Challenge errors](results/challenge.json) · [CPU timing samples](results/cpu.json)
 
+## 3. Can a serving optimization change the answer?
+
+In a controlled CPU test, a query scored 0.327 alone and 0.317 with three neighbors. The same note stayed first, but the action crossed the 0.32 decision threshold. All three mixed batch sizes were slower on this workload.
+
+Two workers processing separate requests reached **766 queries/s versus 386** with one worker. The action and citations matched the single-query reference on all 4,416 two-worker requests. The benchmark uses 92 synthetic reports repeatedly and more CPU parallelism. Matching the reference also preserves its mistakes.
+
+[Replay the five controls](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#batching) · [Read the serving study](SERVING.md) · [Inspect every changed output](results/drift.json)
+
 ## Reproduce the results
 
 Use Node.js 20 or newer. The replay and simulation use built-in modules only. No API key, package installation or model download is required for these commands.
