@@ -68,8 +68,79 @@
 .surface details {
   padding-bottom: 0;
 }
-#free .btn {
+#replay {
+  position: relative;
+}
+.jump {
+  position: absolute;
+  top: 0;
+}
+.run-buttons {
+  margin-top: 18px;
+  gap: 10px;
+}
+.run-buttons .btn {
+  font-size: 15px;
+  padding: 12px 16px;
+}
+#live-welcome p,
+#live-welcome a {
+  display: block;
   margin-top: 16px;
+}
+#custom[open] {
+  border: 0;
+  padding-top: 0;
+  margin: 0;
+}
+#scored-prompt {
+  overflow-wrap: anywhere;
+}
+#custom summary {
+  color: var(--sea);
+  font-weight: 750;
+}
+#typed {
+  min-height: 105px;
+  font:
+    500 16px/1.45 Manrope,
+    Arial,
+    sans-serif;
+}
+#live-status:empty {
+  display: none;
+}
+#live-status {
+  color: var(--ink);
+  font-weight: 650;
+}
+#compare h2 {
+  max-width: 28ch;
+}
+#compare .audit-panel {
+  margin-bottom: 15px;
+  align-items: center;
+}
+#audit-copy p {
+  margin-top: 12px;
+}
+#audit-save {
+  background: transparent;
+  border: 0;
+  color: var(--aqua);
+  padding: 12px 0 0;
+  text-decoration: underline;
+  font-size: 15px;
+}
+#audit-result {
+  overflow-wrap: anywhere;
+}
+#audit-copy .mono {
+  font-size: 14px;
+  font-weight: 500;
+}
+#audit-copy dl {
+  margin: 18px 0;
 }
 #local-label {
   margin-top: 10px;

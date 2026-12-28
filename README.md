@@ -2,13 +2,13 @@
 
 When is it worth paying for extra inference capacity? When should an 800G lab assistant withhold a recommendation? These are two engineering decisions I wanted a buyer to be able to challenge.
 
-[**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Six-slide buyer case](docs/decision/the-sixth-replica.pdf) · [Watch LinkOps in 90 seconds](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#demo) · [Change the workload](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/)
+[**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Six-slide buyer case](docs/decision/the-sixth-replica.pdf) · [Run MiniLM in the browser](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live) · [Change the workload](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/)
 
 | [![The sixth replica](docs/assets/case-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) | [![LinkOps](docs/assets/link-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) | [![Inference economics](docs/assets/cost-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) |
 |:---|:---|:---|
-| [**Buyer case**](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) · Set acceptance criteria before pricing the solution. | [**Retrieval demo**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) · Trace a check to a note and inspect the misses. | [**Capacity simulator**](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) · Replay three designs against identical demand. |
+| [**Buyer case**](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) · Set acceptance criteria before pricing the solution. | [**Retrieval demo**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) · Try a new report or check the saved results on your device. | [**Capacity simulator**](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) · Replay three designs against identical demand. |
 
-All incidents, procedures, workloads and prices are fictional. MiniLM scores come from running the model on a CPU. The capacity simulator uses a queue model with assumed service times. Neither experiment represents a customer deployment.
+All incidents, procedures, workloads and prices are fictional. The MiniLM experiments run real inference on local CPUs and in the browser. The capacity simulator uses a queue model with assumed service times. Neither experiment represents a customer deployment.
 
 ## 1. Should the buyer schedule a sixth replica?
 
@@ -33,6 +33,8 @@ I repeated the scenarios on 100 fresh seeds. The schedule passed all 100 on time
 
 ## 2. Which incident reports should an engineer trust?
 
+[**Enter a new report**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live) · [Watch the 90-second demo](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#demo) · [Compare your device with the CPU](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#compare)
+
 LinkOps ranks synthetic lab notes, then checks whether the suggested measurement applies. A report can yield a cited check, conflicting guidance or a request for more evidence. It never controls equipment. There is no generative answer model.
 
 | Method | Development, 60 | Challenge, 32 | Unwarranted checks on challenge |
@@ -56,9 +58,15 @@ Two workers processing separate requests reached **766 queries/s versus 386** wi
 
 [Replay the five controls](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#batching) · [Read the serving study](SERVING.md) · [Inspect every changed output](results/drift.json)
 
+## 4. Can a browser replace the inference server for this demo?
+
+For interactive review, yes. With an optional 38 MB download, new reports run on the visitor's device. In one WebAssembly run, the action and evidence IDs matched the CPU on **92 of 92** reports. Both runtimes matched the expected answer on **88 of 92**. The distinction matters when deciding what a pilot should automate.
+
+[Run all 92 cases](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#compare) · [Check the data flow and limits](BROWSER.md) · [Recorded comparison](results/browser.json)
+
 ## Reproduce the results
 
-Use Node.js 20 or newer. The replay and simulation use built-in modules only. No API key, package installation or model download is required for these commands.
+Use Node.js 20 or newer. The replay and simulation use built-in modules only. The repository includes the browser model. After cloning, these commands require no API key, package installation or additional download.
 
 ```sh
 node --test
@@ -68,7 +76,7 @@ node experiments/capacity.mjs
 node experiments/capacity.mjs --stress
 ```
 
-To serve the static site locally, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [the local lab](http://127.0.0.1:8000/). The browser replays saved cosine scores. Free text runs BM25 in the browser.
+To serve the static site locally, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [the local lab](http://127.0.0.1:8000/). The browser replays saved cosine scores until you select a new report. You can then use keyword search or choose **Run MiniLM** to load the local browser model.
 
 ## Run a fresh neural query
 
@@ -92,4 +100,4 @@ python experiments/bench_encoder.py
 
 [Method, assumptions and audit trail](METHODS.md) · [Fonts, model and artwork](CREDITS.md) · [Another evaluation on real semiconductor data](https://github.com/sysops-cpu/ai-pivot)
 
-Haris Papadopoulos · Independent, AI-assisted portfolio work. No employer materials, customer records or model weights are included.
+Haris Papadopoulos · Independent, AI-assisted portfolio work. The bundled encoder and runtime are [credited and licensed](CREDITS.md). No employer materials or customer records are included.

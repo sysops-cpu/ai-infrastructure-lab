@@ -4,3 +4,5 @@
 *.woff2 binary
 *.mp4 binary
 *.pdf binary
+# Keep licensed runtime distributions byte-identical to their upstream digests.
+docs/vendor/** -text -diff linguist-vendored

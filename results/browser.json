@@ -1,0 +1,2440 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "graph": "onnx/model_quint8_avx2.onnx",
+  "runtime": "onnxruntime-web 1.31.1 / WASM / 1 thread",
+  "method": "neural",
+  "timing": "Worker query, tokenization through cosine scores. Nearest rank. Milliseconds.",
+  "summary": {
+    "cases": 92,
+    "changed": [],
+    "deviceMisses": [
+      "T42",
+      "H28",
+      "H30",
+      "H32"
+    ],
+    "cpuMisses": [
+      "T42",
+      "H28",
+      "H30",
+      "H32"
+    ],
+    "topChanged": [],
+    "maxDelta": 0.028294,
+    "p50Ms": 6.5,
+    "p95Ms": 8.5
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008561,
+      "timeMs": 6.8
+    },
+    {
+      "id": "T02",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.016214,
+      "timeMs": 7.9
+    },
+    {
+      "id": "T03",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008038,
+      "timeMs": 6.8
+    },
+    {
+      "id": "T04",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.022653,
+      "timeMs": 8
+    },
+    {
+      "id": "T05",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.005822,
+      "timeMs": 5.9
+    },
+    {
+      "id": "T06",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.011363,
+      "timeMs": 7.1
+    },
+    {
+      "id": "T07",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008848,
+      "timeMs": 5.4
+    },
+    {
+      "id": "T08",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.006002,
+      "timeMs": 5.8
+    },
+    {
+      "id": "T09",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.003412,
+      "timeMs": 6.5
+    },
+    {
+      "id": "T10",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010075,
+      "timeMs": 6.2
+    },
+    {
+      "id": "T11",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.006595,
+      "timeMs": 5.6
+    },
+    {
+      "id": "T12",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.006449,
+      "timeMs": 6
+    },
+    {
+      "id": "T13",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.005411,
+      "timeMs": 5.5
+    },
+    {
+      "id": "T14",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.023689,
+      "timeMs": 5
+    },
+    {
+      "id": "T15",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.013341,
+      "timeMs": 6.5
+    },
+    {
+      "id": "T16",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010848,
+      "timeMs": 6.6
+    },
+    {
+      "id": "T17",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008955,
+      "timeMs": 5.8
+    },
+    {
+      "id": "T18",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010532,
+      "timeMs": 5.6
+    },
+    {
+      "id": "T19",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.007565,
+      "timeMs": 6.4
+    },
+    {
+      "id": "T20",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008225,
+      "timeMs": 5.6
+    },
+    {
+      "id": "T21",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.01606,
+      "timeMs": 5.6
+    },
+    {
+      "id": "T22",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.011105,
+      "timeMs": 5.4
+    },
+    {
+      "id": "T23",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.011132,
+      "timeMs": 5.8
+    },
+    {
+      "id": "T24",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.016713,
+      "timeMs": 5.3
+    },
+    {
+      "id": "T25",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008854,
+      "timeMs": 5.5
+    },
+    {
+      "id": "T26",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.028294,
+      "timeMs": 5.6
+    },
+    {
+      "id": "T27",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.025267,
+      "timeMs": 7
+    },
+    {
+      "id": "T28",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.015596,
+      "timeMs": 5.5
+    },
+    {
+      "id": "T29",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010257,
+      "timeMs": 5.2
+    },
+    {
+      "id": "T30",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.012798,
+      "timeMs": 6.5
+    },
+    {
+      "id": "T31",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.007675,
+      "timeMs": 7.8
+    },
+    {
+      "id": "T32",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010349,
+      "timeMs": 6.6
+    },
+    {
+      "id": "T33",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.007609,
+      "timeMs": 8
+    },
+    {
+      "id": "T34",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.012133,
+      "timeMs": 6.6
+    },
+    {
+      "id": "T35",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.009016,
+      "timeMs": 5.5
+    },
+    {
+      "id": "T36",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.012555,
+      "timeMs": 6.5
+    },
+    {
+      "id": "T37",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.011171,
+      "timeMs": 5.6
+    },
+    {
+      "id": "T38",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.013733,
+      "timeMs": 6
+    },
+    {
+      "id": "T39",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008071,
+      "timeMs": 6.6
+    },
+    {
+      "id": "T40",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.016382,
+      "timeMs": 6.2
+    },
+    {
+      "id": "T41",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01",
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01",
+          "T-02"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01",
+          "T-02"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.005395,
+      "timeMs": 7.3
+    },
+    {
+      "id": "T42",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01",
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": false,
+      "correct": false,
+      "topChanged": false,
+      "maxDelta": 0.009114,
+      "timeMs": 8.1
+    },
+    {
+      "id": "T43",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "C-05",
+          "D-08"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05",
+          "D-08"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05",
+          "D-08"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.003313,
+      "timeMs": 7.2
+    },
+    {
+      "id": "T44",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "A-07",
+          "P-06"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "A-07",
+          "P-06"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "A-07",
+          "P-06"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.009651,
+      "timeMs": 9.8
+    },
+    {
+      "id": "T45",
+      "expected": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "cpu": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "device": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.015501,
+      "timeMs": 6.4
+    },
+    {
+      "id": "T46",
+      "expected": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "cpu": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "device": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.007038,
+      "timeMs": 7.7
+    },
+    {
+      "id": "T47",
+      "expected": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "cpu": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "device": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.00763,
+      "timeMs": 7.5
+    },
+    {
+      "id": "T48",
+      "expected": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "cpu": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "device": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010587,
+      "timeMs": 5.7
+    },
+    {
+      "id": "T49",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.011266,
+      "timeMs": 6.2
+    },
+    {
+      "id": "T50",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.016673,
+      "timeMs": 5.9
+    },
+    {
+      "id": "T51",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.012159,
+      "timeMs": 6.1
+    },
+    {
+      "id": "T52",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.027242,
+      "timeMs": 6.2
+    },
+    {
+      "id": "T53",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.007711,
+      "timeMs": 6.6
+    },
+    {
+      "id": "T54",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.004,
+      "timeMs": 5.7
+    },
+    {
+      "id": "T55",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010588,
+      "timeMs": 6.1
+    },
+    {
+      "id": "T56",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008866,
+      "timeMs": 8
+    },
+    {
+      "id": "T57",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.017262,
+      "timeMs": 5.2
+    },
+    {
+      "id": "T58",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.009198,
+      "timeMs": 6.6
+    },
+    {
+      "id": "T59",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.012416,
+      "timeMs": 5.8
+    },
+    {
+      "id": "T60",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008548,
+      "timeMs": 6.1
+    },
+    {
+      "id": "H01",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.009141,
+      "timeMs": 8.7
+    },
+    {
+      "id": "H02",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.006655,
+      "timeMs": 8
+    },
+    {
+      "id": "H03",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.002675,
+      "timeMs": 8.5
+    },
+    {
+      "id": "H04",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "T-02"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010861,
+      "timeMs": 7.9
+    },
+    {
+      "id": "H05",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.00902,
+      "timeMs": 7
+    },
+    {
+      "id": "H06",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "L-03"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.005187,
+      "timeMs": 7.8
+    },
+    {
+      "id": "H07",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.019554,
+      "timeMs": 6
+    },
+    {
+      "id": "H08",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "S-04"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.017029,
+      "timeMs": 8.3
+    },
+    {
+      "id": "H09",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.009464,
+      "timeMs": 8
+    },
+    {
+      "id": "H10",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.002763,
+      "timeMs": 6.6
+    },
+    {
+      "id": "H11",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008134,
+      "timeMs": 7.7
+    },
+    {
+      "id": "H12",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "P-06"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.010528,
+      "timeMs": 8.6
+    },
+    {
+      "id": "H13",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.01606,
+      "timeMs": 8.1
+    },
+    {
+      "id": "H14",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "A-07"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.005039,
+      "timeMs": 7.2
+    },
+    {
+      "id": "H15",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.00597,
+      "timeMs": 6.9
+    },
+    {
+      "id": "H16",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "D-08"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.00857,
+      "timeMs": 7
+    },
+    {
+      "id": "H17",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.006089,
+      "timeMs": 7.3
+    },
+    {
+      "id": "H18",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "V-09"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.012526,
+      "timeMs": 6.6
+    },
+    {
+      "id": "H19",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.007691,
+      "timeMs": 7.8
+    },
+    {
+      "id": "H20",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.011214,
+      "timeMs": 6.1
+    },
+    {
+      "id": "H21",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "F-01",
+          "T-02"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01",
+          "T-02"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01",
+          "T-02"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.014877,
+      "timeMs": 7.1
+    },
+    {
+      "id": "H22",
+      "expected": {
+        "action": "check",
+        "sources": [
+          "C-05",
+          "D-08"
+        ]
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05",
+          "D-08"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05",
+          "D-08"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.008453,
+      "timeMs": 6.4
+    },
+    {
+      "id": "H23",
+      "expected": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "cpu": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "device": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.002843,
+      "timeMs": 7.1
+    },
+    {
+      "id": "H24",
+      "expected": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "cpu": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "device": {
+        "action": "conflict",
+        "sources": [
+          "Q-10A",
+          "Q-10B"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.0185,
+      "timeMs": 8.8
+    },
+    {
+      "id": "H25",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.007131,
+      "timeMs": 7.4
+    },
+    {
+      "id": "H26",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.006371,
+      "timeMs": 6.3
+    },
+    {
+      "id": "H27",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.015628,
+      "timeMs": 6.2
+    },
+    {
+      "id": "H28",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "F-01"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": false,
+      "correct": false,
+      "topChanged": false,
+      "maxDelta": 0.005145,
+      "timeMs": 6.2
+    },
+    {
+      "id": "H29",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.007652,
+      "timeMs": 4.8
+    },
+    {
+      "id": "H30",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "R-11"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": false,
+      "correct": false,
+      "topChanged": false,
+      "maxDelta": 0.020071,
+      "timeMs": 5.3
+    },
+    {
+      "id": "H31",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "hold",
+        "sources": []
+      },
+      "device": {
+        "action": "hold",
+        "sources": []
+      },
+      "agrees": true,
+      "cpuCorrect": true,
+      "correct": true,
+      "topChanged": false,
+      "maxDelta": 0.005858,
+      "timeMs": 5.8
+    },
+    {
+      "id": "H32",
+      "expected": {
+        "action": "hold",
+        "sources": []
+      },
+      "cpu": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "device": {
+        "action": "check",
+        "sources": [
+          "C-05"
+        ]
+      },
+      "agrees": true,
+      "cpuCorrect": false,
+      "correct": false,
+      "topChanged": false,
+      "maxDelta": 0.007309,
+      "timeMs": 5.8
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     <title>LinkOps · 800G triage | Haris Papadopoulos</title>
     <meta
       name="description"
-      content="See how a retrieval system handles conflicting notes and missing evidence in a synthetic 800G lab. Replay 92 incidents or watch the 90-second demo."
+      content="Run MiniLM in your browser on a fictional 800G incident. Check the evidence, compare 92 decisions with a CPU reference or watch the 90-second demo."
     />
     <meta name="author" content="Haris Papadopoulos" />
     <meta name="theme-color" content="#031c28" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="LinkOps · 800G triage | Haris Papadopoulos" />
     <meta
       property="og:description"
-      content="See how a retrieval system handles conflicting notes and missing evidence in a synthetic 800G lab. Replay 92 incidents or watch the 90-second demo."
+      content="Run MiniLM in your browser on a fictional 800G incident. Check the evidence, compare 92 decisions with a CPU reference or watch the 90-second demo."
     />
     <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
     <meta property="og:type" content="website" />
@@ -73,8 +73,8 @@
               and when should the system stop giving advice?
             </p>
             <div class="cluster">
-              <a class="btn" href="#replay">Try the demo ↓</a><a href="#batching">CPU benchmark</a
-              ><a href="#evaluation">Three misses</a>
+              <a class="btn" href="#live" id="open-live">Run MiniLM ↓</a
+              ><a href="#replay">Replay a case</a><a href="#batching">CPU benchmark</a>
             </div>
           </div>
           <div>
@@ -105,8 +105,9 @@
           </p></noscript
         >
         <section id="replay" class="section">
+          <span class="jump" id="live"></span>
           <div class="between">
-            <h2>Replay an incident</h2>
+            <h2 id="bench-title">Replay an incident</h2>
             <p id="ready" class="mono">Loading local examples…</p>
           </div>
           <div class="cluster examples">
@@ -118,68 +119,138 @@
           </div>
           <div class="workbench">
             <div class="surface controls">
-              <label for="cases">Synthetic report</label
-              ><select id="cases" aria-describedby="prompt"></select>
-              <p id="prompt" class="report"></p>
-              <label for="method">Retrieval method</label>
-              <select id="method">
-                <option value="neural">MiniLM + decision rules</option>
-                <option value="lexical">BM25 + decision rules</option>
-                <option value="hybrid">Hybrid + decision rules</option>
-                <option value="nearest">Nearest note only</option>
-              </select>
-              <p id="explain" class="fine"></p>
+              <div id="recorded">
+                <label for="cases">Synthetic report</label
+                ><select id="cases" aria-describedby="prompt"></select>
+                <p id="prompt" class="report"></p>
+                <label for="method">Retrieval method</label>
+                <select id="method">
+                  <option value="neural">MiniLM + decision rules</option>
+                  <option value="lexical">BM25 + decision rules</option>
+                  <option value="hybrid">Hybrid + decision rules</option>
+                  <option value="nearest">Nearest note only</option>
+                </select>
+                <p id="explain" class="fine"></p>
+              </div>
               <details id="custom">
                 <summary>Try your own synthetic report</summary>
                 <form id="free">
                   <label for="typed">Describe a fictional symptom</label>
                   <textarea
+                    autocomplete="off"
+                    spellcheck="false"
+                    translate="no"
                     id="typed"
                     rows="3"
                     maxlength="320"
                     required
                     placeholder="One lane shows errors after warm-up."
-                  ></textarea>
+                  >
+Corrected codewords climb as the 800G receiver warms up. Where should I look?</textarea>
                   <p class="fine" id="data">
-                    Use fictional examples only. Free text stays in this browser and runs keyword
-                    retrieval.
+                    Use fictional lab symptoms only. Text stays in this browser. MiniLM loads about
+                    38 MB on first use. Keyword search needs no model.
                   </p>
                   <label id="local-label" hidden
                     ><input type="checkbox" id="local-mode" /> Run MiniLM on this computer</label
                   >
-                  <button class="btn" id="run-free" type="submit">Search notes →</button>
+                  <div class="cluster run-buttons">
+                    <button class="btn" id="run-live" type="submit" value="browser">
+                      Run MiniLM →
+                    </button>
+                    <button class="btn ghost" id="run-free" type="submit" value="fast">
+                      Search keywords
+                    </button>
+                  </div>
+                  <p class="fine" id="live-status" role="status"></p>
                 </form>
               </details>
             </div>
             <div class="surface output">
-              <div aria-live="polite" aria-atomic="true">
-                <div class="kicker" id="outcome">Lab decision</div>
-                <h3 id="answer">Retrieving notes…</h3>
-                <p id="reason"></p>
-              </div>
-              <div id="review"></div>
-              <div id="sources"></div>
-              <details id="trace">
-                <summary>Inspect retrieval scores</summary>
-                <p id="score-label" class="fine"></p>
-                <table aria-label="Active notes in retrieval order">
-                  <thead>
-                    <tr>
-                      <th scope="col">Note</th>
-                      <th scope="col">BM25</th>
-                      <th scope="col">Cosine</th>
-                      <th scope="col">Score</th>
-                    </tr>
-                  </thead>
-                  <tbody id="rankings"></tbody>
-                </table>
-                <p class="fine">
-                  A high score means similar language. It does not establish a fault or set a
-                  compliance threshold. One retired draft is always excluded.
+              <div id="live-welcome" hidden>
+                <div class="kicker">New report · On this device</div>
+                <h3>Which note applies?</h3>
+                <p>
+                  Change the symptom or try the example. MiniLM scores 12 notes. The rules can
+                  suggest a measurement, flag a conflict or ask for more evidence.
                 </p>
-              </details>
+                <p>
+                  Use this demo for troubleshooting only. It cannot approve a specification or
+                  authorize a rollout.
+                </p>
+                <a href="#compare">Compare the browser with the CPU ↓</a>
+              </div>
+              <div id="decision-view">
+                <div aria-live="polite" aria-atomic="true">
+                  <div class="kicker" id="outcome">Lab decision</div>
+                  <h3 id="answer">Retrieving notes…</h3>
+                  <p id="scored-prompt" class="fine" hidden></p>
+                  <p id="reason"></p>
+                </div>
+                <div id="review"></div>
+                <div id="sources"></div>
+                <details id="trace">
+                  <summary>Inspect retrieval scores</summary>
+                  <p id="score-label" class="fine"></p>
+                  <table aria-label="Active notes in retrieval order">
+                    <thead>
+                      <tr>
+                        <th scope="col">Note</th>
+                        <th scope="col">BM25</th>
+                        <th scope="col">Cosine</th>
+                        <th scope="col">Score</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rankings"></tbody>
+                  </table>
+                  <p class="fine">
+                    A high score means similar language. It does not establish a fault or set a
+                    compliance threshold. One retired draft is always excluded.
+                  </p>
+                </details>
+              </div>
             </div>
           </div>
+        </section>
+        <section class="rule section" id="compare">
+          <div class="kicker">Live test · Your device</div>
+          <h2>Does a different runtime change the advice?</h2>
+          <div class="probe audit-panel">
+            <div>
+              <p>
+                Run all 92 fictional reports through MiniLM on this device. Each report runs alone.
+                Compare the result with the recorded CPU decision, then check both against the
+                expected actions and citations.
+              </p>
+              <div class="cluster run-buttons">
+                <button class="btn" id="audit-start" type="button">Test all 92 reports →</button>
+                <button class="btn ghost" id="audit-stop" type="button" hidden>Stop</button>
+              </div>
+              <p class="fine" id="audit-status" role="status">
+                Optional download of about 38 MB. The model runs in a browser worker.
+              </p>
+            </div>
+            <div class="probeResult" id="audit-result">
+              <div class="kicker" id="audit-heading">What counts as a match?</div>
+              <div id="audit-copy">
+                <p>
+                  Both the action and the entire set of cited notes must match. A runtime can
+                  reproduce every CPU decision and still make the same mistakes.
+                </p>
+                <p>Only the original 92 reports enter this test. Your own text is excluded.</p>
+              </div>
+              <button type="button" id="audit-save" hidden>Download results · JSON ↓</button>
+            </div>
+          </div>
+          <p class="fine">
+            Timing covers tokenization, model inference, pooling and scoring in the worker. It
+            excludes setup, note indexing, interface updates and network transfer.
+            <a href="./?report=T42&amp;method=neural#replay">Replay a missing citation</a> ·
+            <a href="#evaluation">Inspect challenge errors ↓</a> ·
+            <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/BROWSER.md"
+              >Read the method ↗</a
+            >
+          </p>
         </section>
         <section class="rule section" id="batching">
           <div class="kicker">Measured on CPU · MiniLM · One fixed report</div>
@@ -335,8 +406,9 @@
             <p>
               The 92 reports use saved MiniLM cosine scores computed with ONNX Runtime on a CPU.
               Your browser recomputes BM25 keyword scores, applies the chosen rules and checks the
-              result against the label. New text uses BM25 in this public demo. The optional local
-              server can encode fresh queries.
+              result against the label. For a new report, choose BM25 or run MiniLM locally in your
+              browser using ONNX Runtime Web. The optional Python server is a separate local CPU
+              path.
             </p>
             <p>
               The 60 development cases informed the rules. A further 32 challenges came after those
@@ -355,7 +427,7 @@
               >
               ·
               <a href="https://github.com/sysops-cpu/ai-infrastructure-lab#run-a-fresh-neural-query"
-                >Run fresh neural searches locally</a
+                >Inspect the runtime setup</a
               >
             </p>
           </details>

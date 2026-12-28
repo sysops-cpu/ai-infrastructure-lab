@@ -1,5 +1,7 @@
 import { triage, exact } from '../engine/linkops.mjs';
 import { inspectBatch } from './drift.mjs';
+import { browserEncoder } from './live.mjs';
+import { installDeviceTest } from './device-audit.mjs';
 const $ = (id) => document.getElementById(id);
 const text = (id, txt) => ($(id).textContent = txt);
 function el(tag, txt, cls = '') {
@@ -41,7 +43,17 @@ const buttons = [...document.querySelectorAll('[data-sample]')];
 let docs,
   samples,
   weights,
-  version = 0;
+  version = 0,
+  testing = false,
+  running = false,
+  previousCase,
+  previousMethod;
+function toggleRun(state) {
+  running = state;
+  $('typed').readOnly = state;
+  $('local-mode').disabled = state;
+  $('run-live').disabled = $('run-free').disabled = $('audit-start').disabled = state || testing;
+}
 function render(prompt, mode, scores, fixture = null) {
   let result = triage(prompt, docs, scores, mode === 'nearest' ? 'neural' : mode);
   if (mode === 'nearest') {
@@ -53,7 +65,16 @@ function render(prompt, mode, scores, fixture = null) {
       reason: 'The baseline returns the first match without checking applicability.',
     };
   }
-  text('outcome', (fixture?.id ?? 'Custom') + ' · ' + types[result.status]);
+  $('live-welcome').hidden = true;
+  $('decision-view').hidden = false;
+  $('scored-prompt').hidden = !!fixture;
+  text('scored-prompt', fixture ? '' : '“' + prompt + '”');
+  text(
+    'outcome',
+    (fixture?.id ?? (mode === 'neural' ? 'Fresh MiniLM' : 'Keywords')) +
+      ' · ' +
+      types[result.status],
+  );
   text('answer', titles[result.status]);
   text('reason', result.reason);
   const match = fixture && exact(result, fixture);
@@ -99,11 +120,19 @@ function choose(id, forceNeural = false) {
   const fixture = samples.get(id);
   if (!fixture) return;
   version++;
-  $('run-free').disabled = false;
+  if (!testing) {
+    toggleRun(false);
+    text('live-status', '');
+  }
+  $('custom').open = false;
+  $('recorded').hidden = false;
+  text('bench-title', 'Replay an incident');
   $('cases').value = id;
   $('method').disabled = false;
   if (forceNeural) $('method').value = 'neural';
   const mode = $('method').value;
+  previousCase = id;
+  previousMethod = mode;
   buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sample === id)));
   text('prompt', fixture.prompt);
   text('explain', hints[mode]);
@@ -163,13 +192,61 @@ async function start() {
         $('local-label').hidden = false;
         text(
           'data',
-          'Use fictional examples. If selected, local MiniLM receives the report on this computer only.',
+          'Use fictional examples. Browser MiniLM loads about 38 MB. The optional Python path sends text to the local server on this computer.',
         );
       }
     } catch {
       /* A static file server has no scoring endpoint. */
     }
   }
+  const encoder = browserEncoder(notes);
+  installDeviceTest({
+    encoder,
+    notes,
+    samples,
+    weights,
+    model: record,
+    busy: (value) => {
+      testing = value;
+    },
+  });
+  $('local-mode').onchange = () =>
+    text('run-free', $('local-mode').checked ? 'Run Python CPU' : 'Search keywords');
+  function newPrompt() {
+    $('live-welcome').hidden = false;
+    $('decision-view').hidden = true;
+    text('live-status', '');
+  }
+  function openEntry() {
+    if ($('recorded').hidden) return;
+    $('recorded').hidden = true;
+    history.replaceState(null, '', location.pathname + (selfHosted ? '?local=1' : '') + '#live');
+    text('bench-title', 'Try a new report');
+    buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    newPrompt();
+  }
+  $('typed').oninput = newPrompt;
+  $('custom').ontoggle = () => {
+    if ($('custom').open) openEntry();
+    else if ($('recorded').hidden) {
+      $('method').value = previousMethod;
+      choose(previousCase);
+    }
+  };
+  function showLive() {
+    $('custom').open = true;
+    openEntry();
+    $('replay').scrollIntoView({ block: 'start' });
+  }
+  $('open-live').onclick = (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', location.pathname + (selfHosted ? '?local=1' : '') + '#live');
+    showLive();
+  };
+  if (location.hash === '#live') showLive();
+  addEventListener('hashchange', () => {
+    if (location.hash === '#live') showLive();
+  });
   $('free').onsubmit = async (e) => {
     e.preventDefault();
     const prompt = $('typed').value.trim();
@@ -177,12 +254,27 @@ async function start() {
       $('typed').focus();
       return;
     }
+    if (testing || running) return;
     const now = ++version;
-    const local = !$('local-label').hidden && $('local-mode').checked;
-    $('run-free').disabled = true;
+    const browser = e.submitter?.id === 'run-live';
+    const local = !browser && !$('local-label').hidden && $('local-mode').checked;
+    toggleRun(true);
+    text(
+      'live-status',
+      browser
+        ? encoder.ready
+          ? 'Scoring on your device…'
+          : 'Loading and checking the model. About 38 MB on first use…'
+        : 'Searching…',
+    );
     try {
-      let scores = null;
-      if (local) {
+      let scores = null,
+        elapsed;
+      if (browser) {
+        const fresh = await encoder.score(prompt);
+        scores = fresh.scores;
+        elapsed = fresh.timeMs;
+      } else if (local) {
         const response = await fetch('/api/score', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -192,24 +284,44 @@ async function start() {
         scores = (await response.json()).cosines;
       }
       if (now !== version) return;
-      const mode = local ? 'neural' : 'lexical';
+      const mode = local || browser ? 'neural' : 'lexical';
       $('method').value = mode;
       $('method').disabled = true;
       $('cases').selectedIndex = -1;
       buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
       text('prompt', prompt);
-      text('explain', local ? 'Fresh MiniLM scores from the local CPU encoder.' : hints.lexical);
-      render(prompt, mode, scores);
-      history.replaceState(
-        null,
-        '',
-        location.pathname + (selfHosted ? '?local=1' : '') + '#replay',
+      text(
+        'explain',
+        browser
+          ? 'Fresh MiniLM scores computed in this browser. A reviewer must confirm scope.'
+          : local
+            ? 'Fresh MiniLM scores from the local CPU encoder.'
+            : hints.lexical,
       );
-    } catch {
-      if (now === version)
-        text('data', 'The local encoder is unavailable. Uncheck MiniLM to run a keyword search.');
+      render(prompt, mode, scores);
+      text(
+        'live-status',
+        browser
+          ? 'MiniLM · ' + elapsed.toFixed(1) + ' ms to encode and score, excluding setup.'
+          : local
+            ? 'Scored on the local Python server.'
+            : 'Keyword search complete.',
+      );
+      if (matchMedia('(max-width: 795px)').matches)
+        $('outcome').scrollIntoView({ block: 'center' });
+      history.replaceState(null, '', location.pathname + (selfHosted ? '?local=1' : '') + '#live');
+    } catch (error) {
+      if (now === version) {
+        const message =
+          error.message === 'length'
+            ? 'Shorten the report to 254 word pieces or fewer.'
+            : browser
+              ? 'MiniLM could not run here. Check your connection and WebAssembly support or select keyword search.'
+              : 'The local encoder is unavailable. Uncheck MiniLM to run a keyword search.';
+        text('live-status', message);
+      }
     } finally {
-      if (now === version) $('run-free').disabled = false;
+      if (now === version) toggleRun(false);
     }
   };
 }
