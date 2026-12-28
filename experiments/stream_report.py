@@ -53,22 +53,32 @@ def stats(rows):
     return out
 
 
-def validate(rows, note_ids):
+def settings(axis):
+    if axis == "slots":
+        return SLOTS
+    if axis == "batchThreads":
+        return (4, 8, 16)
+    raise ValueError("Unknown experimental variable")
+
+
+def validate(rows, note_ids, axis="slots"):
     if len(note_ids) != 12 or len(set(note_ids)) != len(note_ids):
         raise ValueError("12 distinct notes required")
     expected = {
-        (b, slots, condition, note_ids[(i + b) % 12]): (
-            order.index(slots),
+        (b, level, condition, note_ids[(i + b) % 12]): (
+            order.index(level),
             i // (4 if condition == "burst" else 1),
         )
-        for b, order in enumerate(ORDERS)
-        for slots in SLOTS
+        for b, order in enumerate(itertools.permutations(settings(axis)))
+        for level in settings(axis)
         for condition in CONDITIONS
         for i in range(12)
     }
     sizes = {}
     for r in rows:
-        key = r["block"], r["slots"], r["condition"], r["note"]
+        if axis == "batchThreads" and r["slots"] != 4:
+            raise ValueError("The thread sweep holds four slots fixed")
+        key = r["block"], r[axis], r["condition"], r["note"]
         if expected.pop(key, None) != (r["position"], r["group"]):
             raise ValueError("duplicate, unexpected or misordered trial")
         for k in ("offsetMs", "endMs"):
@@ -86,45 +96,46 @@ def validate(rows, note_ids):
         raise ValueError("incomplete design")
 
 
-def summarize(rows, note_ids):
-    validate(rows, note_ids)
+def summarize(rows, note_ids, axis="slots"):
+    validate(rows, note_ids, axis)
+    levels = settings(axis)
     metrics = {}
-    for slot in SLOTS:
-        metrics[str(slot)] = {}
+    for level in levels:
+        metrics[str(level)] = {}
         for condition in CONDITIONS:
             subset = [
-                r for r in rows if r["slots"] == slot and r["condition"] == condition
+                r for r in rows if r[axis] == level and r["condition"] == condition
             ]
             blocks = [
                 stats([r for r in subset if r["block"] == b])
                 for b in range(len(ORDERS))
             ]
-            metrics[str(slot)][condition] = {
+            metrics[str(level)][condition] = {
                 "pooled": stats(subset),
                 "passingBlocks": sum(b["passes"] for b in blocks),
                 "blocks": blocks,
             }
     passed = [
-        slot
-        for slot in SLOTS
-        if all(metrics[str(slot)][c]["pooled"]["passes"] for c in CONDITIONS)
+        level
+        for level in levels
+        if all(metrics[str(level)][c]["pooled"]["passes"] for c in CONDITIONS)
     ]
     pairs = {
         (r["block"], r["note"]): r["textDigest"]
         for r in rows
-        if r["ok"] and r["condition"] == "solo" and r["slots"] == 1
+        if r["ok"] and r["condition"] == "solo" and r[axis] == levels[0]
     }
     changes = {}
-    for slot in SLOTS:
+    for level in levels:
         selected = [
             r
             for r in rows
-            if r["slots"] == slot
+            if r[axis] == level
             and r["condition"] == "burst"
             and r["ok"]
             and (r["block"], r["note"]) in pairs
         ]
-        changes[str(slot)] = {
+        changes[str(level)] = {
             "comparisons": len(selected),
             "different": sum(
                 r["textDigest"] != pairs[r["block"], r["note"]] for r in selected
@@ -132,7 +143,11 @@ def summarize(rows, note_ids):
         }
     return {
         "targets": TARGETS,
-        "selectedSlots": min(passed) if passed else None,
-        "burstTextVsOneSlotSolo": changes,
+        ("selectedSlots" if axis == "slots" else "selectedBatchThreads"): min(passed)
+        if passed
+        else None,
+        (
+            "burstTextVsOneSlotSolo" if axis == "slots" else "burstTextVsFourThreadSolo"
+        ): changes,
         "metrics": metrics,
     }

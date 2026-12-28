@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import http.client
+import itertools
 import json
 import os
 import secrets
@@ -17,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
-from stream_report import CONDITIONS, ORDERS, TOKENS, summarize
+from stream_report import CONDITIONS, TOKENS, settings, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
@@ -157,7 +158,7 @@ def ready(port, headers):
 
 
 @contextmanager
-def server(exe, model, slots):
+def server(exe, model, slots, batch_threads=4):
     with socket.socket() as probe:
         probe.bind((HOST, 0))
         port = probe.getsockname()[1]
@@ -180,6 +181,7 @@ def server(exe, model, slots):
             str(slots),
             *FLAGS,
         ]
+        args[args.index("--threads-batch") + 1] = str(batch_threads)
         env = {k: v for k, v in os.environ.items() if not k.startswith("LLAMA_")}
         proc = subprocess.Popen(
             args,
@@ -209,7 +211,7 @@ def server(exe, model, slots):
                     proc.wait()
 
 
-def measure(exe, model):
+def measure(exe, model, axis="slots"):
     with model.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != SHA:
             raise ValueError("Expected the pinned Q4_K_M file")
@@ -228,12 +230,15 @@ def measure(exe, model):
     bodies = {key: encode(text) for key, text in prompts().items()}
     ids = list(bodies)
     rows = []
+    orders = tuple(itertools.permutations(settings(axis)))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for b, order in enumerate(ORDERS):
+        for b, order in enumerate(orders):
             sequence = ids[b:] + ids[:b]
-            for position, slots in enumerate(order):
-                print("Block", b + 1, "of", len(ORDERS), "slots", slots, flush=True)
-                with server(exe, model, slots) as endpoint:
+            for position, level in enumerate(order):
+                slots = level if axis == "slots" else 4
+                batch_threads = level if axis == "batchThreads" else 4
+                print("Block", b + 1, "of", len(orders), axis, level, flush=True)
+                with server(exe, model, slots, batch_threads) as endpoint:
                     warm = group(
                         pool,
                         endpoint,
@@ -254,6 +259,11 @@ def measure(exe, model):
                                         "block": b,
                                         "position": position,
                                         "slots": slots,
+                                        **(
+                                            {"batchThreads": level}
+                                            if axis == "batchThreads"
+                                            else {}
+                                        ),
                                         "condition": condition,
                                         "group": i // width,
                                         "note": key,
@@ -264,9 +274,17 @@ def measure(exe, model):
         "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF Q4_K_M",
         "sha256": SHA,
         "server": "llama.cpp b13758 CPU",
-        "flags": FLAGS,
+        "flags": [
+            (
+                "varies"
+                if axis == "batchThreads" and i == FLAGS.index("--threads-batch") + 1
+                else value
+            )
+            for i, value in enumerate(FLAGS)
+        ],
+        "variable": axis,
         "workload": hashlib.sha256(b"".join(bodies.values())).hexdigest(),
-        "summary": summarize(rows, ids),
+        "summary": summarize(rows, ids, axis),
         "rows": rows,
     }
 
@@ -283,23 +301,35 @@ if __name__ == "__main__":
         type=Path,
         help="Recompute a saved summary without running the server",
     )
+    parser.add_argument(
+        "--variable", choices=["slots", "batchThreads"], default="slots"
+    )
     opts = parser.parse_args()
     if opts.verify:
         data = json.loads(opts.verify.read_text(encoding="utf8"))
-        if summarize(data["rows"], list(prompts())) != data["summary"]:
+        variable = data.get("variable", "slots")
+        payload = hashlib.sha256(
+            b"".join(encode(v) for v in prompts().values())
+        ).hexdigest()
+        if data["sha256"] != SHA or data["workload"] != payload:
+            raise SystemExit("Model or prompts have changed")
+        if summarize(data["rows"], list(prompts()), variable) != data["summary"]:
             raise SystemExit("Summary does not match the records")
         print(
             "Recomputed",
             len(data["rows"]),
-            "requests. Selected slots:",
-            data["summary"]["selectedSlots"],
+            "requests. Selected",
+            variable,
+            data["summary"][
+                "selectedSlots" if variable == "slots" else "selectedBatchThreads"
+            ],
         )
     else:
         if not opts.model or not opts.server:
             parser.error("Both --model and --server are required")
         if opts.out.exists():
             parser.error("Choose an unused output filename")
-        trial = measure(opts.server.resolve(), opts.model.resolve())
+        trial = measure(opts.server.resolve(), opts.model.resolve(), opts.variable)
         with opts.out.open("x", encoding="utf8", newline="\n") as f:
             json.dump(trial, f, indent=2, allow_nan=False)
             f.write("\n")
