@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Four reviewers, one GPU | Haris Papadopoulos</title>
+    <meta
+      name="description"
+      content="Challenge a serving decision across 34 measured groups of four requests, including the queue and a failed recovery."
+    />
+    <meta name="author" content="Haris Papadopoulos" />
+    <meta name="theme-color" content="#031c28" />
+    <link rel="canonical" href="https://sysops-cpu.github.io/ai-infrastructure-lab/service/" />
+    <meta property="og:title" content="Four reviewers, one GPU | Haris Papadopoulos" />
+    <meta
+      property="og:description"
+      content="Challenge a serving decision across 34 measured groups of four requests, including the queue and a failed recovery."
+    />
+    <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sysops-cpu.github.io/ai-infrastructure-lab/service/" />
+    <meta
+      property="og:image"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/assets/service.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta
+      property="og:image:alt"
+      content="A single worker reduced latency p95 from 1,687 to 1,060 milliseconds in this rehearsal."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg" />
+    <link rel="preload" href="../assets/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="../study.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body class="study">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><svg
+            aria-hidden="true"
+            width="52"
+            viewBox="0 0 70 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+            <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+            <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+            <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+          >Haris Papadopoulos</a
+        >
+        <nav aria-label="Main">
+          <a href="../">Lab</a> <a href="../fleet/">GPU capacity</a>
+          <a href="../telecom/">Model quality</a>
+          <a class="git" href="https://github.com/sysops-cpu/ai-infrastructure-lab"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="study-intro night">
+        <div class="wrap">
+          <div class="kicker">Serving test &nbsp; / &nbsp; Four reviewers · One GPU</div>
+          <h1>Can a queue make answers faster?</h1>
+          <p class="lede">
+            Four reviewers submit questions together. On the same GPU, starting one question at a
+            time cut decision time at the 95th percentile from 1,687 to 1,060 ms. The clock includes
+            the wait.
+          </p>
+          <p class="source">
+            34 groups per design · 544 model calls in the comparison ·
+            <a href="#restart">Why the first release stopped</a> ·
+            <a href="#evidence">Audit the run</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap lab-setup" aria-labelledby="title">
+        <div class="section-head">
+          <h2 id="title">Replay a group of four</h2>
+          <div class="actions">
+            <button class="plain" id="reset" type="button" disabled>Reset to 21</button>
+            <button class="btn ghost" id="print" type="button" disabled>
+              Print decision brief
+            </button>
+          </div>
+        </div>
+        <p role="status" id="status">Checking the recorded decisions…</p>
+        <noscript
+          ><p>
+            <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/SERVICE.md"
+              >Read the results without JavaScript.</a
+            >
+          </p></noscript
+        >
+        <div id="activity" hidden>
+          <div class="pick">
+            <label for="wave">Group <span id="chosen"></span> / 34</label>
+            <input
+              type="range"
+              min="1"
+              max="34"
+              value="21"
+              id="wave"
+              step="1"
+              aria-describedby="slide-help"
+            />
+            <div class="stepper">
+              <button type="button" id="prev" aria-label="Previous group">←</button
+              ><button type="button" id="next" aria-label="Next group">→</button>
+            </div>
+          </div>
+          <p id="slide-help" class="fine">
+            Start with the only group that lost suggestions to the cutoff. Then move the slider to
+            see when starting together won.
+          </p>
+          <div id="plots" class="charts"></div>
+          <div class="legend-line">
+            <span class="chip queued">Time before worker starts</span
+            ><span class="chip">Model work</span><span class="chip high">Work after cutoff</span
+            ><span class="chip limit">1,850 ms cutoff</span>
+          </div>
+          <p id="why" role="status" aria-live="polite"></p>
+          <p class="fine">
+            Rows follow each design’s actual arrival order. The label gives the time from planned
+            arrival until the reviewer saw a suggestion or a referral. Bars extend until model work
+            finished. Every group used the same four questions across designs.
+          </p>
+          <div class="cluster toolbox">
+            <a id="scenario-url" href="./">Link to this group</a
+            ><button type="button" id="download" class="plain">Download all 272 decisions</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="aside-study" id="verdict">
+        <div class="wrap section column-copy">
+          <div>
+            <div class="kicker">What to approve</div>
+            <h2>Try one supervised session</h2>
+            <p>
+              Four questions arrive together every two seconds. Let one run and at most three wait.
+              When a fifth arrives to a full queue, send it to a human. Keep the ordinary review
+              process available throughout.
+            </p>
+            <p>
+              Both designs made 11 wrong suggestions. The serial design showed four additional
+              correct ones and reached exactly 90% accuracy. A trainer must check every answer. One
+              more error would miss the target.
+            </p>
+          </div>
+          <div class="reading">
+            <h3>What could change the decision?</h3>
+            <p>
+              Use new, approved terminology questions and compare review time and consequential
+              errors with unassisted work. Include recovery time, rejected items and corrections.
+              Stop if either outcome worsens.
+            </p>
+            <p>
+              The last reviewer got a decision sooner with the queue in 21 of 34 groups. Starting
+              together was faster in the other 13. The lower overall p95 does not make every group
+              faster.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section locked rule" id="comparison">
+        <div class="kicker">All 136 decisions per design</div>
+        <h2>One group changed the recommendation</h2>
+        <p>
+          A suggestion requires the same answer in two option orders and both token scores at or
+          above .99. A late pair, a full queue or a failed call means manual review. The cutoff
+          leaves 150 ms inside a two-second target.
+        </p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Comparison across the 34 groups">
+          <table>
+            <thead>
+              <tr>
+                <th>Design</th>
+                <th>Correct / shown</th>
+                <th>Accuracy</th>
+                <th>Referred</th>
+                <th>p95</th>
+                <th>Slowest decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Four active</th>
+                <td>95 / 106</td>
+                <td>89.6%</td>
+                <td>30</td>
+                <td>1,687 ms</td>
+                <td>1,855 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">One active</th>
+                <td>99 / 110</td>
+                <td>90.0%</td>
+                <td>26</td>
+                <td>1,060 ms</td>
+                <td>1,193 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">
+          Each design withheld 16 disagreements and 10 low scores. Four active workers also lost all
+          four suggestions in group 21. Three of those pairs finished between the cutoff and two
+          seconds. One finished after two seconds. Moving the cutoff afterward would change the
+          agreed test.
+        </p>
+        <details>
+          <summary>What did the queue cost the last person?</summary>
+          <p>
+            The median start times with one active worker were 10, 245, 484 and 716 ms by position.
+            With four active workers they were all about 11 ms. On this workstation, shorter
+            processing times outweighed the wait in 21 groups.
+          </p>
+          <p>
+            The scheduled test used four fresh starts per design. All eight first groups met the
+            service checks. The serial p95 was lower in each of the four blocks. These measurements
+            cannot isolate the cause or predict results on other servers.
+          </p>
+        </details>
+      </section>
+
+      <section id="restart" class="wrap section rule">
+        <div class="kicker">Before the scheduling change</div>
+        <h2>Why the original service stayed on hold</h2>
+        <div class="column-copy history">
+          <div>
+            <h3>1. Fast answers hid lost work</h3>
+            <p>
+              At four arrivals per second, 99 of 110 suggestions were right. All 136 reached the
+              model. At eight, accuracy rose to 51 of 55, but 70 arrivals found the service full and
+              one missed its deadline. Fewer than half the questions received an answer.
+            </p>
+            <p>
+              After a process restart all four initial questions missed the suggestion cutoff. That
+              failed a required check even at the lower rates. The system kept the answers hidden.
+            </p>
+          </div>
+          <div>
+            <h3>2. A longer startup check failed</h3>
+            <p>
+              In eight paired comparisons, a basic warmup admitted three starts that missed the next
+              test. Two extra groups of realistic questions admitted four. Median startup rose from
+              4.92 to 7.42 seconds. Keep the simpler warmup.
+            </p>
+            <p>
+              The original rate test stopped there. The scheduled session above is a different
+              proposal for four reviewers. There is no claim of continuous service capacity.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>How did the serial design handle failures?</summary>
+          <p>
+            <strong>Stalled response.</strong> Delay the active reply by 2.2 seconds. All four
+            reviewers receive referrals by 1,855 ms. The three expired questions never reach the
+            model. A fifth arrives while all four places are still held. The late answer changes
+            nothing.
+          </p>
+          <p>
+            <strong>Lost process.</strong> Stop the local server after transmitting the second
+            request. The first answer stays hidden. A referral takes 384 ms. The next item goes
+            straight to manual review without a model call.
+          </p>
+          <p>
+            <strong>Explicit restart.</strong> Starting and warming a new process takes 4.86
+            seconds. Once ready, it finishes the four recovery decisions within 946 ms. Manual
+            review covers the gap.
+          </p>
+        </details>
+      </section>
+      <section id="evidence" class="wrap section provenance rule">
+        <h2>Reproduce the decision</h2>
+        <p>
+          These are recorded local runs of Qwen2.5 7B Q4_K_M on a Radeon RX 6950 XT. The same 136
+          <a href="../telecom/#terminology">TeleQnA terminology questions</a> were reused to compare
+          serving designs. This measures system behavior on known questions. The customer and
+          service terms are fictional.
+        </p>
+        <p>
+          From a checkout with Python 3.12 and SQLite, run
+          <code>python experiments/verify.py</code> to check the saved records offline. The page
+          also recalculates the decision in your browser.
+        </p>
+        <div class="cluster sources">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/SERVICE.md"
+            >Read all results</a
+          >
+          <a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/4a8a2772f4f2155ae685f36256968e2f17e92d75/experiments/WAVES-PROTOCOL.md"
+            >Rules before collection</a
+          >
+          <a href="../benchmarks/waves.json">Anonymous records</a>
+          <a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/review_gate.py"
+            >Admission code</a
+          >
+          <a
+            href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/waves_audit.sql"
+            >SQL check</a
+          >
+        </div>
+      </section>
+      <section id="paper" class="paper" aria-label="Printable decision brief"></section>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <div>
+          <a class="brand" href="../"
+            ><svg
+              aria-hidden="true"
+              width="52"
+              viewBox="0 0 70 38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+              <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+              <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+              <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+            >Haris Papadopoulos</a
+          >
+          <p>
+            Independent work with AI assistance. The buyer and terms are fictional. All source data
+            and assumptions are identified above.
+          </p>
+        </div>
+        <div class="cluster">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab">Source code</a
+          ><a href="https://github.com/sysops-cpu">GitHub</a
+          ><a href="https://www.linkedin.com/in/haris-papadopoulos/">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

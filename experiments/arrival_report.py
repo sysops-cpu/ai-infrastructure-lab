@@ -53,7 +53,22 @@ def validate(row):
     )
     attempted, valid = row["attempts"], row["valid"]
     if not attempted:
-        require(done is None and outcome is None and not valid, "Spurious worker")
+        if done is not None:
+            require(natural(done) and done >= arrival and not valid, "Spurious worker")
+            require(
+                (
+                    route == outcome == "deadline"
+                    and end >= DEADLINE_NS // 1000 - 20000
+                    and done >= DEADLINE_NS // 1000
+                )
+                or (
+                    route == outcome == "suspended"
+                    and done <= end < DEADLINE_NS // 1000
+                ),
+                "Unexpected queued result",
+            )
+            return
+        require(outcome is None and not valid, "Spurious worker")
         require(route in ("overload", "suspended", "deadline"), "Missing model call")
         if route == "deadline":
             require(arrival >= DEADLINE_NS // 1000, "Early refusal")

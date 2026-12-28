@@ -2,18 +2,22 @@
 
 Would you sign a GPU capacity commitment? Would you show a trainee an answer because it arrived on time? Two independent studies let you challenge my recommendations and reproduce the decisions.
 
-[**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Capacity workshop](WORKSHOP.md) · [Model evaluation](TELECOM.md) · [Buyer slides](docs/decision/the-sixth-replica.pdf) · [Run MiniLM](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live)
+[**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Capacity workshop](WORKSHOP.md) · [Model evaluation](TELECOM.md) · [Serving and recovery](SERVICE.md) · [Buyer slides](docs/decision/the-sixth-replica.pdf) · [Run MiniLM](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#live)
 
 | [![GPU capacity replay](docs/assets/fleet.png)](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/) | [![Local model quality and latency test](docs/assets/telecom.png)](https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/) |
 |:--|:--|
 | **Would you commit 378 of 400 GPU servers?** In 49 weeks of public fault records, an offer of 367 passed both test periods but missed one weekly target. | **Would a faster answer help the trainee?** The 7B GPU returned 406 correct answers on time versus 37 on CPU. It still returned 170 wrong answers. |
-| [Change the terms](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/) · [Run the offline workshop](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/#workshop) | [Test the model](https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/) · [See the SQL check](https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/experiments/telecom_audit.sql) |
-
+| [Change the terms](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/) · [Run the offline workshop](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/#workshop) | [Compare model answers](https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/) · [Replay the queue](https://sysops-cpu.github.io/ai-infrastructure-lab/service/) |
 
 ## What I would approve
 
 - [**Pilot 367 of 400 servers**](FLEET.md) only if availability is measured across each period as a whole. Weekly reporting changes the answer. The [offline tool](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/#workshop) lets a buyer lock a commitment, supply anonymous counts and print the outcome. A second SQL implementation verifies the replay of [StepFun’s real trace](https://github.com/stepfun-ai/InfiniteHBD-Trace).
 - [**Keep broad telecom review manual.**](TELECOM.md) Across 6,144 local requests, no one-pass configuration met the accuracy target. Only a reviewer-supervised terminology pilot qualified on [136 different questions](https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/#terminology). It scored 99 correct in 110 shown and referred 26. One more error would fail.
+- [**Schedule four reviewers.**](SERVICE.md) The initial service failed recovery. A longer warmup still admitted four starts that missed their next test. In a separate comparison, processing one question at a time cut decision p95 from 1,687 to 1,060 ms including the queue. The same 11 wrong suggestions still needed human review.
+
+[**Replay the decisive group**](https://sysops-cpu.github.io/ai-infrastructure-lab/service/?group=21) · [Compare all 34 groups](https://sysops-cpu.github.io/ai-infrastructure-lab/service/) · [Inspect the failed release](experiments/READINESS-PROTOCOL.md)
+
+Run `python experiments/verify.py` after cloning to recompute the recorded decisions with Python 3.12 and SQLite. It needs no GPU, account or extra packages. Add `--weekly` and the 367-server capacity decision reverses.
 
 The GPU fleet is a public historical sample. CPU and GPU inference measurements came from a single workstation. Buyer terms are fictional. Neither study represents a production deployment.
 

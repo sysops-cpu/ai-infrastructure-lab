@@ -39,6 +39,7 @@ class Work:
     valid: int
     finished: int
     outcome: str
+    began: int
     choice: int | None = field(default=None, repr=False)
 
 
@@ -50,6 +51,12 @@ class Decision:
     route: str
     suggestion: int | None = field(default=None, repr=False)
     _worker: asyncio.Future[Work] | None = field(default=None, repr=False)
+
+    def begin_us(self) -> int | None:
+        """Time to dispatch from planned arrival, including any queueing."""
+        if self._worker is None or not self._worker.result().attempts:
+            return None
+        return (self._worker.result().began - self.scheduled) // 1000
 
     def observation(self, reference: int) -> dict:
         """Call after drain. Late work supplies diagnostics only, never a new decision."""
@@ -67,15 +74,18 @@ class Decision:
 
 
 class ReviewGate:
-    """One event loop owns admission. Blocking model calls run on four workers.
+    """One event loop owns admission. At most four items can occupy the service.
 
     The model adapter must set finite I/O timeouts. Closing this controller drains
     outstanding calls. Only a fresh controller admits work after a backend fault.
     """
 
-    def __init__(self, generate: Callable[[Question, bool], Prediction]):
+    def __init__(
+        self, generate: Callable[[Question, bool], Prediction], *, serial=False
+    ):
         self._generate = generate
-        self._pool = ThreadPoolExecutor(max_workers=CAPACITY)
+        self._serial = serial
+        self._pool = ThreadPoolExecutor(max_workers=1 if serial else CAPACITY)
         self._suspended = threading.Event()
         self._pending: set[asyncio.Future[Work]] = set()
         self._closed = False
@@ -94,7 +104,14 @@ class ReviewGate:
         if self._pending:
             await asyncio.wait(self._pending.copy())
 
-    def _pair(self, q: Question) -> Work:
+    def _pair(self, q: Question, end: int) -> Work:
+        began = perf_counter_ns()
+        if self._serial:
+            # A queued item can expire or encounter a lost process before dispatch.
+            if began >= end:
+                return Work(0, 0, began, "deadline", began)
+            if self._suspended.is_set():
+                return Work(0, 0, began, "suspended", began)
         answers = []
         for rotated in (False, True):
             try:
@@ -116,7 +133,7 @@ class ReviewGate:
             else:
                 continue
             self._suspended.set()
-            return Work(len(answers) + 1, len(answers), perf_counter_ns(), fault)
+            return Work(len(answers) + 1, len(answers), perf_counter_ns(), fault, began)
 
         first, second = answers
         if first.index != second.index:
@@ -126,7 +143,12 @@ class ReviewGate:
         else:
             route = "shown"
         return Work(
-            2, 2, perf_counter_ns(), route, first.index if route == "shown" else None
+            2,
+            2,
+            perf_counter_ns(),
+            route,
+            began,
+            first.index if route == "shown" else None,
         )
 
     async def review(self, q: Question, scheduled: int | None = None) -> Decision:
@@ -139,14 +161,16 @@ class ReviewGate:
             raise ValueError("Arrival must be due")
         end = scheduled + DEADLINE_NS
 
-        # No await between counting busy workers and reserving a new slot.
+        # No await between counting outstanding items and reserving a slot.
         if received >= end:
             return Decision(scheduled, received, perf_counter_ns(), "deadline")
         if self._suspended.is_set():
             return Decision(scheduled, received, perf_counter_ns(), "suspended")
         if len(self._pending) >= CAPACITY:
             return Decision(scheduled, received, perf_counter_ns(), "overload")
-        future = asyncio.get_running_loop().run_in_executor(self._pool, self._pair, q)
+        future = asyncio.get_running_loop().run_in_executor(
+            self._pool, self._pair, q, end
+        )
         self._pending.add(future)
         future.add_done_callback(self._pending.discard)
 

@@ -39,7 +39,15 @@ function valid(r) {
   check([start, end, attempts, ok].every(whole) && end >= start);
   check(route === 'shown' ? typeof correct === 'boolean' : correct === null);
   if (!attempts) {
-    check(done === null && result === null && !ok);
+    if (done !== null) {
+      check(whole(done) && done >= start && !ok && route === result);
+      check(
+        (route === 'deadline' && end >= 1830000 && done >= 1850000) ||
+          (route === 'suspended' && done <= end && end < 1850000)
+      );
+      return;
+    }
+    check(result === null && !ok);
     check(
       route === 'overload' || route === 'suspended' || (route === 'deadline' && start >= 1850000)
     );

@@ -12,7 +12,9 @@ import arrival_report
 import audit_telecom
 import fleet
 import lexicon
+import readiness
 import telecom_report
+import wave_report
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "docs" / "benchmarks"
@@ -124,6 +126,22 @@ def arrival_check(doc):
     return summary
 
 
+def wave_check(doc):
+    result = wave_report.assess(doc)
+    rows = query("waves", doc)
+    require([v["arm"] for v in rows] == ["immediate", "serial"], "scheduled designs")
+    for row in rows:
+        r = result[row.pop("arm")]
+        match = {
+            **r,
+            "shown": r["counts"]["shown"],
+            "missed_waves": len(r["blocked_waves"]),
+            "missed_starts": r["first_waves"].count(False),
+        }
+        require(all(v == match[k] for k, v in row.items()), "SQL wave summary")
+    return result
+
+
 def run(offer, weekly):
     capacity = read("fleet")
     original = fleet_check(capacity)
@@ -162,6 +180,24 @@ def run(offer, weekly):
             f"{label}={'pass' if ok else 'fail'}"
             for label, ok in traffic["drills"].items()
         )
+    )
+    trials = read("readiness")
+    for policy, trial in readiness.verify(trials).items():
+        print(
+            f"Startup  | {policy}: {trial['unsafe_open']} of {trial['starts']} opened and missed, "
+            f"median readiness {trial['median_us'] / 1e6:.2f} s."
+        )
+    print("Original full retest authorized:", trials["repeat"])
+    waves = wave_check(read("waves"))
+    for arm in ("immediate", "serial"):
+        r = waves[arm]
+        print(
+            f"Waves    | {arm}: {r['correct']}/{r['counts']['shown']} correct, "
+            f"{len(r['blocked_waves'])}/34 waves with service referrals, p95 {r['p95_us'] / 1000:.1f} ms."
+        )
+    print("Serial expiry, loss and restart:", waves["drills"])
+    print(
+        "Scheduled session eligible for another supervised test:", waves["next_trial"]
     )
     print(
         "Verified saved records. No model inference, raw label audit or production traffic."

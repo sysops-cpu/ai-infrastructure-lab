@@ -35,7 +35,7 @@ The clock changes the result too. The two-pass GPU p95 missed the target in one 
 
 ## A different product decision on new questions
 
-**Approve a reviewer-only terminology pilot.** The 7B GPU got 163 of 192 terminology questions right on the first pass, versus 108 of 192 detailed standards questions. This distinction emerged during analysis. Testing a narrower use on those same questions would reward hindsight.
+**Terminology qualified for a reviewer-supervised evaluation.** The 7B GPU got 163 of 192 terminology questions right on the first pass, versus 108 of 192 detailed standards questions. This distinction emerged during analysis. Testing a narrower use on those same questions would reward hindsight.
 
 After the broad rejection I [locked a separate follow-up](https://github.com/sysops-cpu/ai-infrastructure-lab/blob/3c31894bc7e5bd09ae40b567551582000d1a76ec/experiments/LEXICON-PROTOCOL.md) and ran all 136 eligible terminology items left after deduplication and the original split. That added 272 calls. In this proposal a trainer supplies questions already classified as terminology. The study does not evaluate automatic topic selection.
 
@@ -50,6 +50,10 @@ The fixed rule met the same terms. Coverage was 80.9%. All 272 calls succeeded, 
 **One more wrong suggestion would drop accuracy to 89.1%.** The descriptive 95% Wilson interval is 83.0–94.3%. The 11 wrong suggestions occur at positions 12, 54, 62, 66, 69, 87, 98, 101, 102, 107 and 135 in the anonymous follow-up order. [Inspect the one-answer sensitivity](https://sysops-cpu.github.io/ai-infrastructure-lab/telecom/#terminology) · [All follow-up records](docs/benchmarks/lexicon.json)
 
 For a real pilot, use trainer-approved reference passages and a new question set. Compare review time and consequential errors against unassisted review. Require human approval for every suggestion. Keep the manual process if speed or quality worsens. Expansion to standards questions requires a separate decision.
+
+### Would the service be ready?
+
+The [initial service rehearsal](SERVICE.md) subsequently failed after a process restart. Two additional warmup groups did not fix it. Only a different, scheduled proposal for four reviewers cleared its service criteria. It kept all 11 wrong suggestions. [Compare the two schedules](https://sysops-cpu.github.io/ai-infrastructure-lab/service/).
 
 ## Experiment design
 

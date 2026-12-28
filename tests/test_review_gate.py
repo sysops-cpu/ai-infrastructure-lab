@@ -106,6 +106,45 @@ class Review(unittest.IsolatedAsyncioTestCase):
                     self.assertIsNone(r.observation(1)["correct"])
                 self.assertEqual((await gate.review(Q)).route, "shown")
 
+    async def test_serial_expiry_never_sends_waiting_items(self):
+        count = []
+        release = threading.Event()
+
+        def hold(_, rotated):
+            count.append(rotated)
+            if rotated:
+                release.wait(timeout=4)
+            return YES
+
+        with patch("review_gate.DEADLINE_NS", 70_000_000):
+            async with ReviewGate(hold, serial=True) as gate:
+                try:
+                    rows = await asyncio.gather(*(gate.review(Q) for _ in range(4)))
+                    self.assertEqual((await gate.review(Q)).route, "overload")
+                finally:
+                    release.set()
+                await gate.drain()
+                self.assertEqual(count, [False, True])
+                self.assertTrue(all(r.suggestion is None for r in rows))
+                self.assertEqual(
+                    [r.observation(1)["attempts"] for r in rows], [2, 0, 0, 0]
+                )
+
+    async def test_serial_process_loss_blocks_queued_work(self):
+        count = []
+
+        def fault(_, rotated):
+            count.append(rotated)
+            if rotated:
+                raise BrokenPipeError
+            return YES
+
+        async with ReviewGate(fault, serial=True) as gate:
+            rows = await asyncio.gather(*(gate.review(Q) for _ in range(4)))
+            self.assertEqual(count, [False, True])
+            self.assertEqual([r.route for r in rows], ["transport"] + ["suspended"] * 3)
+            self.assertTrue(all(r.suggestion is None for r in rows))
+
     async def test_cancelling_clients_cannot_overbook_running_workers(self):
         release = threading.Event()
         entered = threading.Barrier(5, timeout=5)

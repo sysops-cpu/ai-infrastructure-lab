@@ -216,7 +216,7 @@ function printMemo(info, link) {
     tag('h2', 'Separate terminology pilot'),
     tag(
       'p',
-      'On 136 new terminology items, the fixed two-pass rule gave 99 correct suggestions in 110 shown, referred 26 and met the deadline at 1,501 ms p95. That is exactly 90.0% accuracy. One more miss would fail. Consider a reviewer-only pilot for this subset.'
+      'On 136 new terminology items, the fixed two-pass rule gave 99 correct suggestions in 110 shown, referred 26 and met the deadline at 1,501 ms p95. That is exactly 90.0% accuracy. One more miss would fail. The later serving test supports only a scheduled, supervised session.'
     ),
     tag('h2', 'Next decision'),
     tag(
