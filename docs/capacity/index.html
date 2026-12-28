@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inference economics | Haris Papadopoulos</title>
+    <meta
+      name="description"
+      content="Replay the same demand through three serving designs. Change the peak time, price and response target to see which design qualifies."
+    />
+    <meta name="author" content="Haris Papadopoulos" />
+    <meta name="theme-color" content="#031c28" />
+    <link rel="canonical" href="https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/" />
+    <meta property="og:title" content="Inference economics | Haris Papadopoulos" />
+    <meta
+      property="og:description"
+      content="Replay the same demand through three serving designs. Change the peak time, price and response target to see which design qualifies."
+    />
+    <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/"
+    />
+    <meta
+      property="og:image"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/assets/cost-card.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Inference economics by Haris Papadopoulos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg" />
+    <link rel="preload" href="../assets/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="sim.css" />
+  </head>
+  <body class="capacity">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><svg
+            aria-hidden="true"
+            width="52"
+            viewBox="0 0 70 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+            <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+            <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+            <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+          >Haris Papadopoulos</a
+        >
+        <nav aria-label="Main">
+          <a href="../">Lab</a> <a href="../decision/">Buyer case</a>
+          <a href="../linkops/">LinkOps</a> <a href="../capacity/" aria-current="page">Simulator</a>
+          <a class="git" href="https://github.com/sysops-cpu/ai-infrastructure-lab"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="intro night">
+        <div class="wrap">
+          <div class="kicker">Capacity lab · Synthetic workload</div>
+          <h1>Inference economics</h1>
+          <p class="lede">
+            Should you pay for a sixth replica all day? Shift the traffic peak by five minutes and
+            compare cost, completion and time to first token.
+          </p>
+        </div>
+      </section>
+      <noscript
+        ><p class="wrap section">
+          This simulator requires JavaScript.
+          <a href="../decision/the-sixth-replica.pdf">Read the six-slide case instead.</a>
+        </p></noscript
+      >
+      <div class="wrap experiment">
+        <div class="cluster presets" aria-label="Traffic scenarios">
+          <button data-trial="planned" type="button">On schedule</button>
+          <button data-trial="late" type="button">5 min late</button>
+          <button data-trial="early" type="button">5 min early</button>
+          <button data-trial="long" type="button">Longer replies</button>
+          <button data-trial="light" type="button">Lighter traffic</button>
+          <button data-trial="tight" type="button">1 s target</button>
+          <button data-trial="premium" type="button">Price spike</button>
+          <button data-trial="surge" type="button">Borderline load</button>
+        </div>
+        <div class="simgrid">
+          <aside class="surface" aria-label="Adjust assumptions">
+            <div class="between">
+              <h2>Assumptions</h2>
+              <button type="button" class="link" id="reset">Reset</button>
+            </div>
+            <p class="fine" id="schedule">Traffic rises for 15 minutes of each hour.</p>
+            <div class="sliders">
+              <div class="slider">
+                <label for="peak">Peak requests per second</label
+                ><output id="show-peak" for="peak">3.5</output
+                ><input
+                  type="range"
+                  name="peak"
+                  id="peak"
+                  min="2"
+                  max="5"
+                  step="0.05"
+                  value="3.5"
+                />
+              </div>
+              <div class="slider">
+                <label for="offset">Peak timing (minutes)</label
+                ><output id="show-offset" for="offset">0</output
+                ><input
+                  type="range"
+                  name="offset"
+                  id="offset"
+                  min="-12"
+                  max="12"
+                  step="1"
+                  value="0"
+                />
+              </div>
+              <div class="slider">
+                <label for="tokens">Reply length multiplier</label
+                ><output id="show-tokens" for="tokens">1</output
+                ><input
+                  type="range"
+                  name="tokens"
+                  id="tokens"
+                  min="0.5"
+                  max="1.8"
+                  step="0.05"
+                  value="1"
+                />
+              </div>
+              <div class="slider">
+                <label for="price">Base rate per hour (USD)</label
+                ><output id="show-price" for="price">3.6</output
+                ><input
+                  type="range"
+                  name="price"
+                  id="price"
+                  min="1"
+                  max="12"
+                  step="0.1"
+                  value="3.6"
+                />
+              </div>
+              <div class="slider">
+                <label for="premium">Scheduled rate multiplier</label
+                ><output id="show-premium" for="premium">1.25</output
+                ><input
+                  type="range"
+                  name="premium"
+                  id="premium"
+                  min="0.5"
+                  max="4"
+                  step="0.05"
+                  value="1.25"
+                />
+              </div>
+              <div class="slider">
+                <label for="target">First token target (ms)</label
+                ><output id="show-target" for="target">1500</output
+                ><input
+                  type="range"
+                  name="target"
+                  id="target"
+                  min="500"
+                  max="2500"
+                  step="50"
+                  value="1500"
+                />
+              </div>
+              <div class="slider">
+                <label for="completion">Completion target (%)</label
+                ><output id="show-completion" for="completion">99</output
+                ><input
+                  type="range"
+                  name="completion"
+                  id="completion"
+                  min="95"
+                  max="100"
+                  step="0.1"
+                  value="99"
+                />
+              </div>
+            </div>
+            <p class="fine">
+              The timed slot stays fixed. You pay for warm-up from minute 15 and serve new requests
+              from minute 20 until minute 35.
+            </p>
+          </aside>
+          <div class="result" id="results">
+            <div class="decisionbox" aria-live="polite" aria-atomic="true">
+              <div class="kicker" id="verdict">Replaying 20 hours…</div>
+              <h2 id="recommend"></h2>
+              <p id="why"></p>
+            </div>
+            <div class="surface compare">
+              <h3>Same traffic, three designs</h3>
+              <p class="fine" id="gate">
+                An hour passes only if both targets hold during the peak.
+              </p>
+              <div class="scroll">
+                <table aria-label="Simulation results by design">
+                  <thead>
+                    <tr>
+                      <th scope="col">Design</th>
+                      <th scope="col">Monthly<br />cost</th>
+                      <th scope="col">First token<br />p95</th>
+                      <th scope="col">Peak<br />completion</th>
+                      <th scope="col">Busy<br />time</th>
+                      <th scope="col">Hours<br />passed</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rows"></tbody>
+                </table>
+              </div>
+              <p class="fine" id="audit"></p>
+            </div>
+            <figure class="surface curve">
+              <div class="between">
+                <h3>First token by minute</h3>
+                <span class="mono">p95 · ms</span>
+              </div>
+              <div id="plot"></div>
+              <div id="legend" class="cluster"></div>
+              <figcaption>
+                Each curve shows the median of 20 minute-level p95 values. The shaded interval is
+                the actual traffic peak. Overlapping lines have the same latency.
+              </figcaption>
+            </figure>
+            <div class="cluster utility">
+              <button id="export" class="btn" disabled>Download 60 trials ↓</button
+              ><button id="copy" class="btn ghost">Copy scenario link</button
+              ><span id="copied" role="status"></span>
+            </div>
+          </div>
+        </div>
+        <section class="rule section duo">
+          <div>
+            <div class="kicker">Before committing</div>
+            <h2>How stable is the decision?</h2>
+          </div>
+          <div>
+            <p>
+              At 3.65 requests per second, six permanent replicas pass
+              <strong>17 of 20</strong> simulated hours. With 100 new seeds they pass
+              <strong>94 of 100</strong>. The scheduled option moves from 17 of 20 to 93 of 100.
+              Both cross the 90% requirement on the second run.
+            </p>
+            <p>
+              Close to the cutoff, collect more traces before committing. Shifting the peak five
+              minutes late drops the scheduled design to 36 of 100 passes, while six always-on
+              replicas pass all 100.
+            </p>
+            <div class="cluster">
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/results/stress.json"
+                >Inspect the sensitivity test ↗</a
+              ><a href="../decision/">Read the buyer case →</a>
+            </div>
+          </div>
+        </section>
+        <section class="rule section methods">
+          <h2>How the simulator works</h2>
+          <details open>
+            <summary>Traffic, latency and rejection</summary>
+            <p>
+              Each seed generates an hour of Poisson arrivals. The base rate is 2 requests per
+              second. All three designs see the same sequence of arrivals, prompt lengths and reply
+              lengths. A request that would wait over 2 seconds is rejected. Every admitted request
+              completes.
+            </p>
+            <p>
+              Time to first token equals queue time plus 90 ms plus the prompt length divided by
+              4,200 tokens per second. Each additional output token takes 1/80 second. Each replica
+              serves one request at a time. A scheduled job must finish by minute 35, which assumes
+              its length is known at dispatch.
+            </p>
+          </details>
+          <details>
+            <summary>What counts as a pass?</summary>
+            <p>
+              For each hour, take the nearest-rank 95th percentile of time to first token among
+              admitted peak requests. Also divide completed peak requests by all peak attempts,
+              including rejections. Both targets must hold in at least 18 of 20 hours. Among
+              qualifying designs, the lowest monthly cost wins. More passed hours break a tie.
+            </p>
+            <p>
+              The table reports the nearest-rank median across hourly p95 values and pooled peak
+              completion. Busy time averages the fraction of available service seconds spent
+              working, excluding paid warm-up. It does not measure GPU utilization.
+            </p>
+          </details>
+          <details>
+            <summary>Billing and limitations</summary>
+            <p>
+              The illustrative 30-day bill covers 720 identical hourly cycles. Permanent replicas
+              cost the base hourly rate. The sixth scheduled replica adds 20 billed minutes per
+              cycle at the scheduled rate, including five minutes of warm-up.
+            </p>
+            <p>
+              This simplified queue omits batching, cache effects, memory constraints, retries,
+              failures, network latency, traffic carryover and pricing tiers. Use real workload
+              traces and benchmark the intended hardware before procurement.
+            </p>
+            <p>
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/docs/engine/capacity.mjs"
+                >Read the queue model</a
+              >
+              ·
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/results/capacity.json"
+                >Reproduce the eight presets</a
+              >
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <div>
+          <a class="brand" href="../"
+            ><svg
+              aria-hidden="true"
+              width="52"
+              viewBox="0 0 70 38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+              <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+              <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+              <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+            >Haris Papadopoulos</a
+          >
+          <p>
+            Independent work with AI assistance. All buyer scenarios and lab incidents are
+            fictional.
+          </p>
+        </div>
+        <div class="cluster">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab">Source code</a
+          ><a href="https://github.com/sysops-cpu">GitHub</a
+          ><a href="https://www.linkedin.com/in/haris-papadopoulos/">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="sim.mjs"></script>
+  </body>
+</html>

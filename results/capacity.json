@@ -1,0 +1,514 @@
+{
+  "seeds": [
+    7301,
+    7302,
+    7303,
+    7304,
+    7305,
+    7306,
+    7307,
+    7308,
+    7309,
+    7310,
+    7311,
+    7312,
+    7313,
+    7314,
+    7315,
+    7316,
+    7317,
+    7318,
+    7319,
+    7320
+  ],
+  "experiments": {
+    "planned": {
+      "config": {
+        "title": "On schedule",
+        "steady": 2,
+        "peak": 3.5,
+        "offset": 0,
+        "tokens": 1,
+        "price": 3.6,
+        "premium": 1.25,
+        "target": 1500,
+        "completion": 99,
+        "waitLimit": 2,
+        "lead": 5
+      },
+      "decision": "window",
+      "required": 18,
+      "options": [
+        {
+          "id": "five",
+          "label": "Five always on",
+          "passes": 0,
+          "eligible": false,
+          "cost": 12960,
+          "p95": 1876.019359,
+          "completion": 97.810785,
+          "onTime": 84.719784,
+          "attempts": 63219,
+          "rejected": 1384,
+          "total": 170494,
+          "utilisation": 58.901569
+        },
+        {
+          "id": "six",
+          "label": "Six always on",
+          "passes": 20,
+          "eligible": true,
+          "cost": 15552,
+          "p95": 1191.354561,
+          "completion": 99.843402,
+          "onTime": 97.651023,
+          "attempts": 63219,
+          "rejected": 99,
+          "total": 170494,
+          "utilisation": 49.461804
+        },
+        {
+          "id": "window",
+          "label": "Scheduled sixth",
+          "passes": 20,
+          "eligible": true,
+          "cost": 14040,
+          "p95": 1191.354561,
+          "completion": 99.843402,
+          "onTime": 97.644695,
+          "attempts": 63219,
+          "rejected": 99,
+          "total": 170494,
+          "utilisation": 56.526041
+        }
+      ]
+    },
+    "late": {
+      "config": {
+        "title": "Five minutes late",
+        "steady": 2,
+        "peak": 3.5,
+        "offset": 5,
+        "tokens": 1,
+        "price": 3.6,
+        "premium": 1.25,
+        "target": 1500,
+        "completion": 99,
+        "waitLimit": 2,
+        "lead": 5
+      },
+      "decision": "six",
+      "required": 18,
+      "options": [
+        {
+          "id": "five",
+          "label": "Five always on",
+          "passes": 0,
+          "eligible": false,
+          "cost": 12960,
+          "p95": 1876.019359,
+          "completion": 97.807621,
+          "onTime": 84.705547,
+          "attempts": 63219,
+          "rejected": 1386,
+          "total": 170313,
+          "utilisation": 58.822649
+        },
+        {
+          "id": "six",
+          "label": "Six always on",
+          "passes": 20,
+          "eligible": true,
+          "cost": 15552,
+          "p95": 1191.354561,
+          "completion": 99.843402,
+          "onTime": 97.651023,
+          "attempts": 63219,
+          "rejected": 99,
+          "total": 170313,
+          "utilisation": 49.396429
+        },
+        {
+          "id": "window",
+          "label": "Scheduled sixth",
+          "passes": 7,
+          "eligible": false,
+          "cost": 14040,
+          "p95": 1518.137976,
+          "completion": 99.242316,
+          "onTime": 93.558898,
+          "attempts": 63219,
+          "rejected": 479,
+          "total": 170313,
+          "utilisation": 56.324176
+        }
+      ]
+    },
+    "early": {
+      "config": {
+        "title": "Five minutes early",
+        "steady": 2,
+        "peak": 3.5,
+        "offset": -5,
+        "tokens": 1,
+        "price": 3.6,
+        "premium": 1.25,
+        "target": 1500,
+        "completion": 99,
+        "waitLimit": 2,
+        "lead": 5
+      },
+      "decision": "six",
+      "required": 18,
+      "options": [
+        {
+          "id": "five",
+          "label": "Five always on",
+          "passes": 0,
+          "eligible": false,
+          "cost": 12960,
+          "p95": 1876.019359,
+          "completion": 97.809203,
+          "onTime": 84.694475,
+          "attempts": 63219,
+          "rejected": 1385,
+          "total": 170675,
+          "utilisation": 58.9694
+        },
+        {
+          "id": "six",
+          "label": "Six always on",
+          "passes": 20,
+          "eligible": true,
+          "cost": 15552,
+          "p95": 1191.354561,
+          "completion": 99.843402,
+          "onTime": 97.651023,
+          "attempts": 63219,
+          "rejected": 99,
+          "total": 170675,
+          "utilisation": 49.518245
+        },
+        {
+          "id": "window",
+          "label": "Scheduled sixth",
+          "passes": 2,
+          "eligible": false,
+          "cost": 14040,
+          "p95": 1591.421529,
+          "completion": 99.147408,
+          "onTime": 92.975213,
+          "attempts": 63219,
+          "rejected": 539,
+          "total": 170675,
+          "utilisation": 56.447994
+        }
+      ]
+    },
+    "light": {
+      "config": {
+        "title": "Lighter traffic",
+        "steady": 2,
+        "peak": 2.7,
+        "offset": 0,
+        "tokens": 1,
+        "price": 3.6,
+        "premium": 1.25,
+        "target": 1500,
+        "completion": 99,
+        "waitLimit": 2,
+        "lead": 5
+      },
+      "decision": "five",
+      "required": 18,
+      "options": [
+        {
+          "id": "five",
+          "label": "Five always on",
+          "passes": 20,
+          "eligible": true,
+          "cost": 12960,
+          "p95": 1135.465368,
+          "completion": 99.823543,
+          "onTime": 97.673226,
+          "attempts": 48737,
+          "rejected": 86,
+          "total": 156012,
+          "utilisation": 54.338643
+        },
+        {
+          "id": "six",
+          "label": "Six always on",
+          "passes": 20,
+          "eligible": true,
+          "cost": 15552,
+          "p95": 633.103786,
+          "completion": 99.995896,
+          "onTime": 99.796869,
+          "attempts": 48737,
+          "rejected": 2,
+          "total": 156012,
+          "utilisation": 45.308681
+        },
+        {
+          "id": "window",
+          "label": "Scheduled sixth",
+          "passes": 20,
+          "eligible": true,
+          "cost": 14040,
+          "p95": 633.103786,
+          "completion": 99.995896,
+          "onTime": 99.794817,
+          "attempts": 48737,
+          "rejected": 2,
+          "total": 156012,
+          "utilisation": 51.779834
+        }
+      ]
+    },
+    "long": {
+      "config": {
+        "title": "Longer replies",
+        "steady": 2,
+        "peak": 3.5,
+        "offset": 0,
+        "tokens": 1.25,
+        "price": 3.6,
+        "premium": 1.25,
+        "target": 1500,
+        "completion": 99,
+        "waitLimit": 2,
+        "lead": 5
+      },
+      "decision": null,
+      "required": 18,
+      "options": [
+        {
+          "id": "five",
+          "label": "Five always on",
+          "passes": 0,
+          "eligible": false,
+          "cost": 12960,
+          "p95": 2108.029935,
+          "completion": 89.335485,
+          "onTime": 57.144213,
+          "attempts": 63219,
+          "rejected": 6742,
+          "total": 170494,
+          "utilisation": 69.027849
+        },
+        {
+          "id": "six",
+          "label": "Six always on",
+          "passes": 0,
+          "eligible": false,
+          "cost": 15552,
+          "p95": 1883.723584,
+          "completion": 97.598823,
+          "onTime": 84.213607,
+          "attempts": 63219,
+          "rejected": 1518,
+          "total": 170494,
+          "utilisation": 59.404953
+        },
+        {
+          "id": "window",
+          "label": "Scheduled sixth",
+          "passes": 0,
+          "eligible": false,
+          "cost": 14040,
+          "p95": 1883.723584,
+          "completion": 97.590914,
+          "onTime": 84.196207,
+          "attempts": 63219,
+          "rejected": 1523,
+          "total": 170494,
+          "utilisation": 67.81911
+        }
+      ]
+    },
+    "tight": {
+      "config": {
+        "title": "One-second target",
+        "steady": 2,
+        "peak": 3.5,
+        "offset": 0,
+        "tokens": 1,
+        "price": 3.6,
+        "premium": 1.25,
+        "target": 1000,
+        "completion": 99,
+        "waitLimit": 2,
+        "lead": 5
+      },
+      "decision": null,
+      "required": 18,
+      "options": [
+        {
+          "id": "five",
+          "label": "Five always on",
+          "passes": 0,
+          "eligible": false,
+          "cost": 12960,
+          "p95": 1876.019359,
+          "completion": 97.810785,
+          "onTime": 69.906199,
+          "attempts": 63219,
+          "rejected": 1384,
+          "total": 170494,
+          "utilisation": 58.901569
+        },
+        {
+          "id": "six",
+          "label": "Six always on",
+          "passes": 1,
+          "eligible": false,
+          "cost": 15552,
+          "p95": 1191.354561,
+          "completion": 99.843402,
+          "onTime": 92.019804,
+          "attempts": 63219,
+          "rejected": 99,
+          "total": 170494,
+          "utilisation": 49.461804
+        },
+        {
+          "id": "window",
+          "label": "Scheduled sixth",
+          "passes": 1,
+          "eligible": false,
+          "cost": 14040,
+          "p95": 1191.354561,
+          "completion": 99.843402,
+          "onTime": 92.018222,
+          "attempts": 63219,
+          "rejected": 99,
+          "total": 170494,
+          "utilisation": 56.526041
+        }
+      ]
+    },
+    "surge": {
+      "config": {
+        "title": "Higher peak",
+        "steady": 2,
+        "peak": 3.65,
+        "offset": 0,
+        "tokens": 1,
+        "price": 3.6,
+        "premium": 1.25,
+        "target": 1500,
+        "completion": 99,
+        "waitLimit": 2,
+        "lead": 5
+      },
+      "decision": null,
+      "required": 18,
+      "options": [
+        {
+          "id": "five",
+          "label": "Five always on",
+          "passes": 0,
+          "eligible": false,
+          "cost": 12960,
+          "p95": 1959.77267,
+          "completion": 96.781578,
+          "onTime": 79.870839,
+          "attempts": 65964,
+          "rejected": 2123,
+          "total": 173239,
+          "utilisation": 59.609369
+        },
+        {
+          "id": "six",
+          "label": "Six always on",
+          "passes": 17,
+          "eligible": false,
+          "cost": 15552,
+          "p95": 1327.967502,
+          "completion": 99.7438,
+          "onTime": 96.448063,
+          "attempts": 65964,
+          "rejected": 169,
+          "total": 173239,
+          "utilisation": 50.239083
+        },
+        {
+          "id": "window",
+          "label": "Scheduled sixth",
+          "passes": 17,
+          "eligible": false,
+          "cost": 14040,
+          "p95": 1327.967502,
+          "completion": 99.7438,
+          "onTime": 96.432903,
+          "attempts": 65964,
+          "rejected": 169,
+          "total": 173239,
+          "utilisation": 57.414332
+        }
+      ]
+    },
+    "premium": {
+      "config": {
+        "title": "Price spike",
+        "steady": 2,
+        "peak": 3.5,
+        "offset": 0,
+        "tokens": 1,
+        "price": 3.6,
+        "premium": 3.25,
+        "target": 1500,
+        "completion": 99,
+        "waitLimit": 2,
+        "lead": 5
+      },
+      "decision": "six",
+      "required": 18,
+      "options": [
+        {
+          "id": "five",
+          "label": "Five always on",
+          "passes": 0,
+          "eligible": false,
+          "cost": 12960,
+          "p95": 1876.019359,
+          "completion": 97.810785,
+          "onTime": 84.719784,
+          "attempts": 63219,
+          "rejected": 1384,
+          "total": 170494,
+          "utilisation": 58.901569
+        },
+        {
+          "id": "six",
+          "label": "Six always on",
+          "passes": 20,
+          "eligible": true,
+          "cost": 15552,
+          "p95": 1191.354561,
+          "completion": 99.843402,
+          "onTime": 97.651023,
+          "attempts": 63219,
+          "rejected": 99,
+          "total": 170494,
+          "utilisation": 49.461804
+        },
+        {
+          "id": "window",
+          "label": "Scheduled sixth",
+          "passes": 20,
+          "eligible": true,
+          "cost": 15768,
+          "p95": 1191.354561,
+          "completion": 99.843402,
+          "onTime": 97.644695,
+          "attempts": 63219,
+          "rejected": 99,
+          "total": 170494,
+          "utilisation": 56.526041
+        }
+      ]
+    }
+  }
+}

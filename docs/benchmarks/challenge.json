@@ -1,0 +1,246 @@
+[
+  {
+    "id": "H01",
+    "prompt": "On a clean 800G run the correction tally grows every minute. No useful traffic went missing.",
+    "want": "check",
+    "sources": [
+      "F-01"
+    ]
+  },
+  {
+    "id": "H02",
+    "prompt": "Are these corrected words evidence that user data was lost? The receiver still has carrier.",
+    "want": "check",
+    "sources": [
+      "F-01"
+    ]
+  },
+  {
+    "id": "H03",
+    "prompt": "It takes twelve minutes from cold for the errors to appear. By then the cage is hot.",
+    "want": "check",
+    "sources": [
+      "T-02"
+    ]
+  },
+  {
+    "id": "H04",
+    "prompt": "Temperature and our error histogram move together, but only on the second run.",
+    "want": "check",
+    "sources": [
+      "T-02"
+    ]
+  },
+  {
+    "id": "H05",
+    "prompt": "The third strand carries less light than its peers at the receiver.",
+    "want": "check",
+    "sources": [
+      "L-03"
+    ]
+  },
+  {
+    "id": "H06",
+    "prompt": "Rx optical level is weak on channel four compared with a known-good path.",
+    "want": "check",
+    "sources": [
+      "L-03"
+    ]
+  },
+  {
+    "id": "H07",
+    "prompt": "The transceiver answers management requests while startup never completes.",
+    "want": "check",
+    "sources": [
+      "S-04"
+    ]
+  },
+  {
+    "id": "H08",
+    "prompt": "The module is present. Its datapath stays inactive even though both endpoints can see it.",
+    "want": "check",
+    "sources": [
+      "S-04"
+    ]
+  },
+  {
+    "id": "H09",
+    "prompt": "A wrap seems to have happened overnight. The morning sample is less than yesterday's reading.",
+    "want": "check",
+    "sources": [
+      "C-05"
+    ]
+  },
+  {
+    "id": "H10",
+    "prompt": "Did the poll cross a restart? The cumulative total shrank.",
+    "want": "check",
+    "sources": [
+      "C-05"
+    ]
+  },
+  {
+    "id": "H11",
+    "prompt": "Both ends say PRBS31, but the sink expects the complemented sequence.",
+    "want": "check",
+    "sources": [
+      "P-06"
+    ]
+  },
+  {
+    "id": "H12",
+    "prompt": "The far-end checker has been hunting for synchronization since the last generator change.",
+    "want": "check",
+    "sources": [
+      "P-06"
+    ]
+  },
+  {
+    "id": "H13",
+    "prompt": "The new breakout board routes the electrical lanes in the opposite order. Could it be polarity?",
+    "want": "check",
+    "sources": [
+      "A-07"
+    ]
+  },
+  {
+    "id": "H14",
+    "prompt": "The ASIC pinout and carrier drawing seem to disagree about lane order.",
+    "want": "check",
+    "sources": [
+      "A-07"
+    ]
+  },
+  {
+    "id": "H15",
+    "prompt": "The capture host is nearly a second ahead of the clock on the switch.",
+    "want": "check",
+    "sources": [
+      "D-08"
+    ]
+  },
+  {
+    "id": "H16",
+    "prompt": "Timestamps drift between the collector and analyzer as the run progresses.",
+    "want": "check",
+    "sources": [
+      "D-08"
+    ]
+  },
+  {
+    "id": "H17",
+    "prompt": "A newer firmware image hurts throughput but our traffic mix also changed.",
+    "want": "check",
+    "sources": [
+      "V-09"
+    ]
+  },
+  {
+    "id": "H18",
+    "prompt": "How do I compare software revisions if the newer run had larger frames?",
+    "want": "check",
+    "sources": [
+      "V-09"
+    ]
+  },
+  {
+    "id": "H19",
+    "prompt": "Do we need to account for the reference plane when the two instruments read unlike levels?",
+    "want": "check",
+    "sources": [
+      "R-11"
+    ]
+  },
+  {
+    "id": "H20",
+    "prompt": "Two optical meters show different readings after moving the patch cord.",
+    "want": "check",
+    "sources": [
+      "R-11"
+    ]
+  },
+  {
+    "id": "H21",
+    "prompt": "A warm 800G module shows increasing corrected blocks while throughput holds.",
+    "want": "check",
+    "sources": [
+      "F-01",
+      "T-02"
+    ]
+  },
+  {
+    "id": "H22",
+    "prompt": "The two clocks drifted and a counter moved backwards on the same run.",
+    "want": "check",
+    "sources": [
+      "C-05",
+      "D-08"
+    ]
+  },
+  {
+    "id": "H23",
+    "prompt": "The Lumen team disagree about the length of the pre-launch observation.",
+    "want": "conflict",
+    "sources": [
+      "Q-10A",
+      "Q-10B"
+    ]
+  },
+  {
+    "id": "H24",
+    "prompt": "Our Lumen acceptance sheet and the pilot memo cite different soak times. Which is current?",
+    "want": "conflict",
+    "sources": [
+      "Q-10A",
+      "Q-10B"
+    ]
+  },
+  {
+    "id": "H25",
+    "prompt": "A hot laptop is running slowly and the office air conditioner is broken.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "H26",
+    "prompt": "Our website build lost its release notes after a software migration.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "H27",
+    "prompt": "Can I certify this link without the signed test plan?",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "H28",
+    "prompt": "How many corrected FEC errors per hour does our customer permit?",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "H29",
+    "prompt": "The queue at the optical store is long today.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "H30",
+    "prompt": "My cycling power meter reads low after changing the batteries.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "H31",
+    "prompt": "Which contract limit can I use to approve optical receive power?",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "H32",
+    "prompt": "Every counter in the billing application reset when we restarted it.",
+    "want": "hold",
+    "sources": []
+  }
+]

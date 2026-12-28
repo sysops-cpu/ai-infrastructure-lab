@@ -1,0 +1,119 @@
+[
+  {
+    "id": "F-01",
+    "topic": "fec",
+    "title": "Corrected codewords",
+    "scope": "Rising FEC corrections or corrected blocks while an 800G link stays up. Compare pre-FEC errors and frames lost after decoding.",
+    "check": "Record counter deltas over equal traffic intervals. Separate corrected words from uncorrectable words and frame loss.",
+    "question": "Do corrected blocks rise without a change in post-decoder loss?",
+    "status": "active"
+  },
+  {
+    "id": "T-02",
+    "topic": "thermal",
+    "title": "Module warm-up",
+    "scope": "Receiver errors grow as the optical module warms up. Compare during a cold start, a heat soak and stable temperature.",
+    "check": "Align module temperature and error counts by timestamp. Repeat the capture with the same module at a stable temperature.",
+    "question": "Does the pattern track temperature across repeated intervals?",
+    "status": "active"
+  },
+  {
+    "id": "L-03",
+    "topic": "lane",
+    "title": "One weak optical lane",
+    "scope": "Optical receive power for one lane is lower than the others. A single fiber channel is dim or shows an intermittent loss of light.",
+    "check": "Compare the per-lane optical level at both ends with a reference capture. Note whether the low reading follows the path or the module.",
+    "question": "Is the same physical path weak in the reference capture?",
+    "status": "active"
+  },
+  {
+    "id": "S-04",
+    "topic": "state",
+    "title": "Module state",
+    "scope": "The transceiver responds to management reads, but the module data path never becomes ready. The port is stuck during initialization.",
+    "check": "Record the advertised application, selected application and data path state at both ends during the same startup.",
+    "question": "Do the two ends report a compatible application and a ready path?",
+    "status": "active"
+  },
+  {
+    "id": "C-05",
+    "topic": "counter",
+    "title": "Discontinuous counters",
+    "scope": "An error counter went backwards or dropped to zero between polls. A reset or wrap may invalidate the measurement interval.",
+    "check": "Check restart markers and counter width. Start a new interval after any discontinuity before comparing rates.",
+    "question": "Does the interval cross a reset or wrap?",
+    "status": "active"
+  },
+  {
+    "id": "P-06",
+    "topic": "pattern",
+    "title": "Test pattern mismatch",
+    "scope": "A pattern checker fails to lock on a PRBS sequence sent by a generator. The traffic mode and test pattern may differ.",
+    "check": "Compare the recorded generator pattern, inversion setting and checker mode before interpreting a bit error count.",
+    "question": "Do the source and checker use the same pattern and polarity?",
+    "status": "active"
+  },
+  {
+    "id": "A-07",
+    "topic": "mapping",
+    "title": "Lane order and polarity",
+    "scope": "Lane alignment or deskew fails after a host board change. Electrical lanes may be crossed, reversed or swapped at the fixture.",
+    "check": "Compare the recorded host lane map and polarity with the controlled fixture drawing. Identify the first difference.",
+    "question": "Do the recorded mappings agree across both interfaces?",
+    "status": "active"
+  },
+  {
+    "id": "D-08",
+    "topic": "clock",
+    "title": "Mismatched timestamps",
+    "scope": "The analyzer and telemetry collector disagree on event time. Logs appear out of order because clocks are not aligned.",
+    "check": "Locate a shared event in both traces. Measure the offset at the beginning and end before inferring event order.",
+    "question": "Is the offset stable enough to compare the two traces?",
+    "status": "active"
+  },
+  {
+    "id": "V-09",
+    "topic": "version",
+    "title": "Software comparison",
+    "scope": "Throughput changed after a firmware upgrade. Previous and current software builds ran in different configurations.",
+    "check": "Record both build identifiers and repeat the same traffic trace with all other settings held fixed.",
+    "question": "Does the difference persist after controlling the setup?",
+    "status": "active"
+  },
+  {
+    "id": "Q-10A",
+    "topic": "duration",
+    "title": "Pilot observation window",
+    "scope": "The synthetic Lumen pilot checklist specifies how long to observe traffic before signing off the soak test.",
+    "check": "Observe traffic for 20 minutes before signing the pilot report.",
+    "question": "Which revision controls this pilot?",
+    "status": "active"
+  },
+  {
+    "id": "Q-10B",
+    "topic": "duration",
+    "title": "Pilot observation window",
+    "scope": "The synthetic Lumen pilot acceptance memo specifies the required soak duration and length of the observation interval.",
+    "check": "Observe traffic for 45 minutes before signing the pilot report.",
+    "question": "Which revision controls this pilot?",
+    "status": "active"
+  },
+  {
+    "id": "R-11",
+    "topic": "optics",
+    "title": "Optical reference plane",
+    "scope": "Two optical meters read different receive levels at the same nominal point. A patch lead or tap may change the reported power.",
+    "check": "Record the reference plane and path losses for both readings. Compare both meters at the same point with a common source.",
+    "question": "Do the two readings still disagree after accounting for the path?",
+    "status": "active"
+  },
+  {
+    "id": "X-00",
+    "topic": "thermal",
+    "title": "Retired field note",
+    "scope": "An old draft suggests a receiver replacement when corrected errors rise with heat.",
+    "check": "Replace the receiver immediately.",
+    "question": "Archived procedure. No current authority.",
+    "status": "retired"
+  }
+]

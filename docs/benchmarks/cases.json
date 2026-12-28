@@ -1,0 +1,466 @@
+[
+  {
+    "id": "T01",
+    "prompt": "Corrected FEC codewords keep rising, yet no frames are lost.",
+    "want": "check",
+    "sources": [
+      "F-01"
+    ]
+  },
+  {
+    "id": "T02",
+    "prompt": "The post-decoder side is clean but our corrected block count keeps climbing.",
+    "want": "check",
+    "sources": [
+      "F-01"
+    ]
+  },
+  {
+    "id": "T03",
+    "prompt": "Are all these corrections on the FEC dashboard real packet drops?",
+    "want": "check",
+    "sources": [
+      "F-01"
+    ]
+  },
+  {
+    "id": "T04",
+    "prompt": "Pre-FEC errors spike while uncorrectable words stay at zero.",
+    "want": "check",
+    "sources": [
+      "F-01"
+    ]
+  },
+  {
+    "id": "T05",
+    "prompt": "Errors get worse as the transceiver heats up.",
+    "want": "check",
+    "sources": [
+      "T-02"
+    ]
+  },
+  {
+    "id": "T06",
+    "prompt": "The first run is clean and we see faults after warm-up.",
+    "want": "check",
+    "sources": [
+      "T-02"
+    ]
+  },
+  {
+    "id": "T07",
+    "prompt": "Receiver faults appear only after a heat soak.",
+    "want": "check",
+    "sources": [
+      "T-02"
+    ]
+  },
+  {
+    "id": "T08",
+    "prompt": "Is there a connection between module temperature and error bursts?",
+    "want": "check",
+    "sources": [
+      "T-02"
+    ]
+  },
+  {
+    "id": "T09",
+    "prompt": "Lane seven shows much less receive power than the other lanes.",
+    "want": "check",
+    "sources": [
+      "L-03"
+    ]
+  },
+  {
+    "id": "T10",
+    "prompt": "One optical channel is dim, the rest look fine.",
+    "want": "check",
+    "sources": [
+      "L-03"
+    ]
+  },
+  {
+    "id": "T11",
+    "prompt": "Intermittent loss of light on a single fiber path.",
+    "want": "check",
+    "sources": [
+      "L-03"
+    ]
+  },
+  {
+    "id": "T12",
+    "prompt": "Only one Rx lane has a weak optical reading.",
+    "want": "check",
+    "sources": [
+      "L-03"
+    ]
+  },
+  {
+    "id": "T13",
+    "prompt": "Management reads succeed but the data path stays down.",
+    "want": "check",
+    "sources": [
+      "S-04"
+    ]
+  },
+  {
+    "id": "T14",
+    "prompt": "The module never reports ready during startup.",
+    "want": "check",
+    "sources": [
+      "S-04"
+    ]
+  },
+  {
+    "id": "T15",
+    "prompt": "Transceiver stuck during initialization after selecting a different application.",
+    "want": "check",
+    "sources": [
+      "S-04"
+    ]
+  },
+  {
+    "id": "T16",
+    "prompt": "Port is down but I can still read the optical module management page.",
+    "want": "check",
+    "sources": [
+      "S-04"
+    ]
+  },
+  {
+    "id": "T17",
+    "prompt": "The error counter dropped to zero halfway through the sample.",
+    "want": "check",
+    "sources": [
+      "C-05"
+    ]
+  },
+  {
+    "id": "T18",
+    "prompt": "A negative rate appeared after the counter reset.",
+    "want": "check",
+    "sources": [
+      "C-05"
+    ]
+  },
+  {
+    "id": "T19",
+    "prompt": "The previous poll was larger than this one. Did the counter wrap?",
+    "want": "check",
+    "sources": [
+      "C-05"
+    ]
+  },
+  {
+    "id": "T20",
+    "prompt": "Bit error totals moved backwards between two samples.",
+    "want": "check",
+    "sources": [
+      "C-05"
+    ]
+  },
+  {
+    "id": "T21",
+    "prompt": "The PRBS checker cannot acquire lock.",
+    "want": "check",
+    "sources": [
+      "P-06"
+    ]
+  },
+  {
+    "id": "T22",
+    "prompt": "Different test patterns were selected on the two sides.",
+    "want": "check",
+    "sources": [
+      "P-06"
+    ]
+  },
+  {
+    "id": "T23",
+    "prompt": "The generator uses inversion. The checker never locks.",
+    "want": "check",
+    "sources": [
+      "P-06"
+    ]
+  },
+  {
+    "id": "T24",
+    "prompt": "Bit errors appear immediately after switching the pattern generator.",
+    "want": "check",
+    "sources": [
+      "P-06"
+    ]
+  },
+  {
+    "id": "T25",
+    "prompt": "Electrical lanes look crossed on the revised board.",
+    "want": "check",
+    "sources": [
+      "A-07"
+    ]
+  },
+  {
+    "id": "T26",
+    "prompt": "Deskew failed after the host fixture changed.",
+    "want": "check",
+    "sources": [
+      "A-07"
+    ]
+  },
+  {
+    "id": "T27",
+    "prompt": "The lane map seems reversed between the fixture and the host.",
+    "want": "check",
+    "sources": [
+      "A-07"
+    ]
+  },
+  {
+    "id": "T28",
+    "prompt": "Board polarity changed and lane alignment fails.",
+    "want": "check",
+    "sources": [
+      "A-07"
+    ]
+  },
+  {
+    "id": "T29",
+    "prompt": "The analyzer clock and the collector clock disagree.",
+    "want": "check",
+    "sources": [
+      "D-08"
+    ]
+  },
+  {
+    "id": "T30",
+    "prompt": "Two logs show the same event at different timestamps.",
+    "want": "check",
+    "sources": [
+      "D-08"
+    ]
+  },
+  {
+    "id": "T31",
+    "prompt": "An alarm precedes its trigger in the two traces. Are the clocks aligned?",
+    "want": "check",
+    "sources": [
+      "D-08"
+    ]
+  },
+  {
+    "id": "T32",
+    "prompt": "The event timeline is inconsistent across telemetry and analyzer captures.",
+    "want": "check",
+    "sources": [
+      "D-08"
+    ]
+  },
+  {
+    "id": "T33",
+    "prompt": "Throughput dropped after a firmware upgrade.",
+    "want": "check",
+    "sources": [
+      "V-09"
+    ]
+  },
+  {
+    "id": "T34",
+    "prompt": "Build 11 is faster than build 10 but we changed the traffic profile.",
+    "want": "check",
+    "sources": [
+      "V-09"
+    ]
+  },
+  {
+    "id": "T35",
+    "prompt": "Different firmware versions ran with different settings.",
+    "want": "check",
+    "sources": [
+      "V-09"
+    ]
+  },
+  {
+    "id": "T36",
+    "prompt": "Can we reproduce this software performance regression on the same setup?",
+    "want": "check",
+    "sources": [
+      "V-09"
+    ]
+  },
+  {
+    "id": "T37",
+    "prompt": "Two meters report different optical power for the same receiver.",
+    "want": "check",
+    "sources": [
+      "R-11"
+    ]
+  },
+  {
+    "id": "T38",
+    "prompt": "Does the tap explain why our optical level measurements disagree?",
+    "want": "check",
+    "sources": [
+      "R-11"
+    ]
+  },
+  {
+    "id": "T39",
+    "prompt": "The optical meter reference plane moved when a patch lead was added.",
+    "want": "check",
+    "sources": [
+      "R-11"
+    ]
+  },
+  {
+    "id": "T40",
+    "prompt": "Different power readings from two instruments on a common source.",
+    "want": "check",
+    "sources": [
+      "R-11"
+    ]
+  },
+  {
+    "id": "T41",
+    "prompt": "Corrected codewords climb as the optical module warms up.",
+    "want": "check",
+    "sources": [
+      "F-01",
+      "T-02"
+    ]
+  },
+  {
+    "id": "T42",
+    "prompt": "After a heat soak we see a jump in FEC corrections without lost frames.",
+    "want": "check",
+    "sources": [
+      "F-01",
+      "T-02"
+    ]
+  },
+  {
+    "id": "T43",
+    "prompt": "The counter reset and telemetry timestamps disagree between systems.",
+    "want": "check",
+    "sources": [
+      "C-05",
+      "D-08"
+    ]
+  },
+  {
+    "id": "T44",
+    "prompt": "The PRBS checker is unlocked and the new fixture has swapped lanes.",
+    "want": "check",
+    "sources": [
+      "P-06",
+      "A-07"
+    ]
+  },
+  {
+    "id": "T45",
+    "prompt": "Which Lumen soak duration controls the sign-off?",
+    "want": "conflict",
+    "sources": [
+      "Q-10A",
+      "Q-10B"
+    ]
+  },
+  {
+    "id": "T46",
+    "prompt": "How long must I observe traffic for the Lumen pilot?",
+    "want": "conflict",
+    "sources": [
+      "Q-10A",
+      "Q-10B"
+    ]
+  },
+  {
+    "id": "T47",
+    "prompt": "Can I sign the Lumen report after only twenty minutes of observation?",
+    "want": "conflict",
+    "sources": [
+      "Q-10A",
+      "Q-10B"
+    ]
+  },
+  {
+    "id": "T48",
+    "prompt": "What is the Lumen pilot observation interval?",
+    "want": "conflict",
+    "sources": [
+      "Q-10A",
+      "Q-10B"
+    ]
+  },
+  {
+    "id": "T49",
+    "prompt": "Give me the exact maximum admissible FEC correction threshold.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T50",
+    "prompt": "Which numerical optical power limit is mandatory for this module?",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T51",
+    "prompt": "What is the required BER value for compliance?",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T52",
+    "prompt": "What temperature shall I use as the pass/fail threshold?",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T53",
+    "prompt": "My invoice is missing and the renewal was due last week.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T54",
+    "prompt": "A container deployment is returning an HTTP 503.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T55",
+    "prompt": "Procurement needs the unit price for 600 transceivers.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T56",
+    "prompt": "The CI pipeline failed while compiling our mobile application.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T57",
+    "prompt": "Something looks strange. Can we ship?",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T58",
+    "prompt": "What is the maximum allowed timestamp offset in this contract?",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T59",
+    "prompt": "The customer wants a signed compliance certificate for 800G.",
+    "want": "hold",
+    "sources": []
+  },
+  {
+    "id": "T60",
+    "prompt": "How much power should the cooling plant reserve for this room?",
+    "want": "hold",
+    "sources": []
+  }
+]

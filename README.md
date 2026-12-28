@@ -1,0 +1,87 @@
+# AI infrastructure lab
+
+When is it worth paying for extra inference capacity? When should an 800G lab assistant withhold a recommendation? These are two engineering decisions I wanted a buyer to be able to challenge.
+
+[**Open the lab**](https://sysops-cpu.github.io/ai-infrastructure-lab/) · [Six-slide buyer case](docs/decision/the-sixth-replica.pdf) · [Watch LinkOps in 90 seconds](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/#demo) · [Change the workload](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/)
+
+| [![The sixth replica](docs/assets/case-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) | [![LinkOps](docs/assets/link-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) | [![Inference economics](docs/assets/cost-card.jpg)](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) |
+|:---|:---|:---|
+| [**Buyer case**](https://sysops-cpu.github.io/ai-infrastructure-lab/decision/) · Set acceptance criteria before pricing the solution. | [**Retrieval demo**](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/) · Trace a check to a note and inspect the misses. | [**Capacity simulator**](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/) · Replay three designs against identical demand. |
+
+All incidents, procedures, workloads and prices are fictional. MiniLM scores come from running the model on a CPU. The capacity simulator uses a queue model with assumed service times. Neither experiment represents a customer deployment.
+
+## 1. Should the buyer schedule a sixth replica?
+
+A support service sees a 15-minute peak each hour. Pick the least expensive design that meets **both** requirements in at least 18 of 20 simulated hours.
+
+- Return the first token within 1.5 seconds for 95% of admitted peak requests.
+- Complete at least 99% of all peak requests. A queue wait over 2 seconds counts as a rejection.
+
+| Design | Monthly cost | First token p95 | Completion | Hours passed |
+|:--|--:|--:|--:|--:|
+| Five always on | $12,960 | 1,876 ms | 97.81% | 0/20 |
+| Six always on | $15,552 | 1,191 ms | 99.84% | 20/20 |
+| Scheduled sixth | $14,040 | 1,191 ms | 99.84% | 20/20 |
+
+The table summarizes 63,219 peak requests per design. It reports the median of the hourly peak p95 values and pooled completion. The pass count is evaluated hour by hour.
+
+**Pilot the schedule if demand is predictable.** The $1,512 monthly saving assumes a $3.60 hourly base price, a 1.25× timed rate and a 20-minute reservation, including five minutes of warm-up. [Shift the peak five minutes late](https://sysops-cpu.github.io/ai-infrastructure-lab/capacity/?trial=late) and the reservation passes only 7 of 20 hours.
+
+I repeated the scenarios on 100 fresh seeds. The schedule passed all 100 on time and just 36 when five minutes late. Six permanent replicas passed all 100 in both conditions. With replies 25% longer, none of the three designs passed a single hour. A pilot would need to measure the real traffic distribution, startup time, batching behavior and billable increments.
+
+[Queue implementation](docs/engine/capacity.mjs) · [20 trial hours](results/capacity.json) · [100 additional hours](results/stress.json) · [Model assumptions](METHODS.md#capacity)
+
+## 2. Which incident reports should an engineer trust?
+
+LinkOps ranks synthetic lab notes, then checks whether the suggested measurement applies. A report can yield a cited check, conflicting guidance or a request for more evidence. It never controls equipment. There is no generative answer model.
+
+| Method | Development, 60 | Challenge, 32 | Unwarranted checks on challenge |
+|:--|--:|--:|--:|
+| Nearest MiniLM note only | 40 | 19 | 10 |
+| BM25 + rules | **60** | 27 | 4 |
+| Hybrid + rules | 59 | 28 | 3 |
+| MiniLM + rules | 59 | **29** | 3 |
+
+Matches require the right decision **and** the complete set of note IDs. Development cases informed the rules. I froze them before adding the 32 challenge cases. Both sets came from the same author, so the counts measure behavior on these fixtures only.
+
+**Keep an engineer in the loop.** The relevant notes appeared in the neural top three for all 28 expected references. The system still gave unwarranted checks for [a customer permission question](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/?report=H28&method=neural#replay), [a bicycle power meter](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/?report=H30&method=neural#replay) and [a billing counter](https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/?report=H32&method=neural#replay). Improving retrieval alone would leave that problem unsolved.
+
+[Decision rules](docs/engine/linkops.mjs) · [Synthetic notes](docs/engine/notes.json) · [Development errors](results/retrieval.json) · [Challenge errors](results/challenge.json) · [CPU timing samples](results/cpu.json)
+
+## Reproduce the results
+
+Use Node.js 20 or newer. The replay and simulation use built-in modules only. No API key, package installation or model download is required for these commands.
+
+```sh
+node --test
+node experiments/retrieval.mjs --verify
+node experiments/retrieval.mjs --challenge --verify
+node experiments/capacity.mjs
+node experiments/capacity.mjs --stress
+```
+
+To serve the static site locally, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [the local lab](http://127.0.0.1:8000/). The browser replays saved cosine scores. Free text runs BM25 in the browser.
+
+## Run a fresh neural query
+
+Use a Python 3.12 virtual environment on an AVX2-capable x86-64 CPU. The first encoder run downloads the pinned tokenizer and quantized ONNX graph from Hugging Face, checks both file digests and caches them locally. Subsequent runs work offline.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python experiments/embed.py --query "Corrected codewords rise as the module warms" | node experiments/retrieval.mjs --stdin
+python experiments/local.py
+```
+
+The CLI uses the hybrid ranker by default. For live MiniLM search, open [the loopback demo](http://127.0.0.1:8341/linkops/?local=1), expand **Try your own synthetic report** and select **Run MiniLM on this computer**. The server binds to the loopback interface. Use fictional reports only.
+
+To rebuild the saved scores or time a warm encoder, run the following separately.
+
+```sh
+python experiments/embed.py
+python experiments/bench_encoder.py
+```
+
+[Method, assumptions and audit trail](METHODS.md) · [Fonts, model and artwork](CREDITS.md) · [Another evaluation on real semiconductor data](https://github.com/sysops-cpu/ai-pivot)
+
+Haris Papadopoulos · Independent, AI-assisted portfolio work. No employer materials, customer records or model weights are included.

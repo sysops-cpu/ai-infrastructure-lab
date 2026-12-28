@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The sixth replica | Haris Papadopoulos</title>
+    <meta
+      name="description"
+      content="A six-slide buyer case. Should a support team reserve extra inference capacity for a recurring peak or keep six replicas running around the clock?"
+    />
+    <meta name="author" content="Haris Papadopoulos" />
+    <meta name="theme-color" content="#031c28" />
+    <link rel="canonical" href="https://sysops-cpu.github.io/ai-infrastructure-lab/decision/" />
+    <meta property="og:title" content="The sixth replica | Haris Papadopoulos" />
+    <meta
+      property="og:description"
+      content="A six-slide buyer case. Should a support team reserve extra inference capacity for a daily workload or keep six replicas running around the clock?"
+    />
+    <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/decision/"
+    />
+    <meta
+      property="og:image"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/assets/case-card.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="The sixth replica by Haris Papadopoulos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg" />
+    <link rel="preload" href="../assets/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="reader.css" />
+  </head>
+  <body class="decision">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><svg
+            aria-hidden="true"
+            width="52"
+            viewBox="0 0 70 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+            <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+            <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+            <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+          >Haris Papadopoulos</a
+        >
+        <nav aria-label="Main">
+          <a href="../">Lab</a> <a href="../decision/" aria-current="page">Buyer case</a>
+          <a href="../linkops/">LinkOps</a> <a href="../capacity/">Simulator</a>
+          <a class="git" href="https://github.com/sysops-cpu/ai-infrastructure-lab"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <div class="decktop between">
+          <div>
+            <strong>The sixth replica</strong>
+            <p class="fine">Buyer case · Six slides · Synthetic workload</p>
+          </div>
+          <div class="cluster">
+            <a href="../capacity/">Run the model</a
+            ><a class="btn ghost" href="the-sixth-replica.pdf" download
+              >Download PDF <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </div>
+        <div id="deck">
+          <section class="spread cover night" id="slide-1" aria-label="Slide 1 of 6">
+            <div class="kicker">AI infrastructure</div>
+            <h1>When to add a sixth inference replica</h1>
+            <p class="lede">A capacity decision for a fictional support service</p>
+            <p class="signature">Haris Papadopoulos</p>
+          </section>
+          <section class="spread sheet" id="slide-2" aria-label="Slide 2 of 6">
+            <div>
+              <h2>What would earn approval for a pilot?</h2>
+              <p class="lede">
+                A support team wants to protect response time through a recurring 15-minute surge
+              </p>
+            </div>
+            <div class="gridwrap">
+              <table aria-label="What would earn approval for a pilot?">
+                <thead>
+                  <tr>
+                    <th scope="col">Decision criteria</th>
+                    <th scope="col">How the team will test them</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Demand</th>
+                    <td data-label="How the team will test them">
+                      Replay 2 requests per second, rising to 3.5 from minute 20 to 35.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Response time</th>
+                    <td data-label="How the team will test them">
+                      For 95% of admitted peak requests, return the first token within 1.5 seconds.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Completion</th>
+                    <td data-label="How the team will test them">
+                      Complete at least 99% of peak requests. A wait over 2 seconds counts as a
+                      rejection.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="takeaway">
+              Choose the lowest monthly cost among designs that meet both service targets in at
+              least 18 of 20 simulated hours.
+            </p>
+            <div class="credit">
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/docs/engine/capacity.mjs"
+                >Source · fictional service requirements and capacity model</a
+              ><span>2 / 6</span>
+            </div>
+          </section>
+          <section class="spread sheet" id="slide-3" aria-label="Slide 3 of 6">
+            <div>
+              <h2>The scheduled option costs $1,512 less per month</h2>
+              <p class="lede">
+                The comparison assumes 720 hourly cycles and a $3.60 hourly rate per permanent
+                replica
+              </p>
+            </div>
+            <div class="gridwrap">
+              <table aria-label="The scheduled option costs $1,512 less per month">
+                <thead>
+                  <tr>
+                    <th scope="col">Design</th>
+                    <th scope="col">Hours billed per cycle</th>
+                    <th scope="col">Monthly cost</th>
+                    <th scope="col">Added cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Five always on</th>
+                    <td data-label="Hours billed per cycle">5 hours</td>
+                    <td data-label="Monthly cost">$12,960</td>
+                    <td data-label="Added cost">$0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Six always on</th>
+                    <td data-label="Hours billed per cycle">6 hours</td>
+                    <td data-label="Monthly cost">$15,552</td>
+                    <td data-label="Added cost">$2,592</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Scheduled sixth</th>
+                    <td data-label="Hours billed per cycle">5 hours 20 minutes</td>
+                    <td data-label="Monthly cost">$14,040</td>
+                    <td data-label="Added cost">$1,080</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="takeaway">
+              The scheduled replica costs $4.50 per hour. Each reservation covers five minutes of
+              warm-up and 15 minutes of service.
+            </p>
+            <div class="credit">
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/docs/engine/capacity.mjs"
+                >Source · illustrative prices in USD. Added cost is relative to five replicas.</a
+              ><span>3 / 6</span>
+            </div>
+          </section>
+          <section class="spread sheet" id="slide-4" aria-label="Slide 4 of 6">
+            <div>
+              <h2>Five replicas miss the service targets</h2>
+              <p class="lede">
+                Both six-replica options pass all 20 trials when demand arrives on schedule
+              </p>
+            </div>
+            <div class="gridwrap">
+              <table aria-label="Five replicas miss the service targets">
+                <thead>
+                  <tr>
+                    <th scope="col">Design</th>
+                    <th scope="col">First token (p95)</th>
+                    <th scope="col">Completion</th>
+                    <th scope="col">Hours passed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Five always on</th>
+                    <td data-label="First token (p95)">1,876 ms</td>
+                    <td data-label="Completion">97.81%</td>
+                    <td data-label="Hours passed">0 of 20</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Six always on</th>
+                    <td data-label="First token (p95)">1,191 ms</td>
+                    <td data-label="Completion">99.84%</td>
+                    <td data-label="Hours passed">20 of 20</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Scheduled sixth</th>
+                    <td data-label="First token (p95)">1,191 ms</td>
+                    <td data-label="Completion">99.84%</td>
+                    <td data-label="Hours passed">20 of 20</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="takeaway">
+              On the same 63,219 peak requests, the scheduled design meets the targets at the lower
+              monthly cost of $14,040.
+            </p>
+            <div class="credit">
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/results/capacity.json"
+                >Source · simulated hours. Median of hourly peak p95s and pooled peak completion.</a
+              ><span>4 / 6</span>
+            </div>
+          </section>
+          <section class="spread sheet" id="slide-5" aria-label="Slide 5 of 6">
+            <div>
+              <h2>Five minutes of drift changes the decision</h2>
+              <p class="lede">
+                The scheduled replica misses the 90% pass requirement when the peak shifts in either
+                direction
+              </p>
+            </div>
+            <div class="gridwrap">
+              <table aria-label="Five minutes of drift changes the decision">
+                <thead>
+                  <tr>
+                    <th scope="col">Test condition</th>
+                    <th scope="col">Six always on</th>
+                    <th scope="col">Scheduled sixth</th>
+                    <th scope="col">Decision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">On schedule</th>
+                    <td data-label="Six always on">100 of 100</td>
+                    <td data-label="Scheduled sixth">100 of 100</td>
+                    <td data-label="Decision">Test the schedule</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Five minutes early</th>
+                    <td data-label="Six always on">100 of 100</td>
+                    <td data-label="Scheduled sixth">36 of 100</td>
+                    <td data-label="Decision">Keep six running</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Five minutes late</th>
+                    <td data-label="Six always on">100 of 100</td>
+                    <td data-label="Scheduled sixth">36 of 100</td>
+                    <td data-label="Decision">Keep six running</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">25% longer replies</th>
+                    <td data-label="Six always on">0 of 100</td>
+                    <td data-label="Scheduled sixth">0 of 100</td>
+                    <td data-label="Decision">Redesign capacity</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="takeaway">
+              The $1,512 monthly saving depends on predictable demand. Longer replies can exhaust
+              either design.
+            </p>
+            <div class="credit">
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/results/stress.json"
+                >Source · simulated hours passing both targets across 100 new trials per
+                condition</a
+              ><span>5 / 6</span>
+            </div>
+          </section>
+          <section class="spread sheet" id="slide-6" aria-label="Slide 6 of 6">
+            <div>
+              <h2>Pilot the schedule before committing</h2>
+              <p class="lede">
+                The service owner should verify actual peak timing and warm-up time before buying
+                capacity
+              </p>
+            </div>
+            <dl>
+              <dt>Service owner</dt>
+              <dd>
+                Replay representative, anonymized traffic with peak shifts and longer replies.
+                Include rejected requests in the completion rate.
+              </dd>
+              <dt>Platform team</dt>
+              <dd>
+                Measure time to first token on the intended hardware with real batching and startup
+                delays. Repeat the test for each design.
+              </dd>
+              <dt>Procurement</dt>
+              <dd>
+                Compare the full quote, including standby time and billing increments. At three
+                times the base rate, the 20-minute slot loses its cost advantage.
+              </dd>
+            </dl>
+            <p class="takeaway">
+              Approve scheduled capacity only if it still costs less and meets both targets in at
+              least 90% of representative hours.
+            </p>
+            <div class="credit">
+              <a href="../capacity/">Explore the inference simulator</a><span>6 / 6</span>
+            </div>
+          </section>
+        </div>
+        <div class="controls between" hidden>
+          <div class="cluster">
+            <button id="previous" type="button" class="btn ghost" aria-label="Previous slide">
+              ← <span>Back</span>
+            </button>
+            <p id="position" class="mono" aria-live="polite" aria-atomic="true"></p>
+            <button id="next" type="button" class="btn">Next slide →</button>
+          </div>
+          <button class="btn ghost" type="button" id="view">Show all slides</button>
+        </div>
+        <section class="section rule duo">
+          <div>
+            <div class="kicker">Buyer discussion</div>
+            <h2>How much warning do we get before a peak?</h2>
+          </div>
+          <div>
+            <p>
+              The scheduled replica saves money if the team can predict demand. Compare an on-time
+              peak with the same peak five minutes late. The reservation stays fixed in both tests.
+            </p>
+            <div class="cluster content">
+              <a class="btn" href="../capacity/?trial=late">Try the late peak →</a
+              ><a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/results/stress.json"
+                >See all 100-trial results</a
+              >
+            </div>
+            <p class="muted content">
+              Each replica serves one request at a time in this model. Prices are illustrative. A
+              real buying decision needs a workload replay on the proposed hardware with batching,
+              startup delays and billing terms included.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <div>
+          <a class="brand" href="../"
+            ><svg
+              aria-hidden="true"
+              width="52"
+              viewBox="0 0 70 38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+              <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+              <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+              <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+            >Haris Papadopoulos</a
+          >
+          <p>
+            Independent work with AI assistance. All buyer scenarios and lab incidents are
+            fictional.
+          </p>
+        </div>
+        <div class="cluster">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab">Source code</a
+          ><a href="https://github.com/sysops-cpu">GitHub</a
+          ><a href="https://www.linkedin.com/in/haris-papadopoulos/">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="reader.mjs"></script>
+  </body>
+</html>

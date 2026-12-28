@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI infrastructure lab | Haris Papadopoulos</title>
+    <meta
+      name="description"
+      content="Haris Papadopoulos explores AI infrastructure decisions through a buyer case, an 800G retrieval prototype and an inference cost simulator."
+    />
+    <meta name="author" content="Haris Papadopoulos" />
+    <meta name="theme-color" content="#031c28" />
+    <link rel="canonical" href="https://sysops-cpu.github.io/ai-infrastructure-lab/" />
+    <meta property="og:title" content="AI infrastructure lab | Haris Papadopoulos" />
+    <meta
+      property="og:description"
+      content="Haris Papadopoulos explores AI infrastructure decisions through a buyer case, an 800G retrieval prototype and an inference cost simulator."
+    />
+    <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sysops-cpu.github.io/ai-infrastructure-lab/" />
+    <meta
+      property="og:image"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/assets/case-card.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="AI infrastructure lab by Haris Papadopoulos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
+    <link rel="preload" href="./assets/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body class="landing">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="./"
+          ><svg
+            aria-hidden="true"
+            width="52"
+            viewBox="0 0 70 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+            <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+            <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+            <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+          >Haris Papadopoulos</a
+        >
+        <nav aria-label="Main">
+          <a href="./" aria-current="page">Lab</a> <a href="./decision/">Buyer case</a>
+          <a href="./linkops/">LinkOps</a> <a href="./capacity/">Simulator</a>
+          <a class="git" href="https://github.com/sysops-cpu/ai-infrastructure-lab"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero night">
+        <div class="wrap">
+          <div class="kicker">Solutions engineering</div>
+          <h1>AI infrastructure lab</h1>
+          <p class="lede">
+            When does extra capacity pay for itself? When should a retrieval system ask for better
+            evidence? Explore the decisions, then change the assumptions.
+          </p>
+          <div class="cluster">
+            <a class="btn" href="decision/">Read the buyer case <span aria-hidden="true">→</span></a
+            ><a href="linkops/#demo" class="btn ghost">Watch LinkOps · 90s</a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section">
+        <h2>Three ways to test a decision</h2>
+        <div class="features">
+          <article class="feature">
+            <img src="assets/case-card.jpg" width="1200" height="627" alt="" />
+            <h3><a href="decision/">The sixth replica</a></h3>
+            <p>
+              A support team could save $1,512 a month with scheduled capacity. Five minutes of
+              drift puts the service target at risk.
+            </p>
+            <span>Read six slides →</span>
+          </article>
+          <article class="feature">
+            <img src="assets/link-card.jpg" width="1200" height="627" alt="" />
+            <h3><a href="linkops/">LinkOps</a></h3>
+            <p>
+              Inspect the notes behind an 800G lab check. See why the best retrieval method still
+              gave three unwarranted answers in 32 harder cases.
+            </p>
+            <span>Replay an incident →</span>
+          </article>
+          <article class="feature">
+            <img src="assets/cost-card.jpg" width="1200" height="627" alt="" />
+            <h3><a href="capacity/">Inference economics</a></h3>
+            <p>
+              Change the workload, rates and response targets. Compare three serving designs on
+              identical traffic and export every trial.
+            </p>
+            <span>Run the simulator →</span>
+          </article>
+        </div>
+      </section>
+      <section class="wrap section rule duo">
+        <div>
+          <div class="kicker">Beyond the simulation</div>
+          <h2>When a classifier misses the cut</h2>
+        </div>
+        <div>
+          <p>
+            A team can review only one in five semiconductor tests. Can a model help it catch more
+            failures? On a held-out month of the public UCI SECOM dataset, the selected model found
+            3 of 22 failures in 65 reviews. Random selection within each day would have found about
+            4 on average.
+          </p>
+          <p>
+            <strong>My recommendation is to keep the model out of the review queue.</strong> The
+            study includes the chronological split, daily capacity constraints and every test
+            prediction.
+          </p>
+          <a href="https://github.com/sysops-cpu/ai-pivot">Inspect the study on GitHub ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <div>
+          <a class="brand" href="./"
+            ><svg
+              aria-hidden="true"
+              width="52"
+              viewBox="0 0 70 38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+              <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+              <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+              <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+            >Haris Papadopoulos</a
+          >
+          <p>
+            Independent work with AI assistance. All buyer scenarios and lab incidents are
+            fictional.
+          </p>
+        </div>
+        <div class="cluster">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab">Source code</a
+          ><a href="https://github.com/sysops-cpu">GitHub</a
+          ><a href="https://www.linkedin.com/in/haris-papadopoulos/">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

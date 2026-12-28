@@ -1,0 +1,275 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "cases": 60,
+  "answers": 44,
+  "strategies": {
+    "always-nearest": {
+      "passed": 40,
+      "issued": 60,
+      "overserved": 16,
+      "abstentions": 0,
+      "top3": 55,
+      "expected": 56,
+      "errors": [
+        {
+          "id": "T41",
+          "status": "check",
+          "sources": [
+            "T-02"
+          ],
+          "expected": "check",
+          "want": [
+            "F-01",
+            "T-02"
+          ]
+        },
+        {
+          "id": "T42",
+          "status": "check",
+          "sources": [
+            "F-01"
+          ],
+          "expected": "check",
+          "want": [
+            "F-01",
+            "T-02"
+          ]
+        },
+        {
+          "id": "T43",
+          "status": "check",
+          "sources": [
+            "D-08"
+          ],
+          "expected": "check",
+          "want": [
+            "C-05",
+            "D-08"
+          ]
+        },
+        {
+          "id": "T44",
+          "status": "check",
+          "sources": [
+            "A-07"
+          ],
+          "expected": "check",
+          "want": [
+            "P-06",
+            "A-07"
+          ]
+        },
+        {
+          "id": "T45",
+          "status": "check",
+          "sources": [
+            "Q-10A"
+          ],
+          "expected": "conflict",
+          "want": [
+            "Q-10A",
+            "Q-10B"
+          ]
+        },
+        {
+          "id": "T46",
+          "status": "check",
+          "sources": [
+            "Q-10A"
+          ],
+          "expected": "conflict",
+          "want": [
+            "Q-10A",
+            "Q-10B"
+          ]
+        },
+        {
+          "id": "T47",
+          "status": "check",
+          "sources": [
+            "Q-10A"
+          ],
+          "expected": "conflict",
+          "want": [
+            "Q-10A",
+            "Q-10B"
+          ]
+        },
+        {
+          "id": "T48",
+          "status": "check",
+          "sources": [
+            "Q-10B"
+          ],
+          "expected": "conflict",
+          "want": [
+            "Q-10A",
+            "Q-10B"
+          ]
+        },
+        {
+          "id": "T49",
+          "status": "check",
+          "sources": [
+            "F-01"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T50",
+          "status": "check",
+          "sources": [
+            "T-02"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T51",
+          "status": "check",
+          "sources": [
+            "Q-10B"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T52",
+          "status": "check",
+          "sources": [
+            "C-05"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T53",
+          "status": "check",
+          "sources": [
+            "A-07"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T54",
+          "status": "check",
+          "sources": [
+            "S-04"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T55",
+          "status": "check",
+          "sources": [
+            "T-02"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T56",
+          "status": "check",
+          "sources": [
+            "S-04"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T57",
+          "status": "check",
+          "sources": [
+            "A-07"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T58",
+          "status": "check",
+          "sources": [
+            "D-08"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T59",
+          "status": "check",
+          "sources": [
+            "P-06"
+          ],
+          "expected": "hold",
+          "want": []
+        },
+        {
+          "id": "T60",
+          "status": "check",
+          "sources": [
+            "T-02"
+          ],
+          "expected": "hold",
+          "want": []
+        }
+      ]
+    },
+    "lexical": {
+      "passed": 60,
+      "issued": 44,
+      "overserved": 0,
+      "abstentions": 0,
+      "top3": 56,
+      "expected": 56,
+      "errors": []
+    },
+    "neural": {
+      "passed": 59,
+      "issued": 44,
+      "overserved": 0,
+      "abstentions": 0,
+      "top3": 55,
+      "expected": 56,
+      "errors": [
+        {
+          "id": "T42",
+          "status": "check",
+          "sources": [
+            "F-01"
+          ],
+          "expected": "check",
+          "want": [
+            "F-01",
+            "T-02"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "passed": 59,
+      "issued": 44,
+      "overserved": 0,
+      "abstentions": 0,
+      "top3": 56,
+      "expected": 56,
+      "errors": [
+        {
+          "id": "T42",
+          "status": "check",
+          "sources": [
+            "F-01"
+          ],
+          "expected": "check",
+          "want": [
+            "F-01",
+            "T-02"
+          ]
+        }
+      ]
+    }
+  }
+}

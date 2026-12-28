@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LinkOps · 800G triage | Haris Papadopoulos</title>
+    <meta
+      name="description"
+      content="See how a retrieval system handles conflicting notes and missing evidence in a synthetic 800G lab. Replay 92 incidents or watch the 90-second demo."
+    />
+    <meta name="author" content="Haris Papadopoulos" />
+    <meta name="theme-color" content="#031c28" />
+    <link rel="canonical" href="https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/" />
+    <meta property="og:title" content="LinkOps · 800G triage | Haris Papadopoulos" />
+    <meta
+      property="og:description"
+      content="See how a retrieval system handles conflicting notes and missing evidence in a synthetic 800G lab. Replay 92 incidents or watch the 90-second demo."
+    />
+    <meta property="og:site_name" content="Haris Papadopoulos · AI infrastructure lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sysops-cpu.github.io/ai-infrastructure-lab/linkops/" />
+    <meta
+      property="og:image"
+      content="https://sysops-cpu.github.io/ai-infrastructure-lab/assets/link-card.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="LinkOps · 800G triage by Haris Papadopoulos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg" />
+    <link rel="preload" href="../assets/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="linkops.css" />
+  </head>
+  <body class="linkops">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><svg
+            aria-hidden="true"
+            width="52"
+            viewBox="0 0 70 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+            <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+            <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+            <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+          >Haris Papadopoulos</a
+        >
+        <nav aria-label="Main">
+          <a href="../">Lab</a> <a href="../decision/">Buyer case</a>
+          <a href="../linkops/" aria-current="page">LinkOps</a> <a href="../capacity/">Simulator</a>
+          <a class="git" href="https://github.com/sysops-cpu/ai-infrastructure-lab"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="night intro" id="demo">
+        <div class="wrap vid">
+          <div>
+            <div class="kicker">800G Ethernet · Synthetic incidents</div>
+            <h1>LinkOps</h1>
+            <p class="lede">
+              An optical link starts reporting more errors. Which measurement should you check next,
+              and when should the system stop giving advice?
+            </p>
+            <div class="cluster">
+              <a class="btn" href="#replay">Try the demo ↓</a
+              ><a href="#evaluation">See the three misses</a>
+            </div>
+          </div>
+          <div>
+            <video
+              width="1440"
+              height="810"
+              aria-label="LinkOps 90-second silent demonstration"
+              preload="none"
+              poster="../assets/link-card.jpg"
+              controls
+              playsinline
+            >
+              <source src="../assets/linkops.mp4" type="video/mp4" />
+              <a href="../assets/linkops.mp4">Download the silent walkthrough</a>
+            </video>
+            <div class="between video-note">
+              <span>90 seconds · Silent, captioned</span
+              ><a href="#transcript" id="open-transcript">Read transcript</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap">
+        <noscript
+          ><p class="section">
+            JavaScript powers the interactive replay. The video, transcript and results are
+            available without it.
+          </p></noscript
+        >
+        <section id="replay" class="section">
+          <div class="between">
+            <h2>Replay an incident</h2>
+            <p id="ready" class="mono">Loading local examples…</p>
+          </div>
+          <div class="cluster examples">
+            <button data-sample="T01">Rising FEC</button
+            ><button data-sample="T41">FEC + heat</button
+            ><button data-sample="T45">Conflicting notes</button
+            ><button data-sample="T49">Missing limit</button
+            ><button data-sample="H28">Known miss</button>
+          </div>
+          <div class="workbench">
+            <div class="surface controls">
+              <label for="cases">Synthetic report</label
+              ><select id="cases" aria-describedby="prompt"></select>
+              <p id="prompt" class="report"></p>
+              <label for="method">Retrieval method</label>
+              <select id="method">
+                <option value="neural">MiniLM + decision rules</option>
+                <option value="lexical">BM25 + decision rules</option>
+                <option value="hybrid">Hybrid + decision rules</option>
+                <option value="nearest">Nearest note only</option>
+              </select>
+              <p id="explain" class="fine"></p>
+              <details id="custom">
+                <summary>Try your own synthetic report</summary>
+                <form id="free">
+                  <label for="typed">Describe a fictional symptom</label>
+                  <textarea
+                    id="typed"
+                    rows="3"
+                    maxlength="320"
+                    required
+                    placeholder="One lane shows errors after warm-up."
+                  ></textarea>
+                  <p class="fine" id="data">
+                    Use fictional examples only. Free text stays in this browser and runs keyword
+                    retrieval.
+                  </p>
+                  <label id="local-label" hidden
+                    ><input type="checkbox" id="local-mode" /> Run MiniLM on this computer</label
+                  >
+                  <button class="btn" id="run-free" type="submit">Search notes →</button>
+                </form>
+              </details>
+            </div>
+            <div class="surface output">
+              <div aria-live="polite" aria-atomic="true">
+                <div class="kicker" id="outcome">Lab decision</div>
+                <h3 id="answer">Retrieving notes…</h3>
+                <p id="reason"></p>
+              </div>
+              <div id="review"></div>
+              <div id="sources"></div>
+              <details id="trace">
+                <summary>Inspect retrieval scores</summary>
+                <p id="score-label" class="fine"></p>
+                <table aria-label="Active notes in retrieval order">
+                  <thead>
+                    <tr>
+                      <th scope="col">Note</th>
+                      <th scope="col">BM25</th>
+                      <th scope="col">Cosine</th>
+                      <th scope="col">Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rankings"></tbody>
+                </table>
+                <p class="fine">
+                  A high score means similar language. It does not establish a fault or set a
+                  compliance threshold. One retired draft is always excluded.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+        <section class="rule section" id="evaluation">
+          <div class="duo">
+            <div>
+              <div class="kicker">32 challenge cases</div>
+              <h2>The best result still needs a reviewer</h2>
+              <p class="content">
+                All 28 expected source references appeared in the neural top three. The remaining
+                failures came from giving advice when the system should have stopped.
+              </p>
+            </div>
+            <div>
+              <table aria-label="Comparison of four retrieval strategies on 32 challenge cases">
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Exact<br />matches</th>
+                    <th scope="col">Unwarranted<br />checks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Nearest note only</th>
+                    <td>19 / 32</td>
+                    <td>10</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BM25 + rules</th>
+                    <td>27 / 32</td>
+                    <td>4</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hybrid + rules</th>
+                    <td>28 / 32</td>
+                    <td>3</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">MiniLM + rules</th>
+                    <td>29 / 32</td>
+                    <td>3</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="fine content">
+                An exact match requires the right decision and the complete set of source IDs. Ten
+                of the 32 cases require withholding a check or flagging a conflict.
+              </p>
+            </div>
+          </div>
+          <div class="misses">
+            <article>
+              <div class="kicker">H28 · Authority</div>
+              <h3>Customer permission</h3>
+              <p>
+                A question about permitted errors retrieved a counter check. Only the relevant
+                customer requirements can establish the limit.
+              </p>
+              <a href="#replay" data-failure="H28">Replay H28 ↑</a>
+            </article>
+            <article>
+              <div class="kicker">H30 · Context</div>
+              <h3>Bicycle power meter</h3>
+              <p>
+                “Meter” was enough to trigger an optical measurement procedure. The report concerns
+                a cycling accessory.
+              </p>
+              <a href="#replay" data-failure="H30">Replay H30 ↑</a>
+            </article>
+            <article>
+              <div class="kicker">H32 · Context</div>
+              <h3>Billing counter</h3>
+              <p>
+                The word “reset” matched a real diagnostic topic. The report describes a billing
+                application outside the model’s scope.
+              </p>
+              <a href="#replay" data-failure="H32">Replay H32 ↑</a>
+            </article>
+          </div>
+          <details>
+            <summary>What runs in this demo?</summary>
+            <p>
+              The 92 reports use saved MiniLM cosine scores computed with ONNX Runtime on a CPU.
+              Your browser recomputes BM25 keyword scores, applies the chosen rules and checks the
+              result against the label. New text uses BM25 in this public demo. The optional local
+              server can encode fresh queries.
+            </p>
+            <p>
+              The 60 development cases informed the rules. A further 32 challenges came after those
+              rules were fixed. Both sets and all notes were authored for this study. They share the
+              same author and vocabulary, so the counts cannot predict field performance.
+            </p>
+            <p>
+              <strong>Pilot decision</strong> — Limit use to human review. Collect independently
+              labeled examples and test unfamiliar domains, contract requests and conflicting
+              instructions before any operational use.
+            </p>
+            <p>
+              <a
+                href="https://github.com/sysops-cpu/ai-infrastructure-lab/blob/main/results/challenge.json"
+                >Read every score and error</a
+              >
+              ·
+              <a href="https://github.com/sysops-cpu/ai-infrastructure-lab#run-a-fresh-neural-query"
+                >Run fresh neural searches locally</a
+              >
+            </p>
+          </details>
+          <details id="transcript">
+            <summary>90-second video transcript</summary>
+            <ol class="script">
+              <li>
+                <span class="mono">00:00</span>
+                <div>
+                  <strong>The decision</strong>
+                  <p>
+                    An 800G link stays up, but forward error correction (FEC) counters are rising.
+                    Which measurement should the engineer check next?
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">00:10</span>
+                <div>
+                  <strong>Find a source</strong>
+                  <p>
+                    MiniLM ranks the corrected-codeword note first. Compare corrected words with
+                    frame loss over the same traffic interval before inferring a cause.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">00:20</span>
+                <div>
+                  <strong>Add a second symptom</strong>
+                  <p>
+                    As the module warms up, corrections rise. Match module temperature to error
+                    counts by timestamp and repeat under stable conditions. Two notes now apply.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">00:30</span>
+                <div>
+                  <strong>Resolve conflicting guidance</strong>
+                  <p>
+                    Two current notes for a fictional pilot specify different observation windows.
+                    Stop the sign-off and ask which revision governs.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">00:40</span>
+                <div>
+                  <strong>Ask for a limit</strong>
+                  <p>
+                    A related note cannot supply a maximum correction threshold. Request the
+                    governing specification and revision.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">00:50</span>
+                <div>
+                  <strong>Expose a miss</strong>
+                  <p>
+                    Rephrase the request as a customer permission question. The rules miss the
+                    intent and suggest an irrelevant counter check. The correct action is to
+                    withhold advice.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">01:00</span>
+                <div>
+                  <strong>Compare four approaches</strong>
+                  <p>
+                    On 32 harder synthetic cases, returning the nearest note alone matched 19.
+                    Adding the decision rules to MiniLM matched 29. Each match requires the right
+                    outcome and all the right sources.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">01:10</span>
+                <div>
+                  <strong>Inspect all three misses</strong>
+                  <p>
+                    The gated neural method still offered a check for a contract question, a bicycle
+                    power meter and a billing counter. It needed to stop on all three.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">01:20</span>
+                <div>
+                  <strong>Limit the pilot</strong>
+                  <p>
+                    Keep a human in charge of every decision. Test unfamiliar reports with
+                    independent reviewers before considering any operational use.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <div>
+          <a class="brand" href="../"
+            ><svg
+              aria-hidden="true"
+              width="52"
+              viewBox="0 0 70 38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M2 18C18 18 19 3 35 3S52 18 68 18" />
+              <path d="M2 21.6C18 21.6 19 6.6 35 6.6S52 21.6 68 21.6" />
+              <path d="M2 25.2C18 25.2 19 10.2 35 10.2S52 25.2 68 25.2" />
+              <path d="M2 28.8C18 28.8 19 13.8 35 13.8S52 28.8 68 28.8" /></svg
+            >Haris Papadopoulos</a
+          >
+          <p>
+            Independent work with AI assistance. All buyer scenarios and lab incidents are
+            fictional.
+          </p>
+        </div>
+        <div class="cluster">
+          <a href="https://github.com/sysops-cpu/ai-infrastructure-lab">Source code</a
+          ><a href="https://github.com/sysops-cpu">GitHub</a
+          ><a href="https://www.linkedin.com/in/haris-papadopoulos/">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
