@@ -91,29 +91,34 @@ async def series(gate, items, rate=None, probe=False):
     return [d.observation(t.key) for d, t in zip(decisions, items, strict=True)]
 
 
+async def exercise(model, gate, items, stack):
+    blocks, drills = [], {}
+    for b, order in enumerate(ORDERS):
+        subset = items[b * SIZE : (b + 1) * SIZE]
+        for r in order:
+            print("Set", b + 1, "rate", r, flush=True)
+            rows = await series(gate, subset, r)
+            blocks.append({"set": b + 1, "rate": r, "rows": rows})
+    print("Delay and process interruption", flush=True)
+    model.hold = True
+    drills["stall"] = await series(gate, items[:5], probe=True)
+    model.hold = False
+    # Exactly one active item. Stop only this context's child, after POST #2.
+    model.after_send = stack.close
+    drills["loss"] = await series(gate, items[:1])
+    drills["next"] = await series(gate, items[1:2])
+    return blocks, drills
+
+
 async def collect(args):
     if args.out.exists():
         raise ValueError("Please use a fresh output path")
     runner.verify_files(args.server, args.small, args.large)
     items = lexicon.select_items(json.loads(args.source.read_text(encoding="utf8")))
-    blocks, drills = [], {}
     with ExitStack() as stack:
         model, first = start(stack, args)
         async with ReviewGate(model) as gate:
-            for b, order in enumerate(ORDERS):
-                subset = items[b * SIZE : (b + 1) * SIZE]
-                for r in order:
-                    print("Set", b + 1, "rate", r, flush=True)
-                    rows = await series(gate, subset, r)
-                    blocks.append({"set": b + 1, "rate": r, "rows": rows})
-            print("Delay and process interruption", flush=True)
-            model.hold = True
-            drills["stall"] = await series(gate, items[:5], probe=True)
-            model.hold = False
-            # Exactly one active item. Stop only this context's child, after POST #2.
-            model.after_send = stack.close
-            drills["loss"] = await series(gate, items[:1])
-            drills["next"] = await series(gate, items[1:2])
+            blocks, drills = await exercise(model, gate, items, stack)
     print("New instance", flush=True)
     with ExitStack() as stack:
         fresh, second = start(stack, args)
