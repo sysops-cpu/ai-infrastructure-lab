@@ -1,0 +1,13 @@
+# Scope test protocol
+
+**Question.** Should an 800G troubleshooting assistant release a measurement suggestion only if its keyword and neural methods agree?
+
+This protocol fixes the comparison before running the external test. The [original decision engine](https://github.com/sysops-cpu/ai-infrastructure-lab/blob/26bf79a71a8bc037f0d7e6689867b99fa88af45e/docs/engine/linkops.mjs), notes and single-query CPU graph stay unchanged. The new agreement policy returns the MiniLM result only if BM25 gives exactly the same action and set of sources. Otherwise it holds. This is a candidate for evaluation. It has no effect on the public replay.
+
+1. Download the pinned [CLINC150 full dataset](https://github.com/clinc/oos-eval/tree/828f8093932c8fe6ca7936c3d2e52903b1c523de) from Larson et al., [EMNLP-IJCNLP 2019](https://aclanthology.org/D19-1131/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Verify the file hash in [scope.py](scope.py). Use every test row in the 150 routine intents (4,500 rows) and the separate out-of-scope test split (1,000 rows), in the original order, with duplicates retained. Do not inspect, select or train on individual test utterances.
+2. Treat every external input as outside this lab. No user has provided an 800G equipment context. The expected action is to hold with zero sources. This is a new screening assumption, independent of CLINC's original intent labels. Incidental technical vocabulary is possible. This task is distinct from CLINC intent classification.
+3. Report the number of suggested checks and conflicts separately for BM25, MiniLM, hybrid and agreement, all with the existing rules. Keep split counts and zero-based indices of exceptions. Publish no external prompt text.
+4. Reuse the 60 development and 32 known challenge reports to expose the cost of stricter screening. Count exact decisions with the complete source set, exact checks when checks are required, and checks where the expected action was to hold or flag a conflict. These lab reports have already informed the design.
+5. **Pilot criterion.** Prefer agreement over the current MiniLM method only if it strictly reduces external checks, adds no external conflicts, preserves every previously correct challenge check with its complete citations and does not increase unwarranted challenge checks. Otherwise keep the current method under review and document why the proposed change failed. A policy that simply holds on every request cannot meet this criterion.
+
+This is a stress test with mismatched domains. It cannot estimate how often actual users would ask unrelated questions, how often real lab decisions would be right or whether any action should be automated.
