@@ -30,6 +30,8 @@ This is a best-case screen for removing recorded intervals under fixed condition
 
 ## What I would ask the buyer to approve
 
+[Download the offline workshop](https://sysops-cpu.github.io/ai-infrastructure-lab/fleet/#workshop) · [Run the session](WORKSHOP.md)
+
 1. **Confirm the contract clock.** Agree on pooled versus weekly measurement, the demand boundary, maintenance exclusions and the precise definition of a usable server.
 2. **Authorize an isolated placement pilot.** Replay representative job sizes and concurrent reservations. Check whether the replacement servers have compatible topology, local memory, storage and working network paths. Measure restart and checkpoint recovery, including their effect on training progress.
 3. **Hold the release decision.** Keep current reservations in place until fresh evidence clears both availability and recovery. If either fails, restore the prior placement policy, narrow the commitment and retest. Changing the reporting window requires the buyer’s agreement.

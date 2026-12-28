@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; script-src 'sha256-DNdb7UiDzKZF4hapMxYJROxKTMxOXD2o1Nsl+ulVda4='; style-src 'sha256-Pm6tsTj9yPyDUZ0Fe6QEMdPpCOswnvqHUbelDrJxfJQ='"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>GPU capacity workshop | Haris Papadopoulos</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+body {
+  font:
+    16px/1.5 'Segoe UI',
+    Arial,
+    sans-serif;
+  background: #f9f8f4;
+  color: #0a2c39;
+  margin: 0;
+}
+.wrap {
+  width: min(1030px, 90%);
+  margin: auto;
+}
+[hidden] {
+  display: none !important;
+}
+header {
+  background: linear-gradient(128deg, #021724, #094657);
+  color: #fff;
+  padding: 32px 0 40px;
+}
+header p {
+  color: #cee0e6;
+  max-width: 66ch;
+  font-size: 18px;
+}
+h1,
+h2,
+h3,
+p,
+dl {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+h1 {
+  margin: 32px 0 15px;
+  font-size: clamp(38px, 6vw, 68px);
+}
+h2 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+h3 {
+  font-size: 21px;
+}
+.stamp {
+  font:
+    600 12px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #006862;
+  margin-bottom: 9px;
+}
+header .stamp {
+  float: right;
+  color: #ffbf87;
+}
+.id {
+  font-weight: 700;
+}
+section {
+  padding-block: 32px;
+}
+p {
+  max-width: 80ch;
+  color: #34525f;
+}
+p + p,
+h2 + p,
+h3 + p {
+  margin-top: 14px;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 13px 21px;
+  flex-wrap: wrap;
+}
+.line.left {
+  justify-content: start;
+  margin-top: 16px;
+}
+.terms,
+.split,
+dl {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 24px;
+}
+.terms {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid #729096;
+  background: white;
+  border-radius: 6px;
+  padding: 10px;
+  font-weight: 500;
+  margin-top: 8px;
+  display: block;
+  height: auto;
+}
+label,
+summary {
+  font-size: 15px;
+  display: block;
+  font-weight: 650;
+}
+label {
+  min-width: 0;
+}
+input[type='file'] {
+  padding: 9px 10px;
+  text-overflow: ellipsis;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin-top: 16px;
+  font-weight: 650;
+  font-size: 15px;
+  min-height: 44px;
+  color: white;
+  background: #006563;
+  border-color: #006563;
+  padding: 11px 18px;
+}
+button:hover {
+  background: #004b47;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+button.link,
+button.secondary {
+  background: transparent;
+  color: #005f5d;
+  margin: 0;
+}
+button.link {
+  padding: 2px 0;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button.link:hover,
+button.secondary:hover {
+  color: #843706;
+}
+.line button {
+  margin-top: 0;
+}
+:focus-visible {
+  outline: 3px solid #b54813;
+  outline-offset: 4px;
+}
+.input-row {
+  border-top: 1px solid #ccd5d4;
+  padding-top: 26px;
+  gap: 46px;
+  align-items: start;
+}
+.input-row p,
+.fine,
+aside p,
+footer p,
+details p {
+  font-size: 15px;
+}
+details {
+  border-block: 1px solid #bdcccd;
+  padding: 20px 0;
+}
+summary {
+  display: list-item;
+  color: #006563;
+  font-size: 16px;
+}
+details p {
+  margin-top: 12px;
+}
+pre {
+  padding: 15px 20px;
+  background: #e2eeeb;
+  color: #103739;
+  overflow: auto;
+  font:
+    14px/1.65 ui-monospace,
+    monospace;
+}
+#pin {
+  margin-top: 34px;
+}
+#pin h2 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+article {
+  border: 1px solid #c7d7d9;
+  background: white;
+  border-radius: 13px;
+  padding: clamp(18px, 2vw, 28px);
+}
+article label {
+  margin-top: 16px;
+}
+article h3 {
+  font-size: 22px;
+}
+article .big {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin-top: 14px;
+  line-height: 1.2;
+}
+.bad .big {
+  color: #973f12;
+}
+.good .big {
+  color: #006562;
+}
+dl {
+  gap: 14px 18px;
+  font-variant-numeric: tabular-nums;
+  margin: 17px 0;
+  border-block: 1px solid #c7d7d9;
+  padding: 18px 0;
+}
+dt {
+  font-size: 13px;
+  color: #365563;
+}
+dd {
+  font-weight: 650;
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 4px 0;
+}
+#finish {
+  background: #e3f2ec;
+  border-left: 4px solid #005f5d;
+  border-radius: 0 10px 10px 0;
+  margin: 23px 0 0;
+  padding: 25px;
+}
+#finish.bad,
+#error {
+  background: #ffeedf;
+  border-color: #973f12;
+}
+.bad .stamp {
+  color: #85360e;
+}
+#error {
+  padding: 17px;
+  color: #75260b;
+  font-weight: 600;
+}
+aside {
+  margin-top: 30px;
+}
+aside p {
+  max-width: 95ch;
+}
+footer.wrap {
+  margin-top: 28px;
+  border-top: 1px solid #bdcccd;
+  padding: 22px 0 36px;
+}
+footer.wrap p {
+  max-width: 100ch;
+  font-size: 14px;
+}
+@media (max-width: 840px) {
+  .terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+  .input-row {
+    gap: 28px;
+  }
+}
+@media (max-width: 490px) {
+  header .stamp {
+    display: block;
+    float: none;
+    margin-top: 5px;
+  }
+  .terms {
+    grid-template-columns: 1fr;
+  }
+  header p {
+    font-size: 16px;
+  }
+  #finish {
+    padding: 18px;
+  }
+  dd {
+    font-size: 17px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  header,
+  body,
+  #finish {
+    background: #fff;
+    color: #102d37;
+  }
+  .wrap {
+    width: 100%;
+  }
+  header {
+    padding: 0 0 8px;
+    border-bottom: 1px solid #bbb;
+  }
+  header .stamp {
+    color: #173c47;
+  }
+  h1 {
+    font-size: 25pt;
+    margin: 12pt 0;
+  }
+  header p,
+  #input-info,
+  button,
+  footer,
+  #loading,
+  #error {
+    display: none !important;
+  }
+  body,
+  p,
+  .fine,
+  aside p {
+    font-size: 10.5pt;
+  }
+  #pin {
+    margin-top: 12pt;
+  }
+  #pin h2 {
+    font-size: 17pt;
+  }
+  h2 {
+    font-size: 18pt;
+  }
+  h3,
+  article h3 {
+    font-size: 14pt;
+  }
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10pt;
+    margin-top: 15pt;
+  }
+  article {
+    padding: 14pt;
+  }
+  article .big {
+    font-size: 14pt;
+  }
+  #finish {
+    padding: 12pt 18pt;
+  }
+  dl {
+    gap: 10pt 7pt;
+  }
+  dt {
+    font-size: 9pt;
+  }
+  dd {
+    font-size: 12pt;
+  }
+  aside {
+    margin-top: 18pt;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="id">Haris Papadopoulos</span
+        ><span class="stamp">Offline workshop &nbsp; / &nbsp; 01</span>
+        <h1>What can we commit?</h1>
+        <p>
+          Set a server count and an availability target. Decide what a missed week would mean before
+          you see the next period.
+        </p>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Enable JavaScript locally to run the workshop.</noscript>
+      <p id="loading" role="status">Checking local calculator…</p>
+      <div id="workshop" hidden>
+        <section id="setup">
+          <div class="line">
+            <h2>01 &nbsp; Set the terms</h2>
+            <button class="secondary" id="demo">Try the 64-server example</button>
+          </div>
+          <p>
+            Use two consecutive, non-overlapping periods with the same pool. Keep the second one
+            unseen. Each file must include whole weeks of elapsed time.
+          </p>
+          <div class="terms">
+            <label
+              >Pool size<input
+                id="fleet"
+                value="64"
+                type="number"
+                min="1"
+                max="100000"
+                step="1"
+                inputmode="numeric"
+            /></label>
+            <label
+              >Servers promised<input
+                id="offer"
+                type="number"
+                value="60"
+                min="1"
+                max="100000"
+                step="1"
+                inputmode="numeric"
+            /></label>
+            <label
+              >Time covered<select id="target">
+                <option value="9900">99%</option>
+                <option value="9950">99.5%</option>
+                <option value="9990" selected>99.9%</option>
+                <option value="9995">99.95%</option>
+                <option value="9999">99.99%</option>
+                <option value="10000">100%</option>
+              </select></label
+            >
+            <label
+              >Measure it<select id="calendar">
+                <option value="weekly">Every week</option>
+                <option value="pooled">Over each period</option>
+              </select></label
+            >
+          </div>
+          <div class="split input-row">
+            <div>
+              <label
+                >Earlier period · Sizing CSV<input type="file" id="first" accept=".csv,text/csv"
+              /></label>
+              <button id="lock">Lock terms and check sizing</button>
+            </div>
+            <div>
+              <h3>Use anonymous counts only</h3>
+              <p>
+                Elapsed seconds from zero, end excluded. Include healthy periods. Adjacent rows must
+                meet exactly. Each offline server counts once, even if it has several faults.
+              </p>
+            </div>
+          </div>
+        </section>
+        <div id="input-info">
+          <details>
+            <summary>CSV format and sample files</summary>
+            <p>
+              UTF-8 with this exact header and three unsigned whole numbers per row. The following
+              two rows cover one week. Keep each file under 4 MB, with at most 100,000 rows and 104
+              weeks.
+            </p>
+            <pre>
+start_s,end_s,offline
+0,3600,2
+3600,604800,0</pre>
+            <p>
+              Download both example periods to try a file-based run. They contain fictional data for
+              a pool of 64. Each covers two weeks.
+            </p>
+            <div class="line left">
+              <button class="link" id="get-first">Example sizing CSV</button>
+              <button class="link" id="get-second">Example evaluation CSV</button>
+            </div>
+          </details>
+        </div>
+        <div id="locked" hidden>
+          <div class="line" id="pin">
+            <div>
+              <div id="origin" class="stamp"></div>
+              <h2 id="terms" tabindex="-1"></h2>
+            </div>
+            <button id="clear" class="secondary">Clear and restart</button>
+          </div>
+          <div class="split" id="scores">
+            <article id="sizing"></article>
+            <article id="evaluation">
+              <h3>02 &nbsp; Test the fixed offer</h3>
+              <p>
+                Use the later period. Maintain the same fleet size, fault definition and reporting
+                boundary.
+              </p>
+              <label id="file-two"
+                >Later period · Evaluation CSV<input type="file" id="second" accept=".csv,text/csv"
+              /></label>
+              <button id="evaluate">Test the later period</button>
+            </article>
+            <article id="result" hidden></article>
+          </div>
+          <section id="finish" hidden aria-live="polite">
+            <div class="stamp">Recommendation</div>
+            <h2 id="verdict" tabindex="-1"></h2>
+            <p id="next"></p>
+            <div class="line left">
+              <button id="print">Print decision brief</button
+              ><button id="csv" class="link">Download weekly results</button>
+            </div>
+          </section>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <aside>
+          <h3>What this test assumes</h3>
+          <p>
+            A shortfall starts when unavailable servers exceed the reserve. Count every second once,
+            regardless of the size of the gap. Server-hours short also count how many servers are
+            missing. Each available server is assumed to take over any workload immediately.
+          </p>
+          <p>
+            Before a quote, agree on workload placement, network constraints, maintenance exclusions
+            and recovery time. This test has no job or topology data. A pass supports a pilot only.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <footer class="wrap">
+      <p>
+        Independent portfolio tool built with AI assistance. Runs entirely in this page. It has no
+        network connections or saved session. Use permitted aggregate data only. Printed or
+        downloaded results stay wherever you save them.
+      </p>
+    </footer>
+    <script>
+      (function(){
+'use strict'
+// Two consecutive inputs. No identifiers or dates are needed.
+const PERIOD = 604800;
+const HEADER = 'start_s,end_s,offline';
+const MAX_BYTES = 4000000;
+const TARGETS = [9900, 9950, 9990, 9995, 9999, 10000];
+const sampleFiles = [
+  [
+    HEADER,
+    '0,43200,2',
+    '43200,43740,5',
+    '43740,604800,3',
+    '604800,1100000,2',
+    '1100000,1209600,4',
+  ].join('\n') + '\n',
+  [
+    HEADER,
+    '0,604800,1',
+    '604800,700000,4',
+    '700000,700600,5',
+    '700600,700740,6',
+    '700740,1209600,2',
+  ].join('\n') + '\n',
+];
+const sampleTerms = { fleet: 64, offer: 60, target: 9990, calendar: 'weekly' };
+
+function requireValue(valid, message) {
+  if (!valid) throw new Error(message);
+}
+function integer(text, max, message) {
+  requireValue(typeof text === 'string' && /^(?:0|[1-9]\d{0,8})$/.test(text), message);
+  const x = Number(text);
+  requireValue(x <= max, message);
+  return x;
+}
+function freezeTerms(fleet, offer, target, calendar) {
+  const n = integer(fleet, 100000, 'Pool size must be a whole number from 1 to 100,000.');
+  const m = integer(offer, n, 'Use a whole server count no greater than the pool size.');
+  const p = integer(target, 10000, 'Choose an available time target.');
+  requireValue(n > 0 && m > 0, 'Pool and commitment must both be positive.');
+  requireValue(
+    TARGETS.includes(p) && ['pooled', 'weekly'].includes(calendar),
+    'Invalid target or period.'
+  );
+  return Object.freeze({ fleet: n, offer: m, target: p, calendar });
+}
+
+function parseCounts(text, fleet) {
+  requireValue(Number.isInteger(fleet) && fleet > 0 && fleet <= 100000, 'Invalid fleet.');
+  requireValue(typeof text === 'string' && text.length <= MAX_BYTES, 'Use a CSV up to 4 MB.');
+  const clean = text
+    .replace(/^\uFEFF/, '')
+    .replaceAll('\r\n', '\n')
+    .replace(/\n$/, '');
+  requireValue(
+    !/[^0-9a-z_,\n]/.test(clean),
+    'Expected plain integers and commas with the exact header, no other columns or text.'
+  );
+  const lines = clean.split('\n');
+  requireValue(lines.shift() === HEADER, 'Use the exact header start_s,end_s,offline.');
+  requireValue(lines.length > 0 && lines.length <= 100000, 'Provide 1 to 100,000 intervals.');
+  let end = 0;
+  const spans = [];
+  for (const [i, line] of lines.entries()) {
+    const fields = line.split(',');
+    const msg =
+      'Check row ' + (i + 2) + '. Use three nonnegative integers and a count within the pool.';
+    requireValue(fields.length === 3, msg);
+    const a = integer(fields[0], 104 * PERIOD, msg);
+    const b = integer(fields[1], 104 * PERIOD, msg);
+    const k = integer(fields[2], fleet, msg);
+    requireValue(
+      a === end && b > a,
+      'Check row ' +
+        (i + 2) +
+        '. Intervals must start at zero and be contiguous, ordered and nonempty.'
+    );
+    if (spans.length && spans.at(-1)[2] === k) spans.at(-1)[1] = b;
+    else spans.push([a, b, k]);
+    end = b;
+  }
+  requireValue(
+    end >= PERIOD && end % PERIOD === 0,
+    'Each file must cover whole seven-day weeks, including healthy intervals.'
+  );
+  return spans;
+}
+
+function assess(terms, spans) {
+  const reserve = terms.fleet - terms.offer;
+  const duration = spans.at(-1)[1];
+  const weeks = Array(duration / PERIOD).fill(0);
+  let episodes = 0,
+    streak = 0,
+    longest = 0,
+    missing = 0,
+    peak = 0;
+  for (const [a, b, k] of spans) {
+    peak = Math.max(peak, k);
+    if (k <= reserve) {
+      streak = 0;
+      continue;
+    }
+    if (!streak) episodes++;
+    streak += b - a;
+    longest = Math.max(longest, streak);
+    missing += (b - a) * (k - reserve);
+    for (let s = a; s < b;) {
+      const index = Math.floor(s / PERIOD),
+        end = Math.min(b, (index + 1) * PERIOD);
+      weeks[index] += end - s;
+      s = end;
+    }
+  }
+  const lost = weeks.reduce((a, b) => a + b, 0);
+  const worst = Math.max(...weeks);
+  const every = terms.calendar === 'weekly';
+  const passes = (missing, duration) => missing * 10000 <= duration * (10000 - terms.target);
+  const badWeeks = weeks.filter((t) => !passes(t, PERIOD)).length;
+  const passed = every ? !badWeeks : passes(lost, duration);
+  return {
+    passed,
+    peak,
+    episodes,
+    longest,
+    missing,
+    weeks,
+    badWeeks,
+    duration,
+    lost,
+    worst,
+    risk: every ? worst : lost,
+    budget: ((every ? PERIOD : duration) * (10000 - terms.target)) / 10000,
+  };
+}
+
+function maxOffer(terms, spans) {
+  let lo = 0,
+    hi = terms.fleet + 1;
+  while (hi - lo > 1) {
+    const mid = Math.floor((hi + lo) / 2);
+    if (assess({ ...terms, offer: mid }, spans).passed) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
+
+function decide(a, b, identical = false) {
+  if (!a.passed || !b.passed) return 'Decline this commitment';
+  if (identical) return 'Verify that the periods are distinct';
+  return 'Proceed to a placement pilot';
+}
+
+const el = (id) => document.getElementById(id);
+function node(t, s, cl) {
+  const child = document.createElement(t);
+  if (s != null) child.textContent = s;
+  if (cl) child.className = cl;
+  return child;
+}
+function visible(id, yes) {
+  el(id).hidden = !yes;
+}
+function download(name, body) {
+  const url = URL.createObjectURL(new Blob([body], { type: 'text/csv;charset=utf-8' }));
+  const a = node('a');
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+function draw(id, label, r, detail) {
+  const panel = el(id);
+  panel.className = r.passed ? 'good' : 'bad';
+  const rows = node('dl');
+  const seconds = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' s';
+  for (const [key, value] of [
+    [
+      r.weeks.length > 1 && locked.terms.calendar === 'weekly' ? 'Worst week short' : 'Time short',
+      seconds(r.risk),
+    ],
+    ['Time allowed', seconds(r.budget)],
+    ['Server-hours short', (r.missing / 3600).toFixed(4)],
+    ['Weeks over limit', r.badWeeks + ' / ' + r.weeks.length],
+    ['Peak unavailable', r.peak],
+    ['Longest shortfall', seconds(r.longest)],
+  ]) {
+    const block = node('div');
+    block.append(node('dt', key), node('dd', value));
+    rows.append(block);
+  }
+  panel.replaceChildren(
+    node('h3', label),
+    node('p', r.passed ? 'Within budget' : 'Outside budget', 'big'),
+    rows,
+    node('p', detail, 'fine')
+  );
+}
+let locked, scored;
+async function file(id) {
+  const f = el(id).files[0];
+  if (!f) throw Error('Choose a CSV file first.');
+  if (f.size > MAX_BYTES) throw Error('Choose a file no larger than 4 MB.');
+  return new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer());
+}
+function wire(id, action) {
+  el(id).addEventListener('click', async () => {
+    const fields = [...document.querySelectorAll('button,input,select')];
+    for (const item of fields) item.disabled = true;
+    visible('error', false);
+    try {
+      await action();
+    } catch (e) {
+      el('error').textContent =
+        e instanceof TypeError || e instanceof DOMException
+          ? 'Cannot read the file. Choose a local UTF-8 CSV.'
+          : e.message;
+      visible('error', true);
+      el('error').scrollIntoView({ block: 'center' });
+    } finally {
+      for (const item of fields) item.disabled = false;
+    }
+  });
+}
+async function begin(demo) {
+  const t = demo
+    ? Object.freeze({ ...sampleTerms })
+    : freezeTerms(...['fleet', 'offer', 'target', 'calendar'].map((k) => el(k).value));
+  const intervals = parseCounts(demo ? sampleFiles[0] : await file('first'), t.fleet);
+  const a = assess(t, intervals);
+  locked = { terms: t, intervals, a, demo };
+  const label = t.target / 100 + '% ' + (t.calendar === 'weekly' ? 'every week' : 'per period');
+  el('origin').textContent =
+    (demo ? 'Fictional example' : 'Local counts') + '  /  Terms fixed before evaluation';
+  el('terms').textContent = t.offer + ' of ' + t.fleet + ' servers · ' + label;
+  draw(
+    'sizing',
+    '01  /  Sizing',
+    a,
+    'The largest offer this period alone could cover is ' +
+      maxOffer(t, intervals) +
+      ' servers. The fixed test keeps the original promise of ' +
+      t.offer +
+      '.'
+  );
+  visible('file-two', !demo);
+  el('evaluate').textContent = demo ? 'Reveal the example result' : 'Test the later period';
+  visible('input-info', false);
+  visible('setup', false);
+  visible('locked', true);
+  el('terms').focus();
+}
+async function evaluate() {
+  if (!locked || scored) return;
+  const { terms: t, demo, a, intervals } = locked;
+  const later = parseCounts(demo ? sampleFiles[1] : await file('second'), t.fleet);
+  const same = JSON.stringify(intervals) === JSON.stringify(later);
+  const b = assess(t, later);
+  scored = b;
+  const claim = decide(a, b, same);
+  draw(
+    'result',
+    '02  /  Evaluation',
+    b,
+    'The same reserve of ' +
+      (t.fleet - t.offer) +
+      ' servers applies. The later data did not change the offer.'
+  );
+  el('verdict').textContent = claim;
+  el('finish').classList.toggle('bad', !a.passed || !b.passed || same);
+  el('next').textContent =
+    (same ? 'The two series are identical after normalization. Verify independent periods. ' : '') +
+    (!a.passed || !b.passed
+      ? 'Keep existing reservations. Agree on a different commitment or recovery plan and collect a fresh evaluation period.'
+      : same
+        ? 'A repeated file cannot provide independent evidence.'
+        : 'Test placement and recovery with a representative workload before offering a guarantee.') +
+    (demo ? ' In this fictional example a pooled target would hide a missed week.' : '');
+  visible('evaluation', false);
+  visible('result', true);
+  visible('finish', true);
+  el('verdict').focus();
+}
+function exportReport() {
+  if (!scored) return;
+  const { terms: t, demo, a } = locked;
+  const rows = [
+    [
+      'source',
+      'pool',
+      'offer',
+      'target_basis_points',
+      'accounting',
+      'period',
+      'week',
+      'seconds_short',
+      'weekly_limit_seconds',
+      'period_pass',
+      'decision',
+    ],
+  ];
+  for (const [period, r] of [
+    ['sizing', a],
+    ['evaluation', scored],
+  ])
+    r.weeks.forEach((v, i) =>
+      rows.push([
+        demo ? 'fictional' : 'local',
+        t.fleet,
+        t.offer,
+        t.target,
+        t.calendar,
+        period,
+        i + 1,
+        v,
+        (604800 * (10000 - t.target)) / 10000,
+        r.passed,
+        el('verdict').textContent,
+      ])
+    );
+  download('capacity-workshop.csv', rows.map((row) => row.join(',')).join('\r\n') + '\r\n');
+}
+function clear() {
+  locked = null;
+  scored = null;
+  for (const id of ['first', 'second']) el(id).value = '';
+  for (const id of ['sizing', 'result', 'terms', 'origin', 'verdict', 'next', 'error'])
+    el(id).replaceChildren();
+  for (const [id, x] of Object.entries(sampleTerms)) el(id).value = String(x);
+  for (const k of ['setup', 'input-info', 'evaluation', 'file-two']) visible(k, true);
+  for (const k of ['locked', 'finish', 'result', 'error']) visible(k, false);
+}
+wire('demo', () => begin(true));
+wire('lock', () => begin(false));
+wire('evaluate', evaluate);
+el('clear').addEventListener('click', () => {
+  clear();
+  el('fleet').focus();
+});
+el('print').addEventListener('click', () => window.print());
+el('csv').addEventListener('click', exportReport);
+for (const [i, k] of ['first', 'second'].entries())
+  el('get-' + k).addEventListener('click', () => download('example-' + k + '.csv', sampleFiles[i]));
+clear();
+visible('loading', false);
+visible('workshop', true);
+})();
+    </script>
+  </body>
+</html>

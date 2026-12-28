@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; script-src 'sha256-__HASH__'; style-src 'sha256-__STYLE_HASH__'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>GPU capacity workshop | Haris Papadopoulos</title>
+    <style>
+      __CSS__
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="id">Haris Papadopoulos</span
+        ><span class="stamp">Offline workshop &nbsp; / &nbsp; 01</span>
+        <h1>What can we commit?</h1>
+        <p>
+          Set a server count and an availability target. Decide what a missed week would mean before
+          you see the next period.
+        </p>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Enable JavaScript locally to run the workshop.</noscript>
+      <p id="loading" role="status">Checking local calculator…</p>
+      <div id="workshop" hidden>
+        <section id="setup">
+          <div class="line">
+            <h2>01 &nbsp; Set the terms</h2>
+            <button class="secondary" id="demo">Try the 64-server example</button>
+          </div>
+          <p>
+            Use two consecutive, non-overlapping periods with the same pool. Keep the second one
+            unseen. Each file must include whole weeks of elapsed time.
+          </p>
+          <div class="terms">
+            <label
+              >Pool size<input
+                id="fleet"
+                value="64"
+                type="number"
+                min="1"
+                max="100000"
+                step="1"
+                inputmode="numeric"
+            /></label>
+            <label
+              >Servers promised<input
+                id="offer"
+                type="number"
+                value="60"
+                min="1"
+                max="100000"
+                step="1"
+                inputmode="numeric"
+            /></label>
+            <label
+              >Time covered<select id="target">
+                <option value="9900">99%</option>
+                <option value="9950">99.5%</option>
+                <option value="9990" selected>99.9%</option>
+                <option value="9995">99.95%</option>
+                <option value="9999">99.99%</option>
+                <option value="10000">100%</option>
+              </select></label
+            >
+            <label
+              >Measure it<select id="calendar">
+                <option value="weekly">Every week</option>
+                <option value="pooled">Over each period</option>
+              </select></label
+            >
+          </div>
+          <div class="split input-row">
+            <div>
+              <label
+                >Earlier period · Sizing CSV<input type="file" id="first" accept=".csv,text/csv"
+              /></label>
+              <button id="lock">Lock terms and check sizing</button>
+            </div>
+            <div>
+              <h3>Use anonymous counts only</h3>
+              <p>
+                Elapsed seconds from zero, end excluded. Include healthy periods. Adjacent rows must
+                meet exactly. Each offline server counts once, even if it has several faults.
+              </p>
+            </div>
+          </div>
+        </section>
+        <div id="input-info">
+          <details>
+            <summary>CSV format and sample files</summary>
+            <p>
+              UTF-8 with this exact header and three unsigned whole numbers per row. The following
+              two rows cover one week. Keep each file under 4 MB, with at most 100,000 rows and 104
+              weeks.
+            </p>
+            <pre>
+start_s,end_s,offline
+0,3600,2
+3600,604800,0</pre>
+            <p>
+              Download both example periods to try a file-based run. They contain fictional data for
+              a pool of 64. Each covers two weeks.
+            </p>
+            <div class="line left">
+              <button class="link" id="get-first">Example sizing CSV</button>
+              <button class="link" id="get-second">Example evaluation CSV</button>
+            </div>
+          </details>
+        </div>
+        <div id="locked" hidden>
+          <div class="line" id="pin">
+            <div>
+              <div id="origin" class="stamp"></div>
+              <h2 id="terms" tabindex="-1"></h2>
+            </div>
+            <button id="clear" class="secondary">Clear and restart</button>
+          </div>
+          <div class="split" id="scores">
+            <article id="sizing"></article>
+            <article id="evaluation">
+              <h3>02 &nbsp; Test the fixed offer</h3>
+              <p>
+                Use the later period. Maintain the same fleet size, fault definition and reporting
+                boundary.
+              </p>
+              <label id="file-two"
+                >Later period · Evaluation CSV<input type="file" id="second" accept=".csv,text/csv"
+              /></label>
+              <button id="evaluate">Test the later period</button>
+            </article>
+            <article id="result" hidden></article>
+          </div>
+          <section id="finish" hidden aria-live="polite">
+            <div class="stamp">Recommendation</div>
+            <h2 id="verdict" tabindex="-1"></h2>
+            <p id="next"></p>
+            <div class="line left">
+              <button id="print">Print decision brief</button
+              ><button id="csv" class="link">Download weekly results</button>
+            </div>
+          </section>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <aside>
+          <h3>What this test assumes</h3>
+          <p>
+            A shortfall starts when unavailable servers exceed the reserve. Count every second once,
+            regardless of the size of the gap. Server-hours short also count how many servers are
+            missing. Each available server is assumed to take over any workload immediately.
+          </p>
+          <p>
+            Before a quote, agree on workload placement, network constraints, maintenance exclusions
+            and recovery time. This test has no job or topology data. A pass supports a pilot only.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <footer class="wrap">
+      <p>
+        Independent portfolio tool built with AI assistance. Runs entirely in this page. It has no
+        network connections or saved session. Use permitted aggregate data only. Printed or
+        downloaded results stay wherever you save them.
+      </p>
+    </footer>
+    <script>
+      __SCRIPT__;
+    </script>
+  </body>
+</html>
