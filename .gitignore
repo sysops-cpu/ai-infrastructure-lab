@@ -10,3 +10,7 @@ node_modules/
 local-stream.json
 trial-a.json
 trial-b.json
+TeleQnA*
+*.gguf
+local-telecom*
+*.jsonl
